@@ -15,7 +15,7 @@ plugins {
   signing
   application
   id("io.github.ben-manes.versions") version "0.67.0"
-  id("org.jreleaser") version "1.26.0"
+  id("org.jreleaser") version "1.27.0"
   idea
 }
 
