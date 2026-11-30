@@ -171,10 +171,9 @@ public class SeismicPhaseWalk {
         TauBranch sourceBranchP = tMod.getTauBranch(tMod.getSourceBranch(), isPWave);
         int endDisconBranchNum = ProtoSeismicPhase.findEndDiscon(tMod, tMod.getSourceBranch(), isPWave,
                 LayerPropogationType.DOWN);
-
         // downgoing options are END, TURN, HEAD, REFLECT_TOPSIDE or TRANSDOWN
 
-        int legNameChangeDiscon = seismicNamingLayers.disconBranchBelow(endDisconBranchNum);
+        int legNameChangeDiscon = seismicNamingLayers.disconBranchBelow(endDisconBranchNum-1);
         while (endDisconBranchNum < legNameChangeDiscon && getExcludeBranch().contains(endDisconBranchNum)) {
             endDisconBranchNum = ProtoSeismicPhase.findEndDiscon(tMod, endDisconBranchNum, isPWave,
                     LayerPropogationType.DOWN);

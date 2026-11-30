@@ -130,6 +130,7 @@ public class CmdLineOutputTest {
     static String[] findTestCmds = new String[] {
             "taup find -o stdout --mod ak135fcont --sourcedepth 100 --max 3 --pwaveonly --exclude 20,moho,iocb",
             "taup find -o stdout --mod ak135fcont --sourcedepth 100 --max 2 --exclude 20,moho,iocb --deg 35 --time 475",
+            "taup find -h 670.8 --deg 263.951 --time 2310.29 2390.29 --max 1 --onlynameddiscon --exclude moho,iocb --rayparamdeg 2 6"
     };
 
 
