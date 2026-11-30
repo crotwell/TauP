@@ -17,5 +17,10 @@
   "devDependencies": {
     "esbuild": "^0.28.2",
     "jest": "^30.2.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "@parcel/watcher@2.6.0": true,
+    "unrs-resolver@1.12.2": true
   }
 }
