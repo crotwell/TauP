@@ -944,7 +944,7 @@ public class ProtoSeismicPhase implements Comparable<ProtoSeismicPhase> {
                 );
                 preShadowSegList.add(downSplitSeg);
                 if (next.endBranch > hszBranchNum-1) {
-                    throw new RuntimeException("next seg ends before HSZ: "+next.endBranch+" > "+(hszBranchNum-1));
+                    throw new RuntimeException("next seg ends before HSZ: "+next.endBranch+" > "+(hszBranchNum-1)+" "+branchNumSeqStrWithSegBreaks());
                 }
                 SeismicPhaseSegment upSplitSeg = new SeismicPhaseSegment(
                         next.tMod,
