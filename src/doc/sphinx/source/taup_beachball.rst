@@ -28,7 +28,7 @@ and results in
 
 The :code:`--arrows` draws the magnitude of the motion as an arrow on the plot.
 For the P wave beachball, the sense of the arrow is perpendicular to the sphere,
-so arrow towards the center represent dillitational P wave motion, while
+so arrow towards the center represent dilitational P wave motion, while
 arrows away from the center represent compressional motion. For the three
 S wave plots, the sense of the arrow is tangential to the surface of the sphere.
 So for Sv motion, an arrow away from the center represents a tangential motion with
