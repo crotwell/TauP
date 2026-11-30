@@ -5,17 +5,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Calculations &#8212; TauP 3.2.1 documentation</title>
+    <title>Calculations &#8212; TauP 3.2.2-SNAPSHOT_2026-11-30T165621 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
     <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
     <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=f6a572b4" />
-    <script src="_static/documentation_options.js?v=eb155f5e"></script>
-    <script src="_static/doctools.js?v=9bcbadda"></script>
-    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/documentation_options.js?v=71f2c7d9"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Phases" href="phaseNaming.html" />
+    <link rel="next" title="Amplitude Formula" href="amplitude_formula.html" />
     <link rel="prev" title="TauP Help" href="taup_help.html" />
    
   <link rel="stylesheet" href="_static/custom.css" type="text/css" />
@@ -38,7 +38,7 @@
 
 
 
-<p class="blurb">Flexible Seismic Travel-Time and Raypath Utilities. Version 3.2.1</p>
+<p class="blurb">Flexible Seismic Travel-Time and Raypath Utilities. Version 3.2.2-SNAPSHOT_2026-11-30T165621</p>
 
 
 
@@ -87,7 +87,7 @@
 <ul>
   <li><a href="index.html">Documentation overview</a><ul>
       <li>Previous: <a href="taup_help.html" title="previous chapter">TauP Help</a></li>
-      <li>Next: <a href="phaseNaming.html" title="next chapter">Phases</a></li>
+      <li>Next: <a href="amplitude_formula.html" title="next chapter">Amplitude Formula</a></li>
   </ul></li>
 </ul>
 </div>
@@ -154,9 +154,9 @@ but for shallow paths the geodetic surface distance may be better.</p>
 the <code class="code docutils literal notranslate"><span class="pre">--geodist</span></code> parameter, which can take any combination of
 <cite>spherical</cite>, <cite>geocentric</cite> or <cite>geodetic</cite>.
 Geodetic calculations use the
-geographiclib package of <span id="id2">Karney [<a class="reference internal" href="bibliography.html#id17" title="Charles F. F. Karney. Algorithms for geodesics. Journal of Geodesy, 87(1):43–55, Jan 2013. URL: https://doi.org/10.1007/s00190-012-0578-z, doi:10.1007/s00190-012-0578-z.">Kar13</a>]</span> <cite>Karney</cite> where the geocentric
+geographiclib package of <span class="bibtex-citation" id="id2">Karney [<a class="reference internal" href="bibliography.html#id17" title="Charles F. F. Karney. Algorithms for geodesics. Journal of Geodesy, 87(1):43–55, Jan 2013. URL: https://doi.org/10.1007/s00190-012-0578-z, doi:10.1007/s00190-012-0578-z.">Kar13</a>]</span> <cite>Karney</cite> where the geocentric
 angle is determined from the surface distance (km) and the average radius
-of the geodesic, (2*equatorial+polar)/3.
+of the geodesic, <span class="math notranslate nohighlight">\((2 \times \text{equatorial}+\text{polar})/3\)</span>.
 And for use with models of other planets,
 the default flattening can be changed with the <code class="code docutils literal notranslate"><span class="pre">--geodeticflattening</span></code>
 parameter or the  <code class="code docutils literal notranslate"><span class="pre">--planet</span></code> for well know flattening values of the
@@ -174,6 +174,31 @@ can be seen for all three distance calculations by:</p>
    30.00   3335.8   -90.00     90.00 0.00/30.00 0.00/0.00        (geocentric)
    30.00   3335.8   180.00      0.00 30.00/0.00 0.00/0.00        (spherical)
    30.03   3339.6   -90.00     90.00 0.00/30.00 0.00/0.00        (geodetic)
+</pre></div>
+</div>
+<p>Actual ellipticity corrections can be applied with the <code class="code docutils literal notranslate"><span class="pre">--ellipticity</span></code>
+parameter. The calculation is a direct port of the
+<a class="reference external" href="https://github.com/StuartJRussell/EllipticiPy/">Python Ellipticipy package</a>
+of
+<span class="bibtex-citation" id="id3">Russell <em>et al.</em> [<a class="reference internal" href="bibliography.html#id18" title="S. Russell, J. Rudge, J. Irving, and S. Cottaar. A re-examination of ellipticity corrections for seismic phases. Geophysical Journal International, 231(3):2095-2101, 2022. doi:10.1093/gji/ggac315.">RRIC22</a>]</span> <cite>Russell et. al.</cite>
+Note that for this calculation, the location of the path on the globe is required.
+TauP can calculate this if one of event location, distance and azimuth; or
+event and station location; or
+station location, distance and back azimuth
+is given. While it is allowed, it is probably better to not mix the ellipticity
+correction with geocentric or geodetic distance calculations.</p>
+<p>Note that the ellipticity calculation requires density from the model and
+the length of the sidereal day. The sidereal day defaults to the Earth value
+of 86164.0905 seconds, but can be overridden with either <code class="code docutils literal notranslate"><span class="pre">--siderealday</span></code>
+or by choosing a <code class="code docutils literal notranslate"><span class="pre">--planet</span></code>.</p>
+<p>The example given in the Ellipticipy README is equivalent to:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Model: ak135  Dist: spherical Ellipticity Time
+Distance   Depth  Phase  Travel  Ray Param  Takeoff Incident  Station  Purist     Purist Ellipticity            Description           
+  (deg)    (km)   Name  Time (s) p (s/deg)   (deg)    (deg)    (km)   Distance     Name   Correction                                  
+--------------------------------------------------------------------------------------------------------------------------------------
+   64.00    134.0 P       618.60     6.535    29.05    19.93      0.0    64.00 = P            -0.45   23.00/0.00 134.00 km to az 15.00
+   64.00    134.0 PcP     652.83     4.110    17.78    12.38      0.0    64.00 * Pcp          -0.48   23.00/0.00 134.00 km to az 15.00
+   64.00    134.0 PKiKP  1019.80     1.307     5.57     3.91      0.0    64.00 * PKikp        -0.75   23.00/0.00 134.00 km to az 15.00
 </pre></div>
 </div>
 </section>
@@ -197,6 +222,8 @@ or  <a class="reference external" href="_static/StdModels/ak135fsyngine.nd">ak13
 </section>
 <section id="amplitude">
 <h2>Amplitude<a class="headerlink" href="#amplitude" title="Link to this heading">¶</a></h2>
+<div class="toctree-wrapper compound">
+</div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Amplitudes are an experimental feature and may not generate correct
@@ -207,8 +234,8 @@ is ongoing.</p>
 <p>TauP can calculate an amplitude and complex phase factor estimate for some simple phases, as long
 as the phase path is simple turning or reflection, but not for head or diffracted
 phases. The amplitude factor, given for both the P-Sv and Sh systems is the
-product of multiple factors. For details, see <span id="id3">Ammon <em>et al.</em> [<a class="reference internal" href="bibliography.html#id24" title="Charles J. Ammon, Aaron A. Velasco, Thorne Lay, and Terry C. Wallace. Foundations of Modern Global Seismology. Academic Press, second edition edition, 2020. ISBN 978-0-12-815679-7. doi:10.1016/C2017-0-03756-4.">AVLW20</a>]</span>
-<a class="reference external" href="https://doi.org/10.1016/C2017-0-03756-4">chapter 13</a>.</p>
+product of multiple factors. For details, see <span class="bibtex-citation" id="id4">Ammon <em>et al.</em> [<a class="reference internal" href="bibliography.html#id25" title="Charles J. Ammon, Aaron A. Velasco, Thorne Lay, and Terry C. Wallace. Foundations of Modern Global Seismology. Academic Press, second edition edition, 2020. ISBN 978-0-12-815679-7. doi:10.1016/C2017-0-03756-4.">AVLW20</a>]</span>
+<a class="reference external" href="https://doi.org/10.1016/C2017-0-03756-4">chapter 13 and 17</a>.</p>
 <p>The factors that contribute to this estimate are:</p>
 <ul class="simple">
 <li><p>A nominal source magnitude term, default is for a Mw 4.0 earthquake.</p></li>
@@ -220,6 +247,8 @@ boundary encountered along the path.</p></li>
 <li><p>Attenuation for regular sampled frequencies, up to a maximum.</p></li>
 <li><p>The free surface receiver function value, if the receiver depth is less than 1 km.</p></li>
 </ul>
+<p><a class="reference internal" href="amplitude_formula.html#amplitude-formula"><span class="std std-ref">Amplitude Formula</span></a> - shows the equations used for
+each of these steps.</p>
 <p>Amplitudes for seismic waves are notoriously difficult to calculate without error,
 and so the values given should be taken with a healthy dose of skepticism. In
 addition, for large earthquakes the amplitude of body wave phases will saturate.
@@ -247,7 +276,7 @@ at 180 degree distance. In this case the
 geometrical spreading factor has potential infinities. We limit the value
 for this calculation not to be within 1e-3 radian (~ 0.05 degrees) of this
 distance to prevent unrealistic very large values.</p>
-<p>Attenuation is often the largests amplitude reduction effect, but is also
+<p>Attenuation is often the largest amplitude reduction effect, but is also
 frequency dependent. This makes it complicated as no other feature of TauP,
 being a ray theoretical calculation, makes use of the frequency. For
 attenuation, we calculate the value as an average over a range of frequencies,
@@ -296,7 +325,7 @@ radius, a linear velocity is not a linear slowness. Moreover, the
 choice of interpolation needs to be integrable for the time and
 distance increments a ray parameter accumulates over that slowness layer
 and linear slowness is not easily integrable. We follow
-<span id="id4">Buland and Chapman [<a class="reference internal" href="bibliography.html#id2" title="Ray Buland and C. H. Chapman. The computation of seismic travel times. Bull. Seism. Soc. Am., 73(5):1271-1302, 1983. doi:10.1785/BSSA0730051271.">BC83</a>]</span> and use a Mohorovicic or Bullen law p=A*r^B
+<span class="bibtex-citation" id="id5">Buland and Chapman [<a class="reference internal" href="bibliography.html#id2" title="Ray Buland and C. H. Chapman. The computation of seismic travel times. Bull. Seism. Soc. Am., 73(5):1271-1302, 1983. doi:10.1785/BSSA0730051271.">BC83</a>]</span> and use a Mohorovicic or Bullen law p=A*r^B
 which is integrable for time and distance, but is not the same as linear
 velocity.</p>
 <p>We can quantify the error this interpolant causes in the vertical ray case,
@@ -334,8 +363,8 @@ station, this will have more or less of an effect both via the source to
 station distance and on the actual travel time calculation. TauP can
 calculate distances using an elliptical flattening value,
 via the <code class="code docutils literal notranslate"><span class="pre">--geodist</span></code> parameter, but does not try to
-correct for the second effect. There are external routines to
-calculate a correction to the travel time for this.</p>
+correct for the second effect. Using the <code class="code docutils literal notranslate"><span class="pre">--ellipticity</span></code> parameter
+will apply a correction to the travel time for this.</p>
 </div></blockquote>
 <ol class="arabic simple" start="6">
 <li><p>Other &quot;unknown unknown&quot; errors</p></li>
@@ -358,7 +387,7 @@ is still possible that some bugs remain. Buyer beware.</p>
       &#169;2026, Philip Crotwell.
       
       |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.2.0</a>
       &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
       
       |

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Amplitude Formula &#8212; TauP 3.2.2-SNAPSHOT_2026-11-30T165621 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=f6a572b4" />
+    <script src="_static/documentation_options.js?v=71f2c7d9"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Phases" href="phaseNaming.html" />
+    <link rel="prev" title="Calculations" href="calculations.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  <div class="document">
+    
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<p class="logo">
+  <a href="index.html">
+    <img class="logo" src="_static/taupLogo.svg" alt="Logo" />
+    
+  </a>
+</p>
+
+
+
+<p class="blurb">Flexible Seismic Travel-Time and Raypath Utilities. Version 3.2.2-SNAPSHOT_2026-11-30T165621</p>
+
+
+
+
+<p>
+<iframe src="https://ghbtns.com/github-btn.html?user=crotwell&repo=taup&type=watch&count=true&size=large&v=2"
+  allowtransparency="true" frameborder="0" scrolling="0" width="200px" height="35px"></iframe>
+</p>
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools.html">Tools</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="calculations.html">Calculations</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="calculations.html#spherical-vs-elliptical">Spherical vs Elliptical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calculations.html#oceans">Oceans</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="calculations.html#amplitude">Amplitude</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calculations.html#time-errors">Time Errors</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="phaseNaming.html">Phases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="models.html">Velocity Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="distances.html">Rays and Distances</a></li>
+<li class="toctree-l1"><a class="reference internal" href="programming.html">Programmatic Access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bibliography.html">Bibliography</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/crotwell/TauP">Source</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+  <li><a href="calculations.html">Calculations</a><ul>
+      <li>Previous: <a href="calculations.html" title="previous chapter">Calculations</a></li>
+      <li>Next: <a href="phaseNaming.html" title="next chapter">Phases</a></li>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="amplitude-formula">
+<span id="id1"></span><h1>Amplitude Formula<a class="headerlink" href="#amplitude-formula" title="Link to this heading">¶</a></h1>
+<p>The amplitude calculations follow Chapters 13 and 17 of <span class="bibtex-citation" id="id2">Ammon <em>et al.</em> [<a class="reference internal" href="bibliography.html#id25" title="Charles J. Ammon, Aaron A. Velasco, Thorne Lay, and Terry C. Wallace. Foundations of Modern Global Seismology. Academic Press, second edition edition, 2020. ISBN 978-0-12-815679-7. doi:10.1016/C2017-0-03756-4.">AVLW20</a>]</span>.
+Equation numbers referenced below correspond to those in <span class="bibtex-citation" id="id3">Ammon <em>et al.</em> [<a class="reference internal" href="bibliography.html#id25" title="Charles J. Ammon, Aaron A. Velasco, Thorne Lay, and Terry C. Wallace. Foundations of Modern Global Seismology. Academic Press, second edition edition, 2020. ISBN 978-0-12-815679-7. doi:10.1016/C2017-0-03756-4.">AVLW20</a>]</span>.
+The displacement amplitude of a seismic phase is computed as:</p>
+<div class="math notranslate nohighlight">
+\[\boxed{
+u(\mathbf{x,t})
+\sim
+\left(\frac{\dot{M}(t) F} {R_s}\right)  \times
+G(\Delta,h)\times
+\left[\prod_{k=1}^{n} C_k\right]\times
+(e^{-\pi f t^*})\times
+FS}\]</div>
+<p>where each term is calculated as follows:</p>
+<ol class="arabic simple">
+<li><p><strong>Source moment (Nm/s)</strong> (Eq.~7.24): The source term is the moment-rate function,</p></li>
+</ol>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\dot{M}(t)=M_0\,\dot{s}(t),\]</div>
+<p>where <span class="math notranslate nohighlight">\(s(t)\)</span> is the normalized source-time function. Here, we only use the scalar seismic moment, computed as:</p>
+<div class="math notranslate nohighlight">
+\[M_0 = 10^{\,1.5M_w + 9.1} \; \mathrm{N\,m}.\]</div>
+</div></blockquote>
+<ol class="arabic simple" start="2">
+<li><p><strong>Radiation pattern (dimensionless)</strong>, <span class="math notranslate nohighlight">\(F\)</span> (Eqs.~17.71--17.73):</p></li>
+</ol>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+F_P ={}&amp;
+\left[\cos(\lambda)\sin(\delta)\sin2(\phi_{r}-\phi_{f})
+-
+\sin(\lambda)\sin(2\delta)\sin^2(\phi_{r}-\phi_{f})\right]
+\sin^2(i_h)
+\\
+&amp;+
+\left[\sin(\lambda)\cos(2\delta)\sin(\phi_{r}-\phi_{f})
+-
+\cos(\lambda)\cos(\delta)\cos(\phi_{r}-\phi_{f})\right]
+\sin(2i_h)
+\\
+&amp;+
+\sin(\lambda)\sin(2\delta)\cos^2(i_h),\\ \\
+F_{SV} ={}&amp;
+\left[\sin\lambda\,\cos(2\delta)\sin(\phi_{r}-\phi_{f})
+-\cos\lambda\,\cos\delta\,\cos(\phi_{r}-\phi_{f})\right]\cos(2i_h)
+\\
+&amp;+
+\frac{1}{2}\cos\lambda\,\sin\delta\,\sin2(\phi_{r}-\phi_{f})\sin(2i_h)
+\\
+&amp;-
+\frac{1}{2}\sin\lambda\,\sin(2\delta)
+\left[1+\sin^2(\phi_{r}-\phi_{f})\right],\\\\
+F_{SH} ={}&amp;
+\left[\cos\lambda\,\cos\delta\,\sin(\phi_{r}-\phi_{f})
++\sin\lambda\,\cos(2\delta)\cos(\phi_{r}-\phi_{f})\right]\cos i_h
+\\
+&amp;+
+\left[\cos\lambda\,\sin\delta\,\cos2(\phi_{r}-\phi_{f})
+-\frac{1}{2}\sin\lambda\,\sin(2\delta)\sin2(\phi_{r}-\phi_{f})\right]\sin i_h.\\
+\end{aligned}\end{split}\]</div>
+<p>where,</p>
+<div class="math notranslate nohighlight">
+\[ \begin{align}\begin{aligned}i_h = \text{takeoff},
+\qquad
+\phi_r = \text{azimuth},\\
+\phi_f = \text{strike},
+\qquad
+\delta = \text{dip},
+\qquad
+\lambda = \text{rake}.\end{aligned}\end{align} \]</div>
+</div></blockquote>
+<ol class="arabic simple" start="3">
+<li><p><strong>Radiation term</strong> ( <span class="math notranslate nohighlight">\(\text{kg s}^{-3}\)</span> ), <span class="math notranslate nohighlight">\(R_s\)</span> (Eq.~17.70):</p></li>
+</ol>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[R_s = 4\pi \rho_s V_s^3 \times 10^{12},\]</div>
+<p>where, <span class="math notranslate nohighlight">\(\rho_s\)</span> and <span class="math notranslate nohighlight">\(V_s\)</span> are density and velocity at source,
+respectively. Conversion factor of <span class="math notranslate nohighlight">\(10^{12}\)</span> for changing density from
+<span class="math notranslate nohighlight">\(\text{g } \text{cm}^{-3}\)</span> to <span class="math notranslate nohighlight">\(\text{kg } \text{m}^{-3}\)</span> and
+velocity from <span class="math notranslate nohighlight">\(\text{km } \text{s}^{-1}\)</span> to <span class="math notranslate nohighlight">\(\text{m } \text{s}^{-3}\)</span>.</p>
+</div></blockquote>
+<ol class="arabic simple" start="4">
+<li><p><strong>Geometrical spreading (1/km)</strong>, <span class="math notranslate nohighlight">\(G(\Delta,h)\)</span> (Eqs.~13.9):</p></li>
+</ol>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[G(\Delta,h)=  \sqrt{\frac{E(\Delta)}{E_h}}\]</div>
+<div class="math notranslate nohighlight">
+\[E(\Delta)=
+E_h
+\left(\frac{\sin i_h}{r_0^2 \cos i_0 \sin\Delta}\right)
+\left(\frac{di_h}{|d\Delta|}\right),\]</div>
+<p>where <span class="math notranslate nohighlight">\(E(\Delta)\)</span> is the seismic energy density (energy per unit area)
+at epicentral distance <span class="math notranslate nohighlight">\(\Delta\)</span>, <span class="math notranslate nohighlight">\(E_h=K/2\pi\)</span> is the source
+energy density on the initial hemispherical wavefront with total radiated
+energy <span class="math notranslate nohighlight">\(K\)</span>, <span class="math notranslate nohighlight">\(r_0\)</span> is the receiver
+radius from the Earth's center, and <span class="math notranslate nohighlight">\(i_h\)</span> and <span class="math notranslate nohighlight">\(i_0\)</span>
+are the takeoff and incidence angles.</p>
+</div></blockquote>
+<ol class="arabic simple" start="5">
+<li><p><strong>Reflection and transmission coefficients (dimensionless)</strong>, <span class="math notranslate nohighlight">\(C_k\)</span>.</p></li>
+</ol>
+<blockquote>
+<div><p>The product is over all discontinuities encountered over the phase path.
+The four interface types considered are summarized in Tables S1--S4.</p>
+<div class="math notranslate nohighlight">
+\[\prod_{k=1}^{n} C_k\]</div>
+</div></blockquote>
+<ol class="arabic simple" start="6">
+<li><p><strong>Attenuation (dimensionless)</strong> (Eq.~B13.2.2):</p></li>
+</ol>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\text{Attenuation} = e^{-\pi f t^*}\]</div>
+<p>where the integrated attenuation along the ray path is</p>
+<div class="math notranslate nohighlight">
+\[t^*
+=
+\int_{\mathrm{path}} \frac{dt}{Q}
+=
+\sum_{i=1}^{N} \frac{t_i}{Q_i},\]</div>
+<p>with <span class="math notranslate nohighlight">\(Q_i\)</span> and <span class="math notranslate nohighlight">\(t_i\)</span> denoting the quality factor and travel time
+through the <span class="math notranslate nohighlight">\(i\)</span>-th layer, respectively.</p>
+</div></blockquote>
+<ol class="arabic simple" start="7">
+<li><p><strong>Free-surface correction (dimensionless)</strong>, <span class="math notranslate nohighlight">\(FS\)</span> (Eqs.~13.66--13.68):</p></li>
+</ol>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[FS_r^{(P)}
+=
+\frac{4p\,\alpha\,\eta_\alpha\eta_\beta \beta^{-2}}{A},
+\qquad
+FS_z^{(P)}
+=
+\frac{2\alpha\,\eta_\alpha E\beta^{-2}}{A}\]</div>
+<div class="math notranslate nohighlight">
+\[FS_r^{(SV)}
+=
+\frac{2\eta_\beta E\beta^{-1}}{A},
+\qquad
+FS_z^{(SV)}
+=
+-\frac{
+4p\,\eta_\alpha\eta_\beta\beta^{-1}}{A}.\]</div>
+<p>where,</p>
+<div class="math notranslate nohighlight">
+\[\eta_\alpha=\sqrt{\frac{1}{\alpha^2}-p^2},
+\qquad
+\eta_\beta=\sqrt{\frac{1}{\beta^2}-p^2},
+\qquad
+A=4p^2\eta_\alpha\eta_\beta+\left(\frac{1}{\beta^{2}}-2p^2\right)^2,
+\qquad
+E=\eta_\beta^2-p^2.\]</div>
+<p><span class="math notranslate nohighlight">\(\rho\)</span> is the density,
+<span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> are the P- and S-wave velocities, respectively.</p>
+<p>Eq. 13.66 in <span class="bibtex-citation" id="id4">Ammon <em>et al.</em> [<a class="reference internal" href="bibliography.html#id25" title="Charles J. Ammon, Aaron A. Velasco, Thorne Lay, and Terry C. Wallace. Foundations of Modern Global Seismology. Academic Press, second edition edition, 2020. ISBN 978-0-12-815679-7. doi:10.1016/C2017-0-03756-4.">AVLW20</a>]</span> should not have the
+term <span class="math notranslate nohighlight">\((\eta_\beta^2-p^2)\)</span> and Eq. 13.67 is missing a a factor of 2 times
+for the ray parameter.</p>
+</div></blockquote>
+<p>S1. <strong>Solid-solid</strong></p>
+<blockquote>
+<div><p>Solid-solid displacement reflection and transmission coefficients.</p>
+<p>The P--SV System</p>
+<div class="math notranslate nohighlight">
+\[ \begin{align}\begin{aligned}R_{PP} &amp;= [(b\eta_{\alpha1}-c\eta_{\alpha2})F
+-(a+d\eta_{\alpha1}\eta_{\beta2})Hp^{2}]/D\\R_{PS} &amp;=
+-2\eta_{\alpha1}\left(ab+cd\,\eta_{\alpha2}\eta_{\beta2}
+\right)p({\alpha_1}/{\beta_1})
+/{D}\\T_{PP} &amp;= {
+2\rho_1\eta_{\alpha1}F
+\left({\alpha_1}/{\alpha_2}\right)
+}/{D}\\T_{PS} &amp;= {
+2\rho_1\eta_{\alpha1}Hp
+\left({\alpha_1}/{\beta_2}\right)}/{D}\\R_{SS} &amp;= {-[
+\left(b\eta_{\beta1}-c\eta_{\beta2}\right)E
+- \left(a+d\eta_{\alpha2}\eta_{\beta1}\right)Gp^{2}
+]}/{D}\\R_{SP} &amp;= {
+-2\eta_{\beta1}\left(ab+cd\,\eta_{\alpha2}\eta_{\beta2}\right)
+p\left({\beta_1}/{\alpha_1}\right)
+}/{D}\\T_{SP} &amp;= {
+-2\rho_1\eta_{\beta1}Gp({\beta_1}/{\alpha_2})
+}/{D}\\T_{SS} &amp;= {
+2\rho_1\eta_{\beta1}E
+({\beta_1}/{\beta_2})
+}/{D}\end{aligned}\end{align} \]</div>
+<p>The SH System</p>
+<div class="math notranslate nohighlight">
+\[ \begin{align}\begin{aligned}R_{SS} &amp;= {
+(\mu_1\eta_{\beta1}-\mu_2\eta_{\beta2}})/
+({\mu_1\eta_{\beta1}+\mu_2\eta_{\beta2}
+})\\T_{SS} &amp;= {
+(2\mu_1\eta_{\beta1}})/
+({\mu_1\eta_{\beta1}+\mu_2\eta_{\beta2}})\end{aligned}\end{align} \]</div>
+<p>where,</p>
+<div class="math notranslate nohighlight">
+\[ \begin{align}\begin{aligned}\eta_{\alpha} &amp;= \sqrt{\frac{1}{\alpha^{2}}-p^{2}}\\\mu_1 &amp;= \rho_1\beta_1^2\\a &amp;= \rho_2\left(1-2\beta_2^2p^2\right)
+     -\rho_1\left(1-2\beta_1^2p^2\right)\\b &amp;= \rho_2\left(1-2\beta_2^2p^2\right)
+     +2\rho_1\beta_1^2p^2,\\c &amp;= \rho_1\left(1-2\beta_1^2p^2\right)
+     +2\rho_2\beta_2^2p^2,\\d &amp;= 2\left(\rho_2\beta_2^2-\rho_1\beta_1^2\right)\\\eta_{\beta} &amp;= \sqrt{\frac{1}{\beta^{2}}-p^{2}}\\\mu_2 &amp;= \rho_2\beta_2^2\\E &amp;= b\eta_{\alpha1}+c\eta_{\alpha2}\\F &amp;= b\eta_{\beta1}+c\eta_{\beta2}\\G &amp;= a-d\eta_{\alpha1}\eta_{\beta2}\\H &amp;= a-d\eta_{\alpha2}\eta_{\beta1}\\D &amp;= EF+GHp2\\\rho, \alpha,\beta: \text{density, P- and S-wave velocities}\end{aligned}\end{align} \]</div>
+<p>Corrections to Table 13.1 of <span class="bibtex-citation" id="id5">Ammon <em>et al.</em> [<a class="reference internal" href="bibliography.html#id25" title="Charles J. Ammon, Aaron A. Velasco, Thorne Lay, and Terry C. Wallace. Foundations of Modern Global Seismology. Academic Press, second edition edition, 2020. ISBN 978-0-12-815679-7. doi:10.1016/C2017-0-03756-4.">AVLW20</a>]</span>:</p>
+<p>In the P-SV system, the <span class="math notranslate nohighlight">\(R_{SS}\)</span> expression in <span class="bibtex-citation" id="id6">Ammon <em>et al.</em> [<a class="reference internal" href="bibliography.html#id25" title="Charles J. Ammon, Aaron A. Velasco, Thorne Lay, and Terry C. Wallace. Foundations of Modern Global Seismology. Academic Press, second edition edition, 2020. ISBN 978-0-12-815679-7. doi:10.1016/C2017-0-03756-4.">AVLW20</a>]</span> contains <span class="math notranslate nohighlight">\(b\eta_{\alpha2}\eta_{\beta1}\)</span>, which should instead be <span class="math notranslate nohighlight">\(d\eta_{\alpha2}\eta_{\beta1}\)</span>.</p>
+<p>Similarly, the <span class="math notranslate nohighlight">\(T_{SS}\)</span> expression contains <span class="math notranslate nohighlight">\(2\rho_2\eta_{\beta1}\)</span>, which should instead be <span class="math notranslate nohighlight">\(2\rho_1\eta_{\beta1}\)</span>.</p>
+</div></blockquote>
+<p>S2. <strong>Fluid-fluid displacement reflection and transmission coefficients.</strong></p>
+<blockquote>
+<div><p>Incident P</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[ \begin{align}\begin{aligned}R_{PP}
+ &amp;=
+ {{
+[\rho_1\eta_{\alpha2}
+-
+\rho_2\eta_{\alpha1}
+}]/{D_{ff}}}\\T_{PP}
+ &amp;=
+ {2\rho_1
+\left({\alpha_1}{\alpha_2^{-1}}\right)
+\eta_{\alpha1}
+}/{D_{ff}}\end{aligned}\end{align} \]</div>
+</div></blockquote>
+<p>where,</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[ D_{ff}=
+\rho_2\eta_{\alpha1}
++
+\rho_1\eta_{\alpha2}.\]</div>
+</div></blockquote>
+</div></blockquote>
+<p>S3. <strong>Solid-fluid and Fluid-solid displacement reflection and transmission coefficients.</strong></p>
+<blockquote>
+<div><p>Incident P--SV  From Solid (Medium 1)</p>
+<div class="math notranslate nohighlight">
+\[ \begin{align}\begin{aligned}R_{PP}
+  &amp;=
+{[\eta_{\alpha1}
+\left(
+4\beta_1^{4}p^{2}\rho_1\eta_{\alpha2}\eta_{\beta1}
++\rho_2\right)
+-
+\rho_1\eta_{\alpha2}
+C_{sf}^{2}
+}]/{D_{sf}}\\R_{PS}
+  &amp;=
+{-4\alpha_1\beta_1
+p\rho_1
+\eta_{\alpha1}\eta_{\alpha2}
+C_{sf}
+}/{D_{sf}}\\T_{PP}
+  &amp;=
+{
+2\left({\alpha_1}/{\alpha_2}\right)
+\rho_1\eta_{\alpha1}
+C_{sf}
+}/{D_{sf}}\\R_{SS}
+ &amp;=
+[{
+\rho_1\eta_{\alpha2}
+C_{sf}^{2}
++
+\eta_{\alpha1}
+\left(
+\rho_2
+-
+4\beta_1^{4}p^{2}\rho_1
+\eta_{\alpha2}\eta_{\beta1}
+\right)
+}]
+/{D_{sf}}\\R_{SP}
+ &amp;=
+{4\alpha_1^{-1}\beta_1^{3}\rho_1
+p
+\eta_{\alpha2}\eta_{\beta1}
+C_{sf}
+}
+/{D_{sf}}\\T_{SP}
+ &amp;=
+{
+4\alpha_2^{-1}\beta_1^{3}\rho_1
+p
+\eta_{\alpha1}\eta_{\beta1}
+}
+/{D_{sf}}\end{aligned}\end{align} \]</div>
+<p>Incident SH  From Solid (Medium 1)</p>
+<div class="math notranslate nohighlight">
+\[R_{ss} = 1\]</div>
+<p>Incident P  From Fluid (Medium 1)</p>
+<div class="math notranslate nohighlight">
+\[ \begin{align}\begin{aligned}R_{PP}
+  &amp;=
+{{
+\left[
+-\rho_2\eta_{\alpha1}
+\left(
+4\beta_2^{4}p^{2}\eta_{\alpha2}\eta_{\beta2}
++C_{fs}^{2}
+\right)
++\rho_1\eta_{\alpha2}
+\right]
+(\alpha_2^{2}\beta_2^{-1}\rho_1^{-1})
+}
+/{D_{fs}}}\\T_{PP}
+  &amp;=
+{
+-2\alpha_1\alpha_2
+\eta_{\alpha1}
+C_{fs}
+\beta_2^{-1}
+}
+/{D_{fs}}\\T_{PS}  &amp;=
+{4\alpha_1\alpha_2^{2}
+p
+\eta_{\alpha1}
+\eta_{\alpha2}
+/D_{fs}}\end{aligned}\end{align} \]</div>
+<p>where,</p>
+<div class="math notranslate nohighlight">
+\[ \begin{align}\begin{aligned}D_{sf} &amp;=  \rho_2\eta_{\alpha1}
++\rho_1\eta_{\alpha2}
+[4\beta_1^{4}p^{2}
+\eta_{\alpha1}\eta_{\beta1}
++(C_{sf})^{2}]\\C_{sf} &amp;=  1-2\beta_1^{2}p^{2}\\D_{fs} &amp;=
+-{\alpha_2^{2}}{(\beta_2\rho_1)^{-1}}
+\Big[
+4\rho_2\beta_2^{4}p^{2}
+\eta_{\alpha1}\eta_{\alpha2}\eta_{\beta2}
++\rho_2C_{fs}^{2}\eta_{\alpha1}
++2\rho_1\beta_2^{2}p^{2}\eta_{\alpha2}
++\rho_1C_{fs}\eta_{\alpha2}
+\Big]\\C_{fs} &amp;=  1-2\beta_2^{2}p^{2}\end{aligned}\end{align} \]</div>
+<p>The fluid-to-solid coefficients here are significantly different from
+Table 13.2 in <span class="bibtex-citation" id="id7">Ammon <em>et al.</em> [<a class="reference internal" href="bibliography.html#id25" title="Charles J. Ammon, Aaron A. Velasco, Thorne Lay, and Terry C. Wallace. Foundations of Modern Global Seismology. Academic Press, second edition edition, 2020. ISBN 978-0-12-815679-7. doi:10.1016/C2017-0-03756-4.">AVLW20</a>]</span>. We show our calculations in the
+Jupyter notebook refltrans.ipynb in this
+<a class="reference external" href="https://zenodo.org/records/22086196">Zenodo repository</a>.</p>
+</div></blockquote>
+<p>S4. <strong>Free-surface displacement reflection and transmission coefficients.</strong></p>
+<blockquote>
+<div><p>Incident P--SV  From Solid</p>
+<div class="math notranslate nohighlight">
+\[ \begin{align}\begin{aligned}R_{PP}
+ &amp;=
+ {\Big[
+-\left({\beta^{-2}}-2p^2\right)^2
++4p^2\eta_{\alpha}\eta_{\beta}
+}\Big]/{D_{sfree}}\\R_{PS}
+ &amp;=
+{{
+4\left({\alpha}{\beta^{-1}}\right)
+p\,\eta_{\alpha1}
+\left({\beta^{-2}}-2p^2\right)
+}/{D_{sfree}}}\\R_{SP}
+&amp;=
+{{
+4\left({\beta}{\alpha^{-1}}\right)
+p\,\eta_{\beta}
+\left({\beta^{-2}}-2p^2\right)
+}/{D_{sfree}}}\\R_{SS}
+&amp;=
+{\Big[({\beta^{-2}}-2p^2)^2
+-
+4p^2\eta_{\alpha}\eta_{\beta}
+}\Big]/ {D_{sfree}}\end{aligned}\end{align} \]</div>
+<p>Incident SH  From Solid</p>
+<div class="math notranslate nohighlight">
+\[R_{ss} = 1\]</div>
+<p>Incident P  From Fluid</p>
+<div class="math notranslate nohighlight">
+\[R_{pp} = 1\]</div>
+<p>where,</p>
+<div class="math notranslate nohighlight">
+\[D_{sfree} =
+\left({\beta^{-2}}-2p^2\right)^2
++
+4p^2\eta_{\alpha}\eta_{\beta}\]</div>
+<p>Corrections in Table 13.3 <span class="bibtex-citation" id="id8">Ammon <em>et al.</em> [<a class="reference internal" href="bibliography.html#id25" title="Charles J. Ammon, Aaron A. Velasco, Thorne Lay, and Terry C. Wallace. Foundations of Modern Global Seismology. Academic Press, second edition edition, 2020. ISBN 978-0-12-815679-7. doi:10.1016/C2017-0-03756-4.">AVLW20</a>]</span>
+<span class="math notranslate nohighlight">\(R_{ss}\)</span> is missing a multiplication factor of -1.</p>
+</div></blockquote>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+    <div class="clearer"></div>
+  </div> 
+    <div class="footer">
+      &#169;2026, Philip Crotwell.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.2.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/amplitude_formula.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+
+  <style>
+    @media screen and (min-width: 876px) {
+      div.body { max-width: 95%;}
+      div.document { width: unset;}
+      div.sphinxsidebar { margin-left: 10px; margin-right: 10px;}
+    }
+  </style>
+
+
+  </body>
+</html>

@@ -5,13 +5,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>TauP SetSac &#8212; TauP 3.2.1 documentation</title>
+    <title>TauP SetSac &#8212; TauP 3.2.2-SNAPSHOT_2026-11-30T165621 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
     <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
     <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=f6a572b4" />
-    <script src="_static/documentation_options.js?v=eb155f5e"></script>
-    <script src="_static/doctools.js?v=9bcbadda"></script>
-    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/documentation_options.js?v=71f2c7d9"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="TauP VelocityMerge" href="taup_velmerge.html" />
@@ -37,7 +37,7 @@
 
 
 
-<p class="blurb">Flexible Seismic Travel-Time and Raypath Utilities. Version 3.2.1</p>
+<p class="blurb">Flexible Seismic Travel-Time and Raypath Utilities. Version 3.2.2-SNAPSHOT_2026-11-30T165621</p>
 
 
 
@@ -130,7 +130,7 @@
   <section id="taup-setsac">
 <span id="id1"></span><h1>TauP SetSac<a class="headerlink" href="#taup-setsac" title="Link to this heading">¶</a></h1>
 <p>TauP SetSac uses the depth and distance information in
-<em>SAC</em> <span id="id2">Tull [<a class="reference internal" href="bibliography.html#id23" title="Joseph E. Tull. SAC - Seismic Analysis Code: User's Manual. Lawrence Livermore National Laboratory, Livermore, CA, revision 2 edition, 1989.">Tul89</a>]</span>
+<em>SAC</em> <span class="bibtex-citation" id="id2">Tull [<a class="reference internal" href="bibliography.html#id24" title="Joseph E. Tull. SAC - Seismic Analysis Code: User's Manual. Lawrence Livermore National Laboratory, Livermore, CA, revision 2 edition, 1989.">Tul89</a>]</span>
 file headers to
 put theoretical arrival times into the <code class="code docutils literal notranslate"><span class="pre">t0</span></code>--<code class="code docutils literal notranslate"><span class="pre">t9</span></code>
 header variables. The header variable for a phase can be specified with by
@@ -159,7 +159,7 @@ printed if the depth
 appears to be in kilometers, i.e. it is &lt; 1000, and <code class="code docutils literal notranslate"><span class="pre">--evdpkm</span></code> is not used.
 This can be safely ignored
 if the event really is less than 1000 meters deep. See the <em>SAC</em>
-manual <span id="id3">Tull [<a class="reference internal" href="bibliography.html#id23" title="Joseph E. Tull. SAC - Seismic Analysis Code: User's Manual. Lawrence Livermore National Laboratory, Livermore, CA, revision 2 edition, 1989.">Tul89</a>]</span> for confirmation.</p>
+manual <span class="bibtex-citation" id="id3">Tull [<a class="reference internal" href="bibliography.html#id24" title="Joseph E. Tull. SAC - Seismic Analysis Code: User's Manual. Lawrence Livermore National Laboratory, Livermore, CA, revision 2 edition, 1989.">Tul89</a>]</span> for confirmation.</p>
 <p>The <em>SAC</em> files must have <code class="code docutils literal notranslate"><span class="pre">evdp</span></code> and the <code class="code docutils literal notranslate"><span class="pre">o</span></code> marker set.
 Also, if <code class="code docutils literal notranslate"><span class="pre">gcarc</span></code> or <code class="code docutils literal notranslate"><span class="pre">dist</span></code> is not
 set then TauP SetSac can calculate a distance only if
@@ -228,7 +228,7 @@ Options:
       --planet=&lt;planet&gt;      Geodesic for planets, for distance calculations
                                when --geodetic, one of: EARTH, MOON, MARS,
                                VENUS, MERCURY, CERES, JUPITER, SATURN, URANUS,
-                               NEPTUNE.
+                               NEPTUNE, PLUTO.
       --prop=&lt;toolPropsFilename&gt;
                              load defaults from properties file
       --sta, --station=lat lon
@@ -239,13 +239,13 @@ Model Args
   -h, --evdepth, --sourcedepth=depth[,depth...]
                              source depth in km, default is 0.0
       --mod, --model=&lt;modelName&gt;
-                             use velocity model &quot;modelName&quot; for calculations.
+                             use velocity model "modelName" for calculations.
                              Default is iasp91. Other builtin models include
                                prem, ak135, ak135fcont, and ak135favg.
       --scat, --scatter=depth deg
                              scattering depth and distance in degrees, which
-                               may be negative. Only effects phases with &#39;o&#39; or
-                               &#39;O&#39; in the phase name.
+                               may be negative. Only effects phases with 'o' or
+                               'O' in the phase name.
       --stadepth, --receiverdepth=depth[,depth...]
                              the receiver depth in km for stations not at the
                                surface
@@ -269,7 +269,7 @@ Phase Names
       &#169;2026, Philip Crotwell.
       
       |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.2.0</a>
       &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
       
       |

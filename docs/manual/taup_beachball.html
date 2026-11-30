@@ -5,13 +5,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>TauP Beachball &#8212; TauP 3.2.1 documentation</title>
+    <title>TauP Beachball &#8212; TauP 3.2.2-SNAPSHOT_2026-11-30T165621 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
     <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
     <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=f6a572b4" />
-    <script src="_static/documentation_options.js?v=eb155f5e"></script>
-    <script src="_static/doctools.js?v=9bcbadda"></script>
-    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/documentation_options.js?v=71f2c7d9"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="TauP Spikes" href="taup_spikes.html" />
@@ -37,7 +37,7 @@
 
 
 
-<p class="blurb">Flexible Seismic Travel-Time and Raypath Utilities. Version 3.2.1</p>
+<p class="blurb">Flexible Seismic Travel-Time and Raypath Utilities. Version 3.2.2-SNAPSHOT_2026-11-30T165621</p>
 
 
 
@@ -149,7 +149,7 @@ a few arrivals.</p>
   <metadata>
     <taup>
       <command>taup beachball &#45;&#45;bbtype ampp &#45;&#45;phasecircles &#45;&#45;degree 210 &#45;&#45;az 222 &#45;&#45;evdepth 607 &#45;&#45;model prem &#45;&#45;phase PKP,PKIKP,SKS &#45;&#45;strikediprake 17 7 -62 &#45;&#45;svg -o stdout </command>
-      <version>3.2.0</version>
+      <version>3.2.2-SNAPSHOT_2026-09-16T133730</version>
       <a href="https://github.com/crotwell/TauP">https://github.com/crotwell/TauP</a>
     </taup>
   </metadata>
@@ -191,6 +191,9 @@ g.fault polyline {
 g.fault polyline.aux {
   stroke: goldenrod;
 }
+g.eigen text {
+  font: italic 10px serif;
+}
 g.eigen circle.compress {
   fill: darkcyan;
   stroke: darkcyan;
@@ -204,6 +207,13 @@ g.eigen circle.dilitate {
 }
 g.eigen text.dilitate {
   fill: firebrick;
+}
+g.eigen circle.nullaxis {
+  fill: black;
+  stroke: black;
+}
+g.eigen text.nullaxis {
+  fill: black;
 }
 g.arrival circle.dilitate {
   fill: skyblue;
@@ -130158,27 +130168,33 @@ circle.discontinuity.iocb {
 <g class="eigen">
 <g>
 <title>P Axis</title>
-<text class="arrival compress"  x="34.155323" y="-9.08239" > P</text>
+<circle class="compress" cx="34.155323" cy="-9.08239" r="0.4166667" />
+<text class="compress"  dx="1"  x="34.155323" y="-9.08239" > P</text>
 </g>
 <g>
 <title>T Axis</title>
-<text class="arrival dilitate"  x="-47.49038" y="6.833033" > T</text>
+<circle class="dilitate" cx="-47.49038" cy="6.833033" r="0.4166667" />
+<text class="dilitate"  dx="1"  x="-47.49038" y="6.833033" > T</text>
 </g>
 <g>
 <title>Null Axis</title>
-<text class="arrival "  x="17.731745" y="92.753586" > N</text>
+<circle class="nullaxis" cx="17.731745" cy="92.753586" r="0.4166667" />
+<text class="nullaxis"  dx="1"  x="17.731745" y="92.753586" > N</text>
 </g>
 <g>
 <title>P Axis</title>
-<text class="arrival compress"  x="34.155323" y="-9.08239" > P</text>
+<circle class="compress" cx="34.155323" cy="-9.08239" r="0.4166667" />
+<text class="compress"  dx="1"  x="34.155323" y="-9.08239" > P</text>
 </g>
 <g>
 <title>T Axis</title>
-<text class="arrival dilitate"  x="-47.49038" y="6.833033" > T</text>
+<circle class="dilitate" cx="-47.49038" cy="6.833033" r="0.4166667" />
+<text class="dilitate"  dx="1"  x="-47.49038" y="6.833033" > T</text>
 </g>
 <g>
 <title>Null Axis</title>
-<text class="arrival "  x="17.731745" y="92.753586" > N</text>
+<circle class="nullaxis" cx="17.731745" cy="92.753586" r="0.4166667" />
+<text class="nullaxis"  dx="1"  x="17.731745" y="92.753586" > N</text>
 </g>
 </g>
 <g class="arrival">
@@ -130211,11 +130227,20 @@ circle.discontinuity.iocb {
   </g> <!-- end translate -->
   </g> 
 </svg>
+<p>The <code class="code docutils literal notranslate"><span class="pre">--arrows</span></code> draws the magnitude of the motion as an arrow on the plot.
+For the P wave beachball, the sense of the arrow is perpendicular to the sphere,
+so arrow towards the center represent dilitational P wave motion, while
+arrows away from the center represent compressional motion. For the three
+S wave plots, the sense of the arrow is tangential to the surface of the sphere.
+So for Sv motion, an arrow away from the center represents a tangential motion with
+both an upward component and a horizontal away from the source component.
+For Sh motion it is horizontal vector tangent to the sphere. And for S it is
+the vector sum of Sv and Sh.</p>
 <p>The usage is:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Usage: taup beachball [--arrows] [--debug] [--geodetic] [--geodetic] [--help]
-                      [--legend] [--phasecircles] [--verbose]
-                      [--attenuationfreq=&lt;attenuationFreq&gt;] [--az=&lt;azimuth&gt;]
-                      [--az=&lt;azimuth&gt;] [--baz=&lt;backAzimuth&gt;]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Usage: taup beachball [--arrows] [--debug] [--ellipticity] [--geodetic]
+                      [--geodetic] [--help] [--legend] [--phasecircles]
+                      [--verbose] [--attenuationfreq=&lt;attenuationFreq&gt;]
+                      [--az=&lt;azimuth&gt;] [--az=&lt;azimuth&gt;] [--baz=&lt;backAzimuth&gt;]
                       [--baz=&lt;backAzimuth&gt;] [--color=&lt;coloring&gt;]
                       [--equitorialradius=m] [--equitorialradius=m]
                       [--gridstep=&lt;gridAngleStep&gt;] [--hemi=type]
@@ -130226,6 +130251,7 @@ circle.discontinuity.iocb {
                       [--numpoints=&lt;numPoints&gt;] [-o=&lt;outFile&gt;]
                       [--planet=&lt;planet&gt;] [--planet=&lt;planet&gt;]
                       [--prop=&lt;toolPropsFilename&gt;] [--qml=&lt;quakemlFilename&gt;]
+                      [--siderealday=&lt;siderealDay&gt;]
                       [--staxml=&lt;stationxmlFilename&gt;] [-b=type]... [--eid=evt[,
                       evt...]]... [--sid=sta[,sta...]]... [--evt=lat lon]...
                       [--evt=lat lon]... [--sta=lat lon]... [--sta=lat lon]...
@@ -130264,6 +130290,8 @@ Options:
       --eid=evt[,evt...]     event id, like us7000pn9s, for lookup via USGS
                                fdsn event web service. Creates a distance if
                                station is also given.
+      --ellipticity          Apply ellipticity correction to time, as
+                               implemented by ellipticipy
       --gridstep=&lt;gridAngleStep&gt;
                              Step in degrees for griding the background
                                radiation pattern for svg image
@@ -130294,6 +130322,9 @@ Options:
       --sid=sta[,sta...]     station id, like CO.HAW or FDSN:CO_HAW, for lookup
                                via fedcat web service. Creates a distance if
                                event is also given.
+      --siderealday=&lt;siderealDay&gt;
+                             Sidereal length of day for ellipticity correction,
+                               in seconds, defaults to Earth value of 86164.0905
       --staxml=&lt;stationxmlFilename&gt;
                              StationXML file to extract station latitudes and
                                longitudes from
@@ -130306,13 +130337,13 @@ Model Args
   -h, --evdepth, --sourcedepth=depth[,depth...]
                              source depth in km, default is 0.0
       --mod, --model=&lt;modelName&gt;
-                             use velocity model &quot;modelName&quot; for calculations.
+                             use velocity model "modelName" for calculations.
                              Default is iasp91. Other builtin models include
                                prem, ak135, ak135fcont, and ak135favg.
       --scat, --scatter=depth deg
                              scattering depth and distance in degrees, which
-                               may be negative. Only effects phases with &#39;o&#39; or
-                               &#39;O&#39; in the phase name.
+                               may be negative. Only effects phases with 'o' or
+                               'O' in the phase name.
       --stadepth, --receiverdepth=depth[,depth...]
                              the receiver depth in km for stations not at the
                                surface
@@ -130402,7 +130433,7 @@ Lat,Lon influenced by:
       --planet=&lt;planet&gt;      Geodesic for planets, for distance calculations
                                when --geodetic, one of: EARTH, MOON, MARS,
                                VENUS, MERCURY, CERES, JUPITER, SATURN, URANUS,
-                               NEPTUNE.
+                               NEPTUNE, PLUTO.
       --sta, --station=lat lon
                              station latitude and longitude. Creates a distance
                                if event is also given.
@@ -130427,7 +130458,7 @@ Output Type:
       &#169;2026, Philip Crotwell.
       
       |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.2.0</a>
       &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
       
       |

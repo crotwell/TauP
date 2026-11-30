@@ -5,13 +5,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>TauP Find &#8212; TauP 3.2.1 documentation</title>
+    <title>TauP Find &#8212; TauP 3.2.2-SNAPSHOT_2026-11-30T165621 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
     <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
     <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=f6a572b4" />
-    <script src="_static/documentation_options.js?v=eb155f5e"></script>
-    <script src="_static/doctools.js?v=9bcbadda"></script>
-    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/documentation_options.js?v=71f2c7d9"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="TauP Curve" href="taup_curve.html" />
@@ -37,7 +37,7 @@
 
 
 
-<p class="blurb">Flexible Seismic Travel-Time and Raypath Utilities. Version 3.2.1</p>
+<p class="blurb">Flexible Seismic Travel-Time and Raypath Utilities. Version 3.2.2-SNAPSHOT_2026-11-30T165621</p>
 
 
 
@@ -183,19 +183,19 @@ and 420 seconds at 35 degrees away. If your seismogram contained what appears
 to be an arrival at roughly 410 seconds, this would give some possible phases
 that may explain it.</p>
 <p>The usage is:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Usage: taup find [--amp] [--debug] [--help] [--onlynameddiscon] [--pwaveonly]
-                 [--showrayparam] [--swaveonly] [--verbose]
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Usage: taup find [--amp] [--debug] [--ellipticity] [--help] [--onlynameddiscon]
+                 [--pwaveonly] [--showrayparam] [--swaveonly] [--verbose]
                  [--attenuationfreq=&lt;attenuationFreq&gt;] [--az=&lt;azimuth&gt;]
                  [--deltatime=dt] --max=&lt;maxActions&gt; [--mw=&lt;mw&gt;]
                  [--numattenuationfreq=&lt;numFrequencies&gt;] [-o=&lt;outFile&gt;]
-                 [--prop=&lt;toolPropsFilename&gt;] [--deg=d[,d...]]...
-                 [--rayparamdeg=s/deg [s/deg]]... [--rayparamkm=s/km [s/km]]...
-                 [--time=t [t]]... [--strikediprake=strike dip rake]...
-                 [--exclude=depth[,depth...]...]... [[--mod=&lt;modelName&gt;]
-                 [-h=depth[,depth...]]... [--stadepth=depth[,depth...]]...
-                 [--scat=depth deg]...] [[-p=phase[,phase...]]...
-                 [--phasefile=&lt;phaseFiles&gt;]...] [--csv | --html | --json |
-                 --text]
+                 [--prop=&lt;toolPropsFilename&gt;] [--siderealday=&lt;siderealDay&gt;]
+                 [--deg=d[,d...]]... [--rayparamdeg=s/deg [s/deg]]...
+                 [--rayparamkm=s/km [s/km]]... [--time=t [t]]... [--evt=lat
+                 lon]... [--strikediprake=strike dip rake]... [--exclude=depth[,
+                 depth...]...]... [[--mod=&lt;modelName&gt;] [-h=depth[,depth...]]...
+                 [--stadepth=depth[,depth...]]... [--scat=depth deg]...]
+                 [[-p=phase[,phase...]]... [--phasefile=&lt;phaseFiles&gt;]...]
+                 [--csv | --html | --json | --text]
 Find seismic phases in an earth model.
 
 Options:
@@ -205,13 +205,19 @@ Options:
                            attenuation frequency for amplitude calculations,
                              default is 1.0
       --az, --azimuth=&lt;azimuth&gt;
-                           azimuth in degrees, for amp calculations
+                           azimuth in degrees, for ellipticity or amp
+                             calculations
       --debug              enable debugging output
       --deg, --degree=d[,d...]
                            distance in degrees
       --deltatime=dt       find arrivals within the +- deltatime in seconds,
                              --times must have single time. Default value is
                              5.0.
+      --ellipticity        Apply ellipticity correction to time, as implemented
+                             by ellipticipy
+      --evt, --event=lat lon
+                           event latitude and longitude.  Creates a distance if
+                             station is also given.
       --exclude=depth[,depth...]...
                            Exclude boundaries from phase conversion or
                              reflection interactions
@@ -237,6 +243,9 @@ Options:
                            only keep phases that overlap the given ray
                              parameter range in s/km
       --showrayparam       show min and max ray parameter for each phase name
+      --siderealday=&lt;siderealDay&gt;
+                           Sidereal length of day for ellipticity correction,
+                             in seconds, defaults to Earth value of 86164.0905
       --strikediprake=strike dip rake
                            fault strike, dip and rake for amplitude
                              calculations. If not given radiation pattern is
@@ -248,12 +257,12 @@ Model Args
   -h, --evdepth, --sourcedepth=depth[,depth...]
                            source depth in km, default is 0.0
       --mod, --model=&lt;modelName&gt;
-                           use velocity model &quot;modelName&quot; for calculations.
+                           use velocity model "modelName" for calculations.
                            Default is iasp91. Other builtin models include
                              prem, ak135, ak135fcont, and ak135favg.
       --scat, --scatter=depth deg
                            scattering depth and distance in degrees, which may
-                             be negative. Only effects phases with &#39;o&#39; or &#39;O&#39;
+                             be negative. Only effects phases with 'o' or 'O'
                              in the phase name.
       --stadepth, --receiverdepth=depth[,depth...]
                            the receiver depth in km for stations not at the
@@ -283,7 +292,7 @@ Output Type:
       &#169;2026, Philip Crotwell.
       
       |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.2.0</a>
       &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
       
       |
