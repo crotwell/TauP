@@ -229,8 +229,8 @@ dependencies {
     implementation("net.sf.geographiclib:GeographicLib-Java:2.1")
     implementation("org.json:json:20260814")
     implementation("com.google.code.gson:gson:2.15.0")
-    implementation("edu.sc.seis:seisFile:2.4.1")
-    //implementation("edu.sc.seis:seisFile:2.4.1-SNAPSHOT")
+    //implementation("edu.sc.seis:seisFile:2.4.1")
+    implementation("edu.sc.seis:seisFile:2.4.2-SNAPSHOT")
     implementation("edu.sc.seis:seedCodec:1.2.0")
 
     // temporary use modified picocli to allow sort of ArgGroup options
@@ -538,6 +538,8 @@ tasks.register<Sync>("copySphinxToDocs") {
   exclude(".buildinfo")
 }
 tasks.register("sphinx") {
+  group="Documentation"
+  description="Generate Sphinx html documentation"
   dependsOn("sphinxMakeHtml")
   dependsOn("copySphinxToDocs")
 }
