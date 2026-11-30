@@ -44,6 +44,7 @@ import org.json.JSONObject;
 import picocli.CommandLine;
 
 import java.io.*;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -122,7 +123,19 @@ public class TauP_Spikes extends TauP_AbstractPhaseTool {
                 try {
                     for (MSeed3Record ms3r : allRecords) {
                         SacTimeSeries sac = MSeed3Convert.convert3ToSac(ms3r);
+                        sac.getHeader().setB(0);
                         setOutFileBase("taup_spikes_" + sac.getHeader().getGcarc()+"_"+sac.getHeader().getKcmpnm());
+                        MSeed3EH bag = new MSeed3EH(ms3r.getExtraHeaders());
+                        int sacTNum = 0;
+                        Instant oTime = bag.quakeTime();
+                        for (Marker m : bag.getMarkers()) {
+                            if (!m.getName().equals(MSeed3EH.MARKER_NAME_ORIGIN)) {
+                                Duration d = Duration.between(oTime, m.getTime());
+                                sac.getHeader().setTHeader(sacTNum, d.toMillis() / 1000.0f, m.getName());
+                                sacTNum++;
+                            }
+                            if (sacTNum > 9) {break;}
+                        }
                         DataOutputStream dos = getOutputStream();
                         sac.write(dos);
                         dos.close();
@@ -662,8 +675,9 @@ public class TauP_Spikes extends TauP_AbstractPhaseTool {
         return outputTypeArgs.getOutFileExtension();
     }
 
-    public List<RayCalculateable> getRayCalculatables() throws TauModelException {
-        List<RayCalculateable> out = distanceArgs.getRayCalculatables(sourceArgs, geodeticArgs, modelArgs);
+    public List<RayCalculateable> getRayCalculatables() throws TauPException {
+        DistanceArgs dArgs = distanceArgs.createDistanceArgs(geodeticArgs, qmlStaxmlArgs, modelArgs);
+        List<RayCalculateable> out = dArgs.getRayCalculatables(sourceArgs);
         if (geodeticArgs.hasAzimuth()) {
             for (RayCalculateable rc : out) {
                 if (!rc.hasAzimuth()) {

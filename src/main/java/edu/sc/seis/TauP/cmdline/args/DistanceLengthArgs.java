@@ -17,8 +17,11 @@ public class DistanceLengthArgs {
         ModelArgs tmpModelArgs = new ModelArgs();
         tmpModelArgs.setSourceDepths(sourceDepths);
         tmpModelArgs.setReceiverDepths(receiverDepths);
+        return createDistanceArgs(geodeticArgs, qmlStaxmlArgs, tmpModelArgs);
+    }
 
-        DistanceArgs out = new DistanceArgs(tmpModelArgs);
+    public DistanceArgs createDistanceArgs(GeodeticArgs geodeticArgs, QmlStaxmlArgs qmlStaxmlArgs, ModelArgs modelArgs) {
+        DistanceArgs out = new DistanceArgs(modelArgs);
         out.distArgs = new DistanceRayArgs();
         out.distArgs.degreeRange = degreeRange;
         out.distArgs.degreesList = degreesList;
@@ -28,22 +31,6 @@ public class DistanceLengthArgs {
         out.qmlStaxmlArgs = qmlStaxmlArgs;
         return out;
     }
-
-    public List<RayCalculateable> getRayCalculatables(SeismicSourceArgs sourceArgs, GeodeticArgs geodeticArgs, ModelArgs modelArgs) throws TauModelException {
-        List<RayCalculateable> out = new ArrayList<>();
-        List<DistanceCalc> distCalcList = geodeticArgs.createDistanceCalcs(modelArgs.getTauModel().getVelocityModel());
-        out.addAll(getLengthDistances(distCalcList));
-        if (sourceArgs != null) {
-            SeismicSource ss = new SeismicSource(sourceArgs.getMw(), sourceArgs.getFaultPlane());
-            for (RayCalculateable rc : out) {
-                if (!rc.hasSeismicSource()) {
-                    rc.setSeismicSource(ss);
-                }
-            }
-        }
-        return out;
-    }
-
 
     public List<DistanceRay> getLengthDistances(List<DistanceCalc> distCalcList) {
         List<DistanceRay> simpleDistanceList = new ArrayList<>();
