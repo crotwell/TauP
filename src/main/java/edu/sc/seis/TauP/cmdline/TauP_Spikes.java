@@ -744,7 +744,7 @@ public class TauP_Spikes extends TauP_AbstractPhaseTool {
     /**
      * deltaT of the seismogram, default is .05 which gives 20 sps.
      */
-    @CommandLine.Option(names = "sps",
+    @CommandLine.Option(names = "--sps",
             defaultValue = "20",
             description = "Samples per second for the output seismogram, defaults to $DEFAULT_VALUE"
     )
