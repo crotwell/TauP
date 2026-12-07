@@ -225,7 +225,9 @@ public class TauP_Path extends TauP_AbstractRayTool {
 				if (coloring.getColoring() != ColorType.wavetype) {
 					out.write("END\n");
 				}
-				printLabelsGMT(out, arrivalList);
+				if (isLabel) {
+					printLabelsGMT(out, arrivalList);
+				}
 				out.println("# end postscript");
 				out.println("gmt end ");
 			}
