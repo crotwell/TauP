@@ -52,7 +52,7 @@ public class TauP_Time extends TauP_AbstractRayTool {
     @CommandLine.Option(names = {"--first", "--onlyfirst"}, description = "only output the first arrival for each phase, no triplications")
     protected boolean onlyFirst = false;
 
-    @CommandLine.Option(names = {"--derivative"}, description = "include derivative calculations")
+    @CommandLine.Option(names = {"--derivative"}, description = "include source, receiver velocity and dp/ddeg")
     protected boolean withDerivative = false;
 
 
@@ -333,11 +333,11 @@ public class TauP_Time extends TauP_AbstractRayTool {
             lineTwo.add("Slow");
             lineOne.add("Source");
             lineTwo.add("Radius");
-            lineOne.add("Station");
+            lineOne.add("Receiver");
             lineTwo.add("Vel");
             lineOne.add("Radial");
             lineTwo.add("Slow");
-            lineOne.add("Station");
+            lineOne.add("Receiver");
             lineTwo.add("Radius");
             lineOne.add("dp/");
             lineTwo.add("ddeg");
