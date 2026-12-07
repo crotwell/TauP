@@ -2,7 +2,6 @@
 [![Maven Central](https://img.shields.io/maven-central/v/edu.sc.seis/TauP.svg?label=Maven%20Central)](https://search.maven.org/search?q=g:%22edu.sc.seis%22%20AND%20a:%22TauP%22)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.10794857.svg)](https://doi.org/10.5281/zenodo.10794857)
  [![javadoc](https://javadoc.io/badge2/edu.sc.seis/TauP/javadoc.svg)](https://javadoc.io/doc/edu.sc.seis/TauP)
-[![taup](https://snapcraft.io/taup/badge.svg)](https://snapcraft.io/taup)
 [![Tests](https://github.com/crotwell/TauP/actions/workflows/gradle.yml/badge.svg)](https://github.com/crotwell/TauP/actions/workflows/gradle.yml)
 [![Documentation Status](https://readthedocs.org/projects/taup/badge/?version=latest)](https://taup.readthedocs.io/en/latest/?badge=latest)
 
@@ -34,7 +33,7 @@ as well as the
 [Zenodo DOI](https://zenodo.org/doi/10.5281/zenodo.22287948)
 for the version you are using.
 
-Crotwell, H. P. (2026). The TauP Toolkit (3.2.1). Zenodo. https://doi.org/10.5281/zenodo.22286994
+Crotwell, H. P. (2026). The TauP Toolkit (3.2.2-SNAPSHOT). Zenodo. https://doi.org/10.5281/zenodo.22287948
 
 Comments, criticism and random remarks may be sent to taup@seis.sc.edu.
 
@@ -54,7 +53,7 @@ taup --help
 ## Manually
 
 Download tarball from Zenodo here:
-https://zenodo.org/records/16884103
+https://zenodo.org/records/22287948
 or from the releases section on Github
 https://github.com/crotwell/TauP/releases
 
