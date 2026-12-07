@@ -77,7 +77,7 @@ public class ToolRun {
 		fileOut.close();
 	}
 
-    
+
     public static boolean dashEquals(String argName, String arg) {
         return arg.equalsIgnoreCase("-"+argName) || arg.equalsIgnoreCase("--"+argName);
     }
@@ -216,17 +216,25 @@ public class ToolRun {
 		}
 		CommandLine commandLine = new CommandLine(new edu.sc.seis.TauP.cmdline.ToolRun());
 		commandLine.setPosixClusteredShortOptionsAllowed(false);
-		if (TauPConfig.DEBUG) {
+
 			commandLine.setParameterExceptionHandler(new CommandLine.IParameterExceptionHandler() {
 
 				@Override
 				public int handleParseException(CommandLine.ParameterException ex, String[] strings) {
-					commandLine.getErr().println(commandLine.getColorScheme().stackTraceText(ex));
-					commandLine.getErr().println(commandLine.getColorScheme().errorText(ex.getMessage()));
-					return 3;
+					CommandLine cmd = ex.getCommandLine();
+					PrintWriter writer = cmd.getErr();
+					if (TauPConfig.DEBUG) {
+						writer.println(commandLine.getColorScheme().stackTraceText(ex));
+					}
+					writer.println(commandLine.getColorScheme().errorText(ex.getMessage())); // bold red
+					CommandLine.UnmatchedArgumentException.printSuggestions(ex, writer);
+					writer.println("Use --help to see all command line options.");
+
+					return cmd.getExitCodeExceptionMapper() != null
+							? cmd.getExitCodeExceptionMapper().getExitCode(ex)
+							: cmd.getCommandSpec().exitCodeOnInvalidInput();
 				}
 			});
-		}
 		CommandLine.IExecutionExceptionHandler errorHandler = new CommandLine.IExecutionExceptionHandler() {
 			public int handleExecutionException(Exception ex,
 												CommandLine commandLine,
