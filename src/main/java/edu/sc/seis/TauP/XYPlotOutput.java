@@ -102,7 +102,11 @@ public class XYPlotOutput {
 
             writer.println("# "+xyplotItem.label);
             // +" -lxxx"+xyplotItem.label
-            writer.println("gmt plot "+" -l'"+xyplotItem.label+"' "+lineColor+" <<END");
+            String legendEntry = "";
+            if (legendArgs.isLegend()) {
+                legendEntry = " -l'"+xyplotItem.label+"' ";
+            }
+            writer.println("gmt plot "+legendEntry+lineColor+" <<END");
             xyplotItem.asGMT(writer);
             writer.println("END");
             writer.println("# end of "+xyplotItem.label);

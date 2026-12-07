@@ -199,7 +199,9 @@ public class TauP_ReflTransPlot extends  TauP_Tool {
             GsonBuilder gsonBuilder = GsonUtil.createGsonBuilder();
             writer.println(gsonBuilder.create().toJson(rtResult));
             writer.flush();
-        } else if (getOutputFormat().equalsIgnoreCase(OutputTypes.TEXT) || getOutputFormat().equalsIgnoreCase(OutputTypes.GMT)) {
+        } else if (getOutputFormat().equalsIgnoreCase(OutputTypes.GMT)) {
+            xyOut.printAsGmtScript(writer, toolNameFromClass(this.getClass()), getCmdLineArgs(), outputTypeArgs, legendArgs);
+        } else if (getOutputFormat().equalsIgnoreCase(OutputTypes.TEXT) ) {
             xyOut.printAsGmtText(writer);
         } else if (getOutputFormat().equalsIgnoreCase(OutputTypes.HTML)) {
             xyOut.printAsHtml(writer, toolNameFromClass(this.getClass()), getCmdLineArgs(),
@@ -977,6 +979,7 @@ public class TauP_ReflTransPlot extends  TauP_Tool {
                     return nd.getDepth();
                 }
             }
+            throw new TauModelException("Depth named '"+depthName+"' not known in "+vMod.getModelName());
         }
         return depth;
     }
