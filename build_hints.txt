@@ -7,6 +7,7 @@ conda activate sphinx
 # as zenodo_rel_id, git tag before sphinx then move tag after update docs
 # then
 ./gradlew sphinx
+./gradlew copyReadme
 
 # for spelling in docs, may need
 brew install enchant
