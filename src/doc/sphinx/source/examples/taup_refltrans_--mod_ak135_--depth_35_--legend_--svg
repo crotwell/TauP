@@ -4,7 +4,7 @@
   <metadata>
     <taup>
       <command>taup refltrans &#45;&#45;mod ak135 &#45;&#45;depth 35 &#45;&#45;legend &#45;&#45;svg -o stdout </command>
-      <version>3.2.0</version>
+      <version>3.2.2-SNAPSHOT_2026-12-07T143526</version>
       <a href="https://github.com/crotwell/TauP">https://github.com/crotwell/TauP</a>
     <minmax xmin="0.0" xmax="89.9999088048935" ymin="-0.13902910789262635" ymax="3.073594389528412" />
     </taup>
@@ -906,7 +906,7 @@ text.title {
 circle.discontinuity {
     vector-effect: non-scaling-stroke;
     stroke: grey;
-    fill: transparent;
+    fill: none;
 }
 .xtick {
     text-anchor: middle;
@@ -920,7 +920,7 @@ circle.discontinuity {
 .legend line {
     text-anchor: end;
     dominant-baseline: middle;
-    fill: transparent;
+    fill: none;
 }
 .legend text {
     text-anchor: start;
@@ -930,17 +930,17 @@ circle.discontinuity {
 path.tick {
     vector-effect: non-scaling-stroke;
     stroke: black;
-    fill: transparent;
+    fill: none;
 }
 line.tick {
     vector-effect: non-scaling-stroke;
     stroke: black;
-    fill: transparent;
+    fill: none;
 }
 circle.tick {
     vector-effect: non-scaling-stroke;
     stroke: black;
-    fill: transparent;
+    fill: none;
 }
 .source {
     vector-effect: non-scaling-stroke;
@@ -967,7 +967,7 @@ circle.tick {
 }
 polyline {
     vector-effect: non-scaling-stroke;
-    fill: transparent;
+    fill: none;
 }
 polyline.tick {
     stroke: black;

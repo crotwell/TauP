@@ -4,7 +4,7 @@
   <metadata>
     <taup>
       <command>taup wavefront -o stdout &#45;&#45;mod ak135 &#45;&#45;svg -h 10 -p P,S,PedOP &#45;&#45;scatter 200 -5 &#45;&#45;timestep 25 &#45;&#45;color wavetype </command>
-      <version>3.2.0-SNAPSHOT10</version>
+      <version>3.2.2-SNAPSHOT_2026-12-07T144221</version>
       <a href="https://github.com/crotwell/TauP">https://github.com/crotwell/TauP</a>
     </taup>
   </metadata>
@@ -117,7 +117,7 @@ text.title {
 circle.discontinuity {
     vector-effect: non-scaling-stroke;
     stroke: grey;
-    fill: transparent;
+    fill: none;
 }
 .xtick {
     text-anchor: middle;
@@ -131,7 +131,7 @@ circle.discontinuity {
 .legend line {
     text-anchor: end;
     dominant-baseline: middle;
-    fill: transparent;
+    fill: none;
 }
 .legend text {
     text-anchor: start;
@@ -141,17 +141,17 @@ circle.discontinuity {
 path.tick {
     vector-effect: non-scaling-stroke;
     stroke: black;
-    fill: transparent;
+    fill: none;
 }
 line.tick {
     vector-effect: non-scaling-stroke;
     stroke: black;
-    fill: transparent;
+    fill: none;
 }
 circle.tick {
     vector-effect: non-scaling-stroke;
     stroke: black;
-    fill: transparent;
+    fill: none;
 }
 .source {
     vector-effect: non-scaling-stroke;
@@ -178,7 +178,7 @@ circle.tick {
 }
 polyline {
     vector-effect: non-scaling-stroke;
-    fill: transparent;
+    fill: none;
 }
 polyline.tick {
     stroke: black;

@@ -4,7 +4,7 @@
   <metadata>
     <taup>
       <command>taup curve -o stdout -h 10 -p P,2kmps &#45;&#45;mod prem &#45;&#45;svg </command>
-      <version>3.2.0-SNAPSHOT10</version>
+      <version>3.2.2-SNAPSHOT_2026-12-07T144221</version>
       <a href="https://github.com/crotwell/TauP">https://github.com/crotwell/TauP</a>
     <minmax xmin="0.0" xmax="180.0" ymin="0.0" ymax="20015.086796020572" />
     </taup>
@@ -20,7 +20,7 @@ text.title {
 circle.discontinuity {
     vector-effect: non-scaling-stroke;
     stroke: grey;
-    fill: transparent;
+    fill: none;
 }
 .xtick {
     text-anchor: middle;
@@ -34,7 +34,7 @@ circle.discontinuity {
 .legend line {
     text-anchor: end;
     dominant-baseline: middle;
-    fill: transparent;
+    fill: none;
 }
 .legend text {
     text-anchor: start;
@@ -44,17 +44,17 @@ circle.discontinuity {
 path.tick {
     vector-effect: non-scaling-stroke;
     stroke: black;
-    fill: transparent;
+    fill: none;
 }
 line.tick {
     vector-effect: non-scaling-stroke;
     stroke: black;
-    fill: transparent;
+    fill: none;
 }
 circle.tick {
     vector-effect: non-scaling-stroke;
     stroke: black;
-    fill: transparent;
+    fill: none;
 }
 .source {
     vector-effect: non-scaling-stroke;
@@ -81,7 +81,7 @@ circle.tick {
 }
 polyline {
     vector-effect: non-scaling-stroke;
-    fill: transparent;
+    fill: none;
 }
 polyline.tick {
     stroke: black;

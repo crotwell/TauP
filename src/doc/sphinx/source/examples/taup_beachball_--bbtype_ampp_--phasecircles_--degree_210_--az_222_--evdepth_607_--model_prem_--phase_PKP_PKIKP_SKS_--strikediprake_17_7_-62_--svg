@@ -4,7 +4,7 @@
   <metadata>
     <taup>
       <command>taup beachball &#45;&#45;bbtype ampp &#45;&#45;phasecircles &#45;&#45;degree 210 &#45;&#45;az 222 &#45;&#45;evdepth 607 &#45;&#45;model prem &#45;&#45;phase PKP,PKIKP,SKS &#45;&#45;strikediprake 17 7 -62 &#45;&#45;svg -o stdout </command>
-      <version>3.2.2-SNAPSHOT_2026-09-16T133730</version>
+      <version>3.2.2-SNAPSHOT_2026-12-07T143526</version>
       <a href="https://github.com/crotwell/TauP">https://github.com/crotwell/TauP</a>
     </taup>
   </metadata>
@@ -108,7 +108,7 @@ text.title {
 circle.discontinuity {
     vector-effect: non-scaling-stroke;
     stroke: grey;
-    fill: transparent;
+    fill: none;
 }
 .xtick {
     text-anchor: middle;
@@ -122,7 +122,7 @@ circle.discontinuity {
 .legend line {
     text-anchor: end;
     dominant-baseline: middle;
-    fill: transparent;
+    fill: none;
 }
 .legend text {
     text-anchor: start;
@@ -132,17 +132,17 @@ circle.discontinuity {
 path.tick {
     vector-effect: non-scaling-stroke;
     stroke: black;
-    fill: transparent;
+    fill: none;
 }
 line.tick {
     vector-effect: non-scaling-stroke;
     stroke: black;
-    fill: transparent;
+    fill: none;
 }
 circle.tick {
     vector-effect: non-scaling-stroke;
     stroke: black;
-    fill: transparent;
+    fill: none;
 }
 .source {
     vector-effect: non-scaling-stroke;
@@ -169,7 +169,7 @@ circle.tick {
 }
 polyline {
     vector-effect: non-scaling-stroke;
-    fill: transparent;
+    fill: none;
 }
 polyline.tick {
     stroke: black;
