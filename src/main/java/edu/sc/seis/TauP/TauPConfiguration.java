@@ -94,10 +94,6 @@ public class TauPConfiguration {
         File userProps = new File(System.getProperty("user.home")
                 + FileSystems.getDefault().getSeparator() + ".taup");
 
-        // temp load old defaults
-        Properties defaultProps = PropertyLoader.load();//new Properties();
-        merge(defaultProps, tomlConfig);
-
         if (userToml.exists()) {
             JToml toml = JToml.jToml();
             TomlTable userConfig = toml.read(userToml);
