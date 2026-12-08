@@ -101,6 +101,9 @@ the depth to an interface involved in an interaction.
     exclusively downgoing to the receiver from one that turns and is upgoing at the receiver. The suffix :code:`ed`
     can be appended to indicate exclusively downgoing. So for a source at 10 km depth and a receiver at 20 km depth
     at 0 degree distance the turning ray :code:`P` does not have an arrival but :code:`Ped` does.
+    Another example is the phase :code:`PcP` could also be labeled :code:`Pedcp`
+    as the first P wave leg is always downgoing from source to the CMB, while
+    the second P wave leg is always upgoing from the CMB to the receiver.
 
 4.  Depths within the model:
 
