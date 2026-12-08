@@ -34,6 +34,7 @@ import static edu.sc.seis.TauP.cmdline.TauP_Tool.OPTIONS_HEADING;
                 "has details on the JSON structure.",
                 ""
         },
+        defaultValueProvider = TauPConfiguration.class,
         optionListHeading = OPTIONS_HEADING,
         abbreviateSynopsis = ABREV_SYNOPSIS,
         usageHelpAutoWidth = true)

@@ -1,9 +1,7 @@
 package edu.sc.seis.TauP.cmdline;
 
+import edu.sc.seis.TauP.*;
 import edu.sc.seis.TauP.BuildVersion;
-import edu.sc.seis.TauP.HTMLUtil;
-import edu.sc.seis.TauP.TauModelException;
-import edu.sc.seis.TauP.TauPException;
 import edu.sc.seis.TauP.cmdline.args.AbstractOutputTypeArgs;
 import edu.sc.seis.TauP.cmdline.args.OutputTypes;
 import edu.sc.seis.TauP.cmdline.args.TextOutputTypeArgs;
@@ -16,6 +14,7 @@ import static edu.sc.seis.TauP.cmdline.TauP_Tool.OPTIONS_HEADING;
 
 @CommandLine.Command(name = "version",
         description = "Print the version.",
+        defaultValueProvider = TauPConfiguration.class,
         optionListHeading = OPTIONS_HEADING,
         usageHelpAutoWidth = true)
 public class TauP_Version extends TauP_Tool {

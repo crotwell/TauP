@@ -25,6 +25,7 @@ import static edu.sc.seis.TauP.VelocityModel.ND;
  */
 @CommandLine.Command(name = "velmerge",
         description = "Merge part of one model into another.",
+        defaultValueProvider = TauPConfiguration.class,
         optionListHeading = OPTIONS_HEADING,
         usageHelpAutoWidth = true)
 public class TauP_VelocityMerge extends TauP_Tool {

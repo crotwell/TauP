@@ -22,6 +22,7 @@ import static edu.sc.seis.TauP.cmdline.args.OutputTypes.TOML;
 
 @CommandLine.Command(name = "config",
         description = "Show configuration values.",
+        defaultValueProvider = TauPConfiguration.class,
         optionListHeading = OPTIONS_HEADING,
         usageHelpAutoWidth = true)
 public class TauP_Config extends TauP_Tool {

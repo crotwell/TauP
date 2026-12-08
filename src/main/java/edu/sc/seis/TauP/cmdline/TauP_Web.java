@@ -16,6 +16,7 @@ import static edu.sc.seis.TauP.cmdline.TauP_Tool.OPTIONS_HEADING;
 
 @CommandLine.Command(name = "web",
         description = "Web based gui for the TauP Toolkit.",
+        defaultValueProvider = TauPConfiguration.class,
         optionListHeading = OPTIONS_HEADING,
         usageHelpAutoWidth = true)
 public class TauP_Web implements Callable<Integer> {

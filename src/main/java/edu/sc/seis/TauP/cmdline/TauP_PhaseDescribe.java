@@ -15,6 +15,7 @@ import static edu.sc.seis.TauP.cmdline.TauP_Tool.OPTIONS_HEADING;
 
 @CommandLine.Command(name = "phase",
         description = "Describe a seismic phase in the current model.",
+        defaultValueProvider = TauPConfiguration.class,
         optionListHeading = OPTIONS_HEADING,
         usageHelpAutoWidth = true)
 public class TauP_PhaseDescribe extends TauP_AbstractPhaseTool {

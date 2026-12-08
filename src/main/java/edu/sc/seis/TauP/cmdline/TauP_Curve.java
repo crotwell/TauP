@@ -21,6 +21,7 @@ import static edu.sc.seis.TauP.cmdline.args.ModelArgs.depthsToString;
 
 @CommandLine.Command(name = "curve",
         description = "Plot travel time vs. distance and other curves for seismic phases.",
+        defaultValueProvider = TauPConfiguration.class,
         optionListHeading = OPTIONS_HEADING,
         usageHelpAutoWidth = true)
 public class TauP_Curve extends TauP_AbstractPhaseTool {

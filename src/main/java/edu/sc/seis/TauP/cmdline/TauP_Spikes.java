@@ -59,6 +59,7 @@ import static edu.sc.seis.TauP.cmdline.args.OutputTypes.SAC;
 
 @CommandLine.Command(name = "spikes",
         description = "Calculate spike seismograms",
+        defaultValueProvider = TauPConfiguration.class,
         optionListHeading = OPTIONS_HEADING,
         usageHelpAutoWidth = true)
 public class TauP_Spikes extends TauP_AbstractPhaseTool {

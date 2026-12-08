@@ -21,6 +21,7 @@ import static edu.sc.seis.TauP.cmdline.TauP_Tool.OPTIONS_HEADING;
  */
 @CommandLine.Command(name = "velplot",
         description = "Plot velocity vs depth for a model.",
+        defaultValueProvider = TauPConfiguration.class,
         optionListHeading = OPTIONS_HEADING,
         usageHelpAutoWidth = true)
 public class TauP_VelocityPlot extends TauP_Tool {

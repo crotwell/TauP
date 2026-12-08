@@ -10,21 +10,26 @@ import io.github.wasabithumb.jtoml.value.TomlValue;
 import io.github.wasabithumb.jtoml.value.array.TomlArray;
 import io.github.wasabithumb.jtoml.value.primitive.TomlPrimitive;
 import io.github.wasabithumb.jtoml.value.table.TomlTable;
+import picocli.CommandLine;
 
 import java.io.*;
 import java.nio.file.FileSystems;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Properties;
+import java.util.StringJoiner;
 
-public class TauPConfiguration {
+public class TauPConfiguration implements CommandLine.IDefaultValueProvider {
 
     protected static String defaultTomlFileName = "defaults.toml";
 
+    /**
+     * SHould be only used by picocli command for getting defaults. Others should use
+     * TauPConfiguration.loadDefaults()
+     */
     public TauPConfiguration() {
-        this(TomlTable.create());
+        this(systemDefaults);
     }
-
     public TauPConfiguration(TomlTable config) {
         this.config = config;
     }
@@ -49,38 +54,35 @@ public class TauPConfiguration {
         return new TauPConfiguration(loadToml());
     }
 
-    public static TomlTable loadDefaultToml() throws IOException {
+    public static TomlTable loadDefaultToml() {
         TomlTable tomlConfig = TomlTable.create();
         // load default properties
+        Class c;
         try {
-            Class c;
-            try {
-                c = Class.forName("edu.sc.seis.TauP.TauPConfiguration");
-            } catch (Exception ex) {
-                // This should not happen.
-                throw new RuntimeException(ex);
-            }
+            c = Class.forName("edu.sc.seis.TauP.TauPConfiguration");
+        } catch (Exception ex) {
+            // This should not happen.
+            throw new RuntimeException(ex);
+        }
 
-            String packageName = "/edu/sc/seis/TauP";
-            InputStream in = c.getResourceAsStream(packageName + "/"
-                    + defaultTomlFileName);
-            if (in != null) {
-                JToml toml = JToml.jToml();
-                try (InputStream stream = new BufferedInputStream(in)) {
-                    tomlConfig = toml.read(stream);
-                } catch (TomlIOException e) {
-                    // Underlying stream raised an exception,
-                    throw e.getCause();
-                } catch (TomlException e) {
-                    // Parsing error
-                    throw new RuntimeException("unable to parse default toml", e);
-                }
-            } else {
-                Alert.warning("Warning: unable to load default configuration properties from jar, " + packageName + "/" + defaultTomlFileName);
+        String packageName = "/edu/sc/seis/TauP";
+        InputStream in = c.getResourceAsStream(packageName + "/"
+                + defaultTomlFileName);
+        if (in != null) {
+            JToml toml = JToml.jToml();
+            try (InputStream stream = new BufferedInputStream(in)) {
+                tomlConfig = toml.read(stream);
+            } catch (TomlIOException e) {
+                // Underlying stream raised an exception,
+                throw new RuntimeException(e.getCause());
+            } catch (TomlException e) {
+                // Parsing error
+                throw new RuntimeException("unable to parse default toml", e);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             }
-        } catch (FileNotFoundException e) {
-            // can't find defaults, so we'll just have to use an empty
-            // toml object
+        } else {
+            Alert.warning("Warning: unable to load default configuration properties from jar, " + packageName + "/" + defaultTomlFileName);
         }
         return tomlConfig;
     }
@@ -223,4 +225,22 @@ public class TauPConfiguration {
             }
         }
     }
+
+    @Override
+    public String defaultValue(CommandLine.Model.ArgSpec argSpec) throws Exception {
+        if (argSpec.isOption()) {
+            CommandLine.Model.OptionSpec option = (CommandLine.Model.OptionSpec) argSpec;
+            if ("--phase".equals(option.longestName())) {
+                TomlArray phaseList = systemDefaults.get(TomlKey.parse("taup.phase.list")).asArray();
+                StringJoiner sj = new StringJoiner(",", "", "");
+                for (TomlValue tval : phaseList) {
+                    sj.add(tval.asPrimitive().asString());
+                }
+                return sj.toString();
+            }
+        }
+        return null;
+    }
+
+    public static TomlTable systemDefaults = loadDefaultToml();
 }

@@ -90,7 +90,7 @@ public abstract class TauP_Tool implements Callable<Integer> {
         } catch(Exception e) {
             Alert.warning("Unable to load properties, using defaults.",
                           e.getMessage());
-            toolProps = new TauPConfiguration();
+            toolProps = new TauPConfiguration(TauPConfiguration.systemDefaults);
         }
         Outputs.configure(toolProps);
         SeismicPhaseFactory.configure(toolProps);

@@ -53,6 +53,7 @@ import static edu.sc.seis.TauP.cmdline.args.OutputTypes.TAUP;
  */
 @CommandLine.Command(name = "create",
         description = "Create .taup file from a velocity model.",
+        defaultValueProvider = TauPConfiguration.class,
         optionListHeading = OPTIONS_HEADING,
         usageHelpAutoWidth = true)
 public class TauP_Create extends TauP_Tool {

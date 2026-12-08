@@ -45,6 +45,7 @@ import static edu.sc.seis.TauP.cmdline.TauP_Tool.OPTIONS_HEADING;
  */
 @CommandLine.Command(name = "path",
 		description = "Plot ray paths, distance vs. depth, through the earth.",
+		defaultValueProvider = TauPConfiguration.class,
 		optionListHeading = OPTIONS_HEADING,
 		abbreviateSynopsis = ABREV_SYNOPSIS,
 		usageHelpAutoWidth = true)

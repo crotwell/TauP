@@ -58,6 +58,7 @@ import static edu.sc.seis.TauP.cmdline.TauP_Tool.OPTIONS_HEADING;
  */
 @CommandLine.Command(name = "table",
         description = "Create a table of travel times for a range of depths and distances.",
+        defaultValueProvider = TauPConfiguration.class,
         optionListHeading = OPTIONS_HEADING,
         usageHelpAutoWidth = true)
 public class TauP_Table extends TauP_Tool {

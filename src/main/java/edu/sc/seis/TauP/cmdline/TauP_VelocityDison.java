@@ -23,6 +23,7 @@ import static edu.sc.seis.TauP.cmdline.args.OutputTypes.TEXT;
  */
 @CommandLine.Command(name = "discon",
         description = "List velocity discontinuities for a model.",
+        defaultValueProvider = TauPConfiguration.class,
         optionListHeading = OPTIONS_HEADING,
         usageHelpAutoWidth = true)
 public class TauP_VelocityDison extends TauP_Tool {

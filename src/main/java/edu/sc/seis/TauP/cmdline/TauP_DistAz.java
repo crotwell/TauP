@@ -24,6 +24,7 @@ import static edu.sc.seis.TauP.cmdline.TauP_Tool.OPTIONS_HEADING;
  */
 @CommandLine.Command(name = "distaz",
         description = "Calc distance, az and baz for event lat,lon and station lat,lon pairs.",
+        defaultValueProvider = TauPConfiguration.class,
         optionListHeading = OPTIONS_HEADING,
         usageHelpAutoWidth = true)
 public class TauP_DistAz extends TauP_Tool {

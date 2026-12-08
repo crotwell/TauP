@@ -25,6 +25,7 @@ import static edu.sc.seis.TauP.cmdline.TauP_Tool.OPTIONS_HEADING;
 @CommandLine.Command(name = "beachball",
         description = "Plot beachball for focal mechanism.",
         optionListHeading = OPTIONS_HEADING,
+        defaultValueProvider = TauPConfiguration.class,
         usageHelpAutoWidth = true)
 public class TauP_Beachball extends TauP_AbstractRayTool {
 

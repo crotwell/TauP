@@ -1,9 +1,6 @@
 package edu.sc.seis.TauP.cmdline.args;
 
-import edu.sc.seis.TauP.Alert;
-import edu.sc.seis.TauP.PhaseName;
-import edu.sc.seis.TauP.PhaseParseException;
-import edu.sc.seis.TauP.TauPConfig;
+import edu.sc.seis.TauP.*;
 import edu.sc.seis.TauP.cmdline.TauP_AbstractPhaseTool;
 import picocli.CommandLine;
 
@@ -16,7 +13,7 @@ import java.util.List;
 public class PhaseArgs {
 
 
-    public static final String DEFAULT_PHASES = "p,s,P,S,Pn,Sn,PcP,ScS,Pdiff,Sdiff,PKP,SKS,PKiKP,SKiKS,PKIKP,SKIKS";
+    public static final String DEFAULT_PHASES = "p,s,P,S,pP,sS,Pn,Sn,PP,SS,pP,sS,PcP,ScS,Pdiff,Sdiff,PKP,SKS,PKiKP,SKiKS,PKIKP,SKIKS";
     TauP_AbstractPhaseTool tool;
 
     /**
@@ -160,7 +157,7 @@ public class PhaseArgs {
     @CommandLine.Option(names = {"-p", "--phase", "--ph"},
             paramLabel = "phase",
             split = ",",
-            description = "seismic phase names")
+            description = "seismic phase names, default is ${DEFAULT-VALUE}")
     public void setPhaseNames(List<String> phaseNamesStr) {
         if (tool != null) {
             tool.clearPhaseNames();
