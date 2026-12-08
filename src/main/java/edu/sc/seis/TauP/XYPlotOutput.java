@@ -87,12 +87,12 @@ public class XYPlotOutput {
         for (XYPlottingData xyplotItem : xyPlots) {
             String lineColor = "";
             if (coloringArgs.getColoring() == ColorType.auto || coloringArgs.getColoring() == ColorType.phase) {
-                lineColor = "-W,"+coloringArgs.colorForIndex(idx);
+                lineColor = "-W,"+ColoringArgs.gmtColor(coloringArgs.colorForIndex(idx));
             } else if (coloringArgs.getColoring() == ColorType.wavetype) {
                 HashMap<String, String> colorMap = coloringArgs.getWavetypeColors();
                 for (String colorval : colorMap.keySet()) {
                     if (xyplotItem.cssClasses.contains(colorval)) {
-                        lineColor= "-W,"+colorMap.get(colorval);
+                        lineColor= "-W,"+ColoringArgs.gmtColor(colorMap.get(colorval));
                         break;
                     }
                 }
