@@ -39,7 +39,7 @@ maxPathInc = 1.0
 
 [taup.phase]
 # default phase list to use
-list = [ "p", "s", "P", "S", "pP", "sS", "Pn", "Sn", "PcP", "ScS", "Pdiff", "Sdiff", "PKP", "SKS", "PKiKP", "SKiKS", "PKIKP", "SKIKS" ]
+list = [ "p", "s", "P", "S", "pP", "sS", "Pn", "Sn", "PP", "SS", "PcP", "ScS", "Pdiff", "Sdiff", "PKP", "SKS", "PKiKP", "SKiKS", "PKIKP", "SKIKS" ]
 
 [taup.precision]
 # precision for depth output, default is 1 decimal digits
