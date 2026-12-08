@@ -300,10 +300,10 @@ public class TauModelLoader {
 
 
     public static TauModel createTauModel(VelocityModel vMod) throws SlownessModelException, TauModelException, IOException {
-        return createTauModel(vMod, PropertyLoader.load());
+        return createTauModel(vMod, TauPConfiguration.loadDefaults());
     }
 
-    public static TauModel createTauModel(VelocityModel vMod, Properties toolProps) throws SlownessModelException, TauModelException {
+    public static TauModel createTauModel(VelocityModel vMod, TauPConfiguration toolProps) throws SlownessModelException, TauModelException {
         if (vMod == null) {throw new IllegalArgumentException("vMod cannot be null");}
         if(!vMod.getSpherical()) {
             throw new SlownessModelException("Flat slowness model not yet implemented.");

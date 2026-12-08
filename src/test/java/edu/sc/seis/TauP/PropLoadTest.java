@@ -12,9 +12,9 @@ public class PropLoadTest {
 
     @Test
     public void load() throws IOException {
-        Properties props = PropertyLoader.load();
+        TauPConfiguration props = TauPConfiguration.loadDefaults();
         assertTrue(props.containsKey("taup.model.name"));
-        assertEquals("iasp91", props.get("taup.model.name"));
+        assertEquals("iasp91", props.getProperty("taup.model.name"));
         assertTrue(props.containsKey("taup.maxKmpsLaps"));
     }
 }

@@ -87,5 +87,5 @@ public class TableModelArgs {
     public Double scattererDepth;
     public Double scattererDist;
 
-    static Properties toolProps = TauP_Tool.configDefaults();
+    static TauPConfiguration toolProps = TauP_Tool.configDefaults();
 }

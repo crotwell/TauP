@@ -19,6 +19,7 @@ import java.io.*;
 		subcommands = {
 				TauP_Create.class,
 				TauP_Curve.class,
+				TauP_Config.class,
 				TauP_Beachball.class,
 				TauP_DistAz.class,
 				TauP_VelocityDison.class,
@@ -52,6 +53,7 @@ public class ToolRun {
 	public static final String BEACHBALL = "beachball";
 	public static final String CURVE = "curve";
 	public static final String CREATE = "create";
+	public static final String CONFIG = "config";
 	public static final String SETSAC = "setsac";
 	public static final String SETMSEED3 = "setms3";
 	public static final String TABLE = "table";
@@ -94,6 +96,7 @@ public class ToolRun {
 	public static boolean isKnownToolName(String toolToRun) {
 		switch (toolToRun) {
 			case CREATE:
+			case CONFIG:
 			case BEACHBALL:
 			case CURVE:
 			case PATH:
@@ -139,6 +142,7 @@ public class ToolRun {
 				return true;
 			case TABLE:
 			case CREATE:
+			case CONFIG:
 			case SETSAC:
 			case SETMSEED3:
 			case WALK:
@@ -150,6 +154,8 @@ public class ToolRun {
 		TauP_Tool tool = null;
 		if (toolToRun.contentEquals(CREATE)) {
 			tool = new TauP_Create();
+		} else if (toolToRun.contentEquals(CONFIG)) {
+			tool = new TauP_Curve();
 		} else if (toolToRun.contentEquals(CURVE)) {
 			tool = new TauP_Curve();
 		} else if (toolToRun.contentEquals(BEACHBALL)) {

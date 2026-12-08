@@ -101,7 +101,7 @@ public abstract class TauP_AbstractPhaseTool extends TauP_Tool {
 
     public void setSingleSourceDepth(double depth) {
         this.modelArgs.setSourceDepths( Collections.singletonList(depth));
-        toolProps.put("taup.source.depth", Double.toString(depth));
+        toolProps.setProperty("taup.source.depth", Double.toString(depth));
         clearPhases();
     }
 
@@ -146,7 +146,7 @@ public abstract class TauP_AbstractPhaseTool extends TauP_Tool {
         clearPhases();
         modelArgs.setModelName(tMod.getModelName());
         this.modelArgs.setTMod(tMod);
-        toolProps.put("taup.model.name", tMod.getModelName());
+        toolProps.setProperty("taup.model.name", tMod.getModelName());
         if (isVerbose()) {
             Alert.info("Model set to " + tMod.getModelName()
                     + " with moho=" + tMod.getMohoDepth()

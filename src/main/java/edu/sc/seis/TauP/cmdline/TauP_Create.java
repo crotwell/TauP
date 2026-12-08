@@ -74,13 +74,6 @@ public class TauP_Create extends TauP_Tool {
         super(new TauModelOutputTypeArgs(TAUP, "taup_create"));
         outputTypeArgs = (TauModelOutputTypeArgs)abstractOutputTypeArgs;
         Alert.setGUI(GUI);
-        try {
-            toolProps = PropertyLoader.load();
-        } catch(Exception e) {
-            Alert.warning("Unable to load properties, using defaults.",
-                          e.getMessage());
-            toolProps = new Properties();
-        }
     }
 
     /* Accessor methods */

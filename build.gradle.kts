@@ -240,7 +240,7 @@ dependencies {
 
     implementation("org.slf4j:slf4j-reload4j:2.0.20")
 
-
+    implementation("io.github.wasabithumb:jtoml:1.8.3")
     implementation("io.undertow:undertow-core:2.4.4.Final")
 
         // Use JUnit Jupiter API for testing.

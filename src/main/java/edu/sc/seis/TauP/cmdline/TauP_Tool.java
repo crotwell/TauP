@@ -1,18 +1,13 @@
 package edu.sc.seis.TauP.cmdline;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.IOException;
-import java.io.Reader;
+import java.io.*;
 import java.util.List;
 import java.util.Properties;
 import java.util.concurrent.Callable;
 
 import edu.sc.seis.TauP.*;
 import edu.sc.seis.TauP.cmdline.args.AbstractOutputTypeArgs;
-import edu.sc.seis.TauP.cmdline.args.ArgumentValidationException;
+import io.github.wasabithumb.jtoml.value.table.TomlTable;
 import picocli.CommandLine;
 
 /**
@@ -86,17 +81,16 @@ public abstract class TauP_Tool implements Callable<Integer> {
         return spec.commandLine().getParseResult().expandedArgs();
     }
 
-    protected Properties toolProps;
-    
+    protected TauPConfiguration toolProps;
 
-    public static Properties configDefaults() {
-        Properties toolProps;
+    public static TauPConfiguration configDefaults() {
+        TauPConfiguration toolProps;
         try {
-            toolProps = PropertyLoader.load();
+            toolProps = TauPConfiguration.loadDefaults();
         } catch(Exception e) {
             Alert.warning("Unable to load properties, using defaults.",
                           e.getMessage());
-            toolProps = new Properties();
+            toolProps = new TauPConfiguration();
         }
         Outputs.configure(toolProps);
         SeismicPhaseFactory.configure(toolProps);
@@ -133,8 +127,24 @@ public abstract class TauP_Tool implements Callable<Integer> {
         if (! f.exists()) {
             throw new FileNotFoundException(filename); // ToDo better error msg
         }
-        Reader r = new BufferedReader(new FileReader(filename));
-        toolProps.load(r);
+        TomlTable configToml = toolProps.getConfig();
+        Reader r = new BufferedReader(new FileReader(f));
+        Properties userProps = new Properties();
+        userProps.load(r);
+        TauPConfiguration.merge(userProps, configToml);
+        toolProps = new TauPConfiguration(configToml);
+    }
+
+    @CommandLine.Option(names = "--config", description = "load defaults from toml file")
+    public void setToolTomlFilename(String filename) throws IOException {
+        File f = new File(filename);
+        if (! f.exists()) {
+            throw new FileNotFoundException(filename); // ToDo better error msg
+        }
+        TomlTable configToml = toolProps.getConfig();
+        TomlTable userToml = TauPConfiguration.loadToml(f.toPath());
+        TauPConfiguration.merge(userToml, configToml);
+        toolProps = new TauPConfiguration(configToml);
     }
 
     public abstract void init() throws TauPException;

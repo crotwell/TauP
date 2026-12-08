@@ -104,7 +104,7 @@ public class SeismicPhaseFactory {
         return factory.internalCreatePhase();
     }
 
-    public static void configure(Properties toolProps) {
+    public static void configure(TauPConfiguration toolProps) {
         if (toolProps.containsKey("taup.maxRefraction")) {
             SeismicPhaseFactory.setMaxRefraction(Double.parseDouble(toolProps.getProperty("taup.maxRefraction")));
         }

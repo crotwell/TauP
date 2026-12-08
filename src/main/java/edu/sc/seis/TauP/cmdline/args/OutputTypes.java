@@ -13,4 +13,5 @@ public interface OutputTypes {
     String ND = "nd";
     String SAC = "sac";
     String HTML = "html";
+    String TOML = "toml";
 }

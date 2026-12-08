@@ -29,7 +29,6 @@ import edu.sc.seis.TauP.cmdline.TauP_ReflTransPlot;
 
 import java.util.List;
 import java.util.Locale;
-import java.util.Properties;
 
 /**
  * Outputs.java contains formating, similar to printf, routines for the output
@@ -41,7 +40,7 @@ import java.util.Properties;
  */
 public class Outputs {
     
-    public static void configure(Properties props) {
+    public static void configure(TauPConfiguration props) {
         depthFormat = "%8." + props.getProperty("taup.depth.precision", "1")
                 + "f";
         distanceFormat = "%8." + props.getProperty("taup.distance.precision", "2")
