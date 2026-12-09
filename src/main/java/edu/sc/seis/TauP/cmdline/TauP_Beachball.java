@@ -661,13 +661,13 @@ public class TauP_Beachball extends TauP_AbstractRayTool {
         extraCSS.append(HTMLUtil.createTableCSS());
         HTMLUtil.createHtmlStart(writer, "TauP Beachball", extraCSS, false);
 
-        writer.println("<li>");
+        writer.println("<ul>");
         for (RayCalculateable ray : distanceValues) {
             if (!ray.hasFaultPlane()) {
                 writer.println("<li>Missing fault plane for ray: " + ray + "</li>");
             }
         }
-        writer.println("</li>");
+        writer.println("</ul>");
 
         for (BeachBall bb : beachBalls) {
             writer.println("  <h5>Wave Type: " + bb.getBbType() + "</h5>");
