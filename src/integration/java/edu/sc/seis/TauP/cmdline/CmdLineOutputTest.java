@@ -170,6 +170,7 @@ public class CmdLineOutputTest {
     String versionCmd = "taup --version";
 
     static String[] docCmds = new String[] {
+            "taup config --show",
             "taup time --mod prem -h 200 -p S,P --deg 57.4",
             "taup time --geodist geodetic --sid CO_HAW --eid us7000pn9s -p SKS",
             "taup time -h 134 --deg 64 --az 15 --evt 23 0 --ph P,PcP,PKiKP --mod ak135 --ellipticity",

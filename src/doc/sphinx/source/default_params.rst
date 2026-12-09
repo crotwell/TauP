@@ -6,26 +6,38 @@ Default Parameters
 
 .. _properties:
 
-Each of the tools use Java Properties to allow the user to specify values
+Each of the tools use a
+`TOML <https://toml.io/en/>`__.
+configuration file to allow the user to specify values
 for various
-parameters. The properties all have default values, which are overridden by
-values from a Properties file. The tools use a text file to load the properties. It reads  :code:`.taup` in the
-current directory, which overwrites values read in from
-:code:`.taup` in the user's home directory. Properties may also be specified by
-the :code:`--prop` command line argument.
+parameters. These all have default values, which are overridden by
+values from the users TOML file. The tools use a text file to load the properties.
+It reads a value given on the command line via the :code:`--config`
+argument, which overwrites values read in from
+:code:`.taup.toml` in the user's home directory,
+which overrides the internal default values.
+For backwards compatibility, a Java Properties file called :code:`.taup`
+in the user's home directory will also be read if a :code:`.taup.toml` files
+does not exist.
 In addition, many of the properties can be overridden by command line arguments.
 
-The form of the properties file is very simple. Each property is set using
-the form
-:code:`taup.property.name=value` one property per line.
+The form of the toml file is very simple but flexible. See the
+`TOML <https://toml.io/en/>`__ documentation for details.
 Comment lines are allowed, and begin with a :code:`#`.
-Additionally, the names of all of the properties follow a convention of
-prepending :code:`taup.` to the name of the property.
+Additionally, the names of all of the properties are configured within
+the top level :code:`[taup]` table.
 This helps to avoid name collisions when new properties
 are added.
 
-The currently used properties are:
+The currently used properties are shown via:
 
+.. literalinclude:: examples/taup_config_--show.cmd
+  :language: text
+
+which gives:
+
+.. literalinclude:: examples/taup_config_--show
+  :language: text
 
 * :code:`taup.model.name`
   the name of the initial model to be loaded,

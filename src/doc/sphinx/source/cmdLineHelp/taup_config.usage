@@ -1,0 +1,21 @@
+Usage: taup config [--colors] [--debug] [--help] [--show] [--verbose]
+                   [--config=<toolTomlFilename>] [-o=<outFile>]
+                   [--prop=<toolPropsFilename>] [--json | --text | --toml]
+Show configuration values.
+
+Options:
+
+      --colors             html output of current colors from configuration
+      --config=<toolTomlFilename>
+                           load defaults from toml file
+      --debug              enable debugging output
+      --help               display this help message
+  -o, --output=<outFile>   output to file, default is stdout.
+      --prop=<toolPropsFilename>
+                           load defaults from properties file
+      --show               show current configuration
+      --verbose            enable verbose output
+Output Type:
+      --json               outputs as JSON
+      --text               outputs as Text
+      --toml               outputs as TOML
