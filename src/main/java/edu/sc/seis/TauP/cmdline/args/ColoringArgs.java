@@ -1,11 +1,26 @@
 package edu.sc.seis.TauP.cmdline.args;
 
+import edu.sc.seis.TauP.TauPConfiguration;
+import io.github.wasabithumb.jtoml.key.TomlKey;
+import io.github.wasabithumb.jtoml.value.TomlValue;
 import picocli.CommandLine;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
 public class ColoringArgs {
+
+    public static void configure(TauPConfiguration toolProps) {
+        if (toolProps.containsKey("taup.color.list")) {
+            DEFAULT_COLORS = new ArrayList<>();
+            for (TomlValue tval : toolProps.getConfig().get(TomlKey.parse("taup.color.list")).asArray()) {
+                DEFAULT_COLORS.add(tval.asPrimitive().asString());
+            }
+        } else {
+            System.err.println("Toolporps does have taup.color.list");
+        }
+    }
 
     public ColorType getColoring() {
         return color;
@@ -41,6 +56,9 @@ public class ColoringArgs {
     }
 
     public List<String> getColorList() {
+        if (colorList == null) {
+            colorList = DEFAULT_COLORS;
+        }
         return colorList;
     }
 
@@ -68,5 +86,6 @@ public class ColoringArgs {
             "sienna",
             "rebeccapurple");
 
-    public List<String> colorList = DEFAULT_COLORS;
+    public List<String> colorList = null;
+
 }

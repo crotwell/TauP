@@ -1,6 +1,5 @@
 package edu.sc.seis.TauP.cmdline;
 
-import edu.sc.seis.TauP.TauPConfig;
 import edu.sc.seis.TauP.TauPConfiguration;
 import edu.sc.seis.TauP.TauPException;
 import edu.sc.seis.TauP.cmdline.args.AbstractOutputTypeArgs;
@@ -16,7 +15,6 @@ import java.io.IOException;
 import java.io.PrintWriter;
 
 import static edu.sc.seis.TauP.cmdline.TauP_Tool.OPTIONS_HEADING;
-import static edu.sc.seis.TauP.cmdline.args.OutputTypes.TAUP;
 import static edu.sc.seis.TauP.cmdline.args.OutputTypes.TOML;
 
 

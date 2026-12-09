@@ -168,6 +168,7 @@ public class TauP_Wavefront extends TauP_AbstractPhaseTool {
 
         List<PhaseName> phaseNameList = parsePhaseNameList();
         String cssExtra = "";
+        cssExtra += SvgUtil.createModelColorCSS(toolProps);
         cssExtra += createSurfaceWaveCSS(phaseNameList)+"\n";
         double maxTime = 0;
         switch (coloring.getColoring()) {

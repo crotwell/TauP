@@ -44,15 +44,12 @@ circle.tick {
 }
 .source {
     vector-effect: non-scaling-stroke;
-    fill: red;
 }
 .scatterer {
     vector-effect: non-scaling-stroke;
-    fill: grey;
 }
 .receiver {
     vector-effect: non-scaling-stroke;
-    fill: blue;
 }
 .xlabel {
     text-anchor: middle;
@@ -85,16 +82,4 @@ circle.discontinuity {
     vector-effect: non-scaling-stroke;
     stroke: grey;
     fill: none;
-}
-circle.discontinuity.surface {
-    fill: lightgoldenrodyellow;
-}
-circle.discontinuity.moho {
-    fill: blanchedalmond;
-}
-circle.discontinuity.cmb {
-    fill: lemonchiffon;
-}
-circle.discontinuity.iocb {
-    fill: burlywood;
 }

@@ -378,6 +378,7 @@ public class TauP_Path extends TauP_AbstractRayTool {
 		TauModel tMod = modelArgs.getTauModel();
 		SvgEarthScaling scaleTrans = calcEarthScaleTrans(arrivalList, distDepthRange);
 		String extraCSS = "";
+		extraCSS += SvgUtil.createModelColorCSS(toolProps);
 
 		List<PhaseName> phaseNameList = parsePhaseNameList();
 		extraCSS+=createSurfaceWaveCSS(phaseNameList)+"\n";

@@ -519,6 +519,36 @@ public class SvgUtil {
         return extrtaCSS;
     }
 
+    public static StringBuffer createModelColorCSS(TauPConfiguration config) {
+        StringBuffer out = new StringBuffer();
+        out.append("circle.discontinuity.surface {\n");
+        out.append("    fill: "+config.getProperty("taup.color.crust", "lightgoldenrodyellow")+";\n");
+        out.append("}\n");
+        out.append("circle.discontinuity.moho {\n");
+        out.append("    fill: "+config.getProperty("taup.color.mantle", "blanchedalmond")+";\n");
+        out.append("}\n");
+        out.append("circle.discontinuity.cmb {\n");
+        out.append("    fill: "+config.getProperty("taup.color.outercore","lemonchiffon")+";\n");
+        out.append("}\n");
+        out.append("circle.discontinuity.iocb {\n");
+        out.append("    fill: "+config.getProperty("taup.color.innercore","burlywood")+";\n");
+        out.append("}\n");
+
+        out.append(".source {\n");
+        out.append("    vector-effect: non-scaling-stroke;\n");
+        out.append("    fill: "+config.getProperty("taup.color.source","red")+";\n");
+        out.append("}\n");
+        out.append(".scatterer {\n");
+        out.append("    vector-effect: non-scaling-stroke;\n");
+        out.append("    fill: "+config.getProperty("taup.color.scatterer","grey")+";\n");
+        out.append("}\n");
+        out.append(".receiver {\n");
+        out.append("    vector-effect: non-scaling-stroke;\n");
+        out.append("    fill: "+config.getProperty("taup.color.receiver","blue")+";\n");
+        out.append("}\n");
+        return out;
+    }
+
     public static StringBuffer createWaveTypeColorCSS(ColoringArgs coloringArgs) {
         StringBuffer extrtaCSS = new StringBuffer();
         HashMap<String, String> colors = coloringArgs.getWavetypeColors();

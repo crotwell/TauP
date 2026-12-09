@@ -11,6 +11,27 @@ maxKmpsLaps = 1.0
 # max refraction distance for phases like Pn, does not included
 # the up and downgoing legs. In degrees.
 maxRefraction = 20.0
+# color list for plotting
+[taup.color]
+list = [
+    "skyblue",
+    "olivedrab",
+    "goldenrod",
+    "firebrick",
+    "darkcyan",
+    "chocolate",
+    "darkmagenta",
+    "mediumvioletred",
+    "sienna",
+    "rebeccapurple",
+]
+crust="lightgoldenrodyellow"
+mantle="blanchedalmond"
+outercore="lemonchiffon"
+innercore="burlywood"
+source="red"
+receiver="blue"
+scatterer="grey"
 
 [taup.create]
 allowInnerCoreS = true

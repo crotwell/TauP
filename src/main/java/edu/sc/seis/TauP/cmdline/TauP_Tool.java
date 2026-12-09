@@ -7,6 +7,7 @@ import java.util.concurrent.Callable;
 
 import edu.sc.seis.TauP.*;
 import edu.sc.seis.TauP.cmdline.args.AbstractOutputTypeArgs;
+import edu.sc.seis.TauP.cmdline.args.ColoringArgs;
 import io.github.wasabithumb.jtoml.value.table.TomlTable;
 import picocli.CommandLine;
 
@@ -32,6 +33,7 @@ public abstract class TauP_Tool implements Callable<Integer> {
     public Integer call() throws Exception {
         Outputs.configure(toolProps);
         SeismicPhaseFactory.configure(toolProps);
+        ColoringArgs.configure(toolProps);
         init();
         try {
             validateArguments();

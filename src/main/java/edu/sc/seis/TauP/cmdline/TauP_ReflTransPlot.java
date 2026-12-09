@@ -103,6 +103,7 @@ public class TauP_ReflTransPlot extends  TauP_Tool {
         XYPlotOutput xyOut = new XYPlotOutput(xyPlots);
         xyOut.setxAxisMinMax(xAxisMinMax);
         xyOut.setyAxisMinMax(yAxisMinMax);
+        xyOut.setColoringArgs(coloring);
         xyOut.getColoringArgs().setColoring(ColorType.phase);
         String title = "";
         if (velocityDiscontinuity != null) {
@@ -1157,6 +1158,9 @@ public class TauP_ReflTransPlot extends  TauP_Tool {
 
     @CommandLine.Mixin
     LegendArgs legendArgs = new LegendArgs();
+
+    @CommandLine.Mixin
+    ColoringArgs coloring = new ColoringArgs();
 
     String modelType;
 
