@@ -18,12 +18,13 @@ list = [
     "olivedrab",
     "goldenrod",
     "firebrick",
+    "rebeccapurple",
     "darkcyan",
     "chocolate",
-    "darkmagenta",
-    "mediumvioletred",
-    "sienna",
-    "rebeccapurple",
+    "lightslategray",
+    "mediumseagreen",
+    "saddlebrown",
+]
 ]
 crust="lightgoldenrodyellow"
 mantle="blanchedalmond"
