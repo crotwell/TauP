@@ -56,7 +56,7 @@ public class ColoringArgs {
     }
 
     public List<String> getColorList() {
-        if (colorList == null) {
+        if (colorList == null || colorList.isEmpty()) {
             colorList = DEFAULT_COLORS;
         }
         return colorList;
