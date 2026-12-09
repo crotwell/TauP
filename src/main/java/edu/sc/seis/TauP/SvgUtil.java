@@ -52,6 +52,9 @@ public class SvgUtil {
         css.append(createCSSColors( "g.autocolor", List.of("stroke"), colorList)+"\n");
         css.append(createCSSColors(  ".autocolor.phaselabel", List.of("fill"), colorList)+"\n");
         css.append(createCSSColors(  ".autocolor.legend", List.of("fill"), colorList)+"\n");
+        css.append(".autocolor.legend text {"+"\n");
+        css.append("  stroke: none;"+"\n");
+        css.append("}\n");
         out.println("<svg version=\"1.1\" baseProfile=\"full\" xmlns=\"http://www.w3.org/2000/svg\" ");
         //out.println("     width=\""+(pixelWidth)+"\" height=\""+(pixelWidth)+"\"");
         out.println("     viewBox=\""+(-1*plotOffset)+" "+(-1*plotOffset)+" "+(pixelWidth+plotOffset)+" "+(pixelWidth+plotOffset)+"\"");
