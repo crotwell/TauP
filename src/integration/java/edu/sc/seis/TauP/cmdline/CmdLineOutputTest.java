@@ -557,7 +557,7 @@ public class CmdLineOutputTest {
         figureTitles.put("Shearer_fig_6_5.svg", "Shearer, fig 6.5");
         figureCompare.put("Shearer_fig_6_5.svg", "Shearer_fig_6_5.pdf");
         fmgsFigureTestCmds.put("Shearer_fig_6_5b.svg",
-                "taup refltrans -o stdout  --phase --shwave --mod prem --depth 24.4 --down --legend --svg");
+                "taup refltrans -o stdout  --displacementphase --shwave --mod prem --depth 24.4 --down --legend --svg");
         figureTitles.put("Shearer_fig_6_5b.svg", "Shearer, phase, fig 6.5");
         figureCompare.put("Shearer_fig_6_5b.svg", "Shearer_fig_6_5.pdf");
 

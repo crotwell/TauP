@@ -78,7 +78,7 @@ public class TauP_ReflTransPlot extends  TauP_Tool {
                 yAxisType.addAll(ReflTransAxisType.allEnergy);
             } else if (isPhase()) {
                 yAxisType.addAll(ReflTransAxisType.allPhase);
-            } else if (yAxisType.isEmpty()) {
+            } else if (isDisplacement() || yAxisType.isEmpty()) {
                 yAxisType.addAll(ReflTransAxisType.allDisplacement);
             }
             if (velocityDiscontinuity == null) {
@@ -1060,7 +1060,14 @@ public class TauP_ReflTransPlot extends  TauP_Tool {
     }
     public boolean isEnergyFlux() { return energyflux;}
 
-    @CommandLine.Option(names = "--phase",
+    @CommandLine.Option(names = "--displacement",
+            description = "all displacement amplitude coefficients, like Tpp")
+    public void setDisplacement(boolean displacement) {
+        this.displacement = displacement;
+    }
+    public boolean isDisplacement() { return displacement;}
+
+    @CommandLine.Option(names = "--displacementphase",
             description = "all displacement phase coefficients, like TppPhase")
     public void setPhase(boolean phase) {
         this.phase = phase;
@@ -1200,6 +1207,7 @@ public class TauP_ReflTransPlot extends  TauP_Tool {
     protected boolean absolute = false;
     protected boolean angles = false;
     protected boolean energyflux = false;
+    protected boolean displacement = false;
     protected boolean phase = false;
     protected boolean fsrf = false;
 

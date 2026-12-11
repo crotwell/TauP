@@ -238,10 +238,6 @@ public class TauPConfiguration implements CommandLine.IDefaultValueProvider {
                     // find has no default phases
                     return "";
                 }
-                if (ToolRun.REFLTRANSPLOT.equals(tool)) {
-                    // refltrans --phase meaning different has no default phases
-                    return "";
-                }
                 TomlArray phaseList = systemDefaults.get(TomlKey.parse("taup.phase.list")).asArray();
                 StringJoiner sj = new StringJoiner(",", "", "");
                 for (TomlValue tval : phaseList) {
