@@ -4,7 +4,7 @@
   <metadata>
     <taup>
       <command>taup refltrans -o stdout &#45;&#45;abs &#45;&#45;anglestep 1 &#45;&#45;svg &#45;&#45;fsrf &#45;&#45;legend &#45;&#45;model ak135favg &#45;&#45;pwave &#45;&#45;swave -x rayparam </command>
-      <version>3.2.2-SNAPSHOT_2026-12-07T144221</version>
+      <version>3.2.2-SNAPSHOT_2026-12-09T165259</version>
       <a href="https://github.com/crotwell/TauP">https://github.com/crotwell/TauP</a>
     <minmax xmin="0.0" xmax="0.6896544736007165" ymin="0.0" ymax="2.0" />
     </taup>
@@ -944,15 +944,12 @@ circle.tick {
 }
 .source {
     vector-effect: non-scaling-stroke;
-    fill: red;
 }
 .scatterer {
     vector-effect: non-scaling-stroke;
-    fill: grey;
 }
 .receiver {
     vector-effect: non-scaling-stroke;
-    fill: blue;
 }
 .xlabel {
     text-anchor: middle;
@@ -986,18 +983,6 @@ circle.discontinuity {
     stroke: grey;
     fill: none;
 }
-circle.discontinuity.surface {
-    fill: lightgoldenrodyellow;
-}
-circle.discontinuity.moho {
-    fill: blanchedalmond;
-}
-circle.discontinuity.cmb {
-    fill: lemonchiffon;
-}
-circle.discontinuity.iocb {
-    fill: burlywood;
-}
 
         g.autocolor > :nth-child(10n+1) {
             stroke: skyblue;
@@ -1012,22 +997,22 @@ circle.discontinuity.iocb {
             stroke: firebrick;
         }
         g.autocolor > :nth-child(10n+5) {
-            stroke: darkcyan;
+            stroke: rebeccapurple;
         }
         g.autocolor > :nth-child(10n+6) {
-            stroke: chocolate;
+            stroke: darkcyan;
         }
         g.autocolor > :nth-child(10n+7) {
-            stroke: darkmagenta;
+            stroke: chocolate;
         }
         g.autocolor > :nth-child(10n+8) {
-            stroke: mediumvioletred;
+            stroke: lightslategray;
         }
         g.autocolor > :nth-child(10n+9) {
-            stroke: sienna;
+            stroke: mediumseagreen;
         }
         g.autocolor > :nth-child(10n+10) {
-            stroke: rebeccapurple;
+            stroke: saddlebrown;
         }
 
         .autocolor.phaselabel > :nth-child(10n+1) {
@@ -1043,22 +1028,22 @@ circle.discontinuity.iocb {
             fill: firebrick;
         }
         .autocolor.phaselabel > :nth-child(10n+5) {
-            fill: darkcyan;
+            fill: rebeccapurple;
         }
         .autocolor.phaselabel > :nth-child(10n+6) {
-            fill: chocolate;
+            fill: darkcyan;
         }
         .autocolor.phaselabel > :nth-child(10n+7) {
-            fill: darkmagenta;
+            fill: chocolate;
         }
         .autocolor.phaselabel > :nth-child(10n+8) {
-            fill: mediumvioletred;
+            fill: lightslategray;
         }
         .autocolor.phaselabel > :nth-child(10n+9) {
-            fill: sienna;
+            fill: mediumseagreen;
         }
         .autocolor.phaselabel > :nth-child(10n+10) {
-            fill: rebeccapurple;
+            fill: saddlebrown;
         }
 
         .autocolor.legend > :nth-child(10n+1) {
@@ -1074,24 +1059,27 @@ circle.discontinuity.iocb {
             fill: firebrick;
         }
         .autocolor.legend > :nth-child(10n+5) {
-            fill: darkcyan;
-        }
-        .autocolor.legend > :nth-child(10n+6) {
-            fill: chocolate;
-        }
-        .autocolor.legend > :nth-child(10n+7) {
-            fill: darkmagenta;
-        }
-        .autocolor.legend > :nth-child(10n+8) {
-            fill: mediumvioletred;
-        }
-        .autocolor.legend > :nth-child(10n+9) {
-            fill: sienna;
-        }
-        .autocolor.legend > :nth-child(10n+10) {
             fill: rebeccapurple;
         }
+        .autocolor.legend > :nth-child(10n+6) {
+            fill: darkcyan;
+        }
+        .autocolor.legend > :nth-child(10n+7) {
+            fill: chocolate;
+        }
+        .autocolor.legend > :nth-child(10n+8) {
+            fill: lightslategray;
+        }
+        .autocolor.legend > :nth-child(10n+9) {
+            fill: mediumseagreen;
+        }
+        .autocolor.legend > :nth-child(10n+10) {
+            fill: saddlebrown;
+        }
 
+.autocolor.legend text {
+  stroke: none;
+}
 
     ]]></style>
   <clipPath id="curve_clip">

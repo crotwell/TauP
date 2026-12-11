@@ -4,7 +4,7 @@
   <metadata>
     <taup>
       <command>taup velplot -o stdout &#45;&#45;mod ak135 &#45;&#45;svg </command>
-      <version>3.2.2-SNAPSHOT_2026-12-07T144221</version>
+      <version>3.2.2-SNAPSHOT_2026-12-11T131049</version>
       <a href="https://github.com/crotwell/TauP">https://github.com/crotwell/TauP</a>
     <minmax xmin="0.0" xmax="13.6602" ymin="0.0" ymax="6371.0" />
     </taup>
@@ -139,15 +139,12 @@ circle.tick {
 }
 .source {
     vector-effect: non-scaling-stroke;
-    fill: red;
 }
 .scatterer {
     vector-effect: non-scaling-stroke;
-    fill: grey;
 }
 .receiver {
     vector-effect: non-scaling-stroke;
-    fill: blue;
 }
 .xlabel {
     text-anchor: middle;
@@ -181,18 +178,6 @@ circle.discontinuity {
     stroke: grey;
     fill: none;
 }
-circle.discontinuity.surface {
-    fill: lightgoldenrodyellow;
-}
-circle.discontinuity.moho {
-    fill: blanchedalmond;
-}
-circle.discontinuity.cmb {
-    fill: lemonchiffon;
-}
-circle.discontinuity.iocb {
-    fill: burlywood;
-}
 
         g.autocolor > :nth-child(2n+1) {
             stroke: blue;
@@ -215,6 +200,9 @@ circle.discontinuity.iocb {
             fill: red;
         }
 
+.autocolor.legend text {
+  stroke: none;
+}
 
     ]]></style>
   <clipPath id="curve_clip">
