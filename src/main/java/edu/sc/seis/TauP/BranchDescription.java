@@ -16,8 +16,15 @@ class BranchDescription {
             sb.append(" ").append(i);
         }
         sb.append(" depths: ");
-        for (float f : depths) {
-            sb.append(" ").append(f);
+        if (depths.length==1) {
+            sb.append(" at ").append(depths[0]);
+        } else if (depths.length==2) {
+            sb.append(" ").append(depths[0]).append(" to ").append(depths[1]);
+        } else {
+            // ??
+            for (float f : depths) {
+                sb.append(" ").append(f);
+            }
         }
         sb.append(" then ").append(then);
         return sb.toString();

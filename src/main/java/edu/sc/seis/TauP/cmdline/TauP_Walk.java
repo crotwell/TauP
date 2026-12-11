@@ -1,9 +1,14 @@
 package edu.sc.seis.TauP.cmdline;
 
 import edu.sc.seis.TauP.*;
+import edu.sc.seis.TauP.cmdline.args.AbstractOutputTypeArgs;
+import edu.sc.seis.TauP.cmdline.args.FindExcludeArgs;
+import edu.sc.seis.TauP.cmdline.args.OutputTypes;
+import edu.sc.seis.TauP.cmdline.args.TextCsvOutputTypeArgs;
 import picocli.CommandLine;
 
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -15,18 +20,13 @@ import static edu.sc.seis.TauP.cmdline.TauP_Tool.OPTIONS_HEADING;
         defaultValueProvider = TauPConfiguration.class,
         optionListHeading = OPTIONS_HEADING,
         usageHelpAutoWidth = true)
-public class TauP_Walk extends TauP_Find {
-
-    public TauP_Walk() {
-    }
-
-    @Override
-    public void init() throws TauPException {
-        super.init();
-    }
+public class TauP_Walk extends TauP_PhaseDescribe {
 
     @Override
     public void start() throws IOException, TauPException {
+        PrintWriter writer = outputTypeArgs.createWriter(spec.commandLine().getOut());
+        String colDelim = " ";
+
         if (getSourceDepths().size() > 1) {
             throw new TauPException("At most one sourcedepth can be given to walk: "+getSourceDepths().size());
         }
@@ -42,14 +42,23 @@ public class TauP_Walk extends TauP_Find {
             recDepth = getReceiverDepths().get(0);
         }
         TauModel tModRecDepth = tMod.splitBranch(recDepth);
-        List<Double> excludeDepths = getExcludedDepths(tModRecDepth);
-        List<Double> actualExcludeDepths = matchDepthToDiscon(excludeDepths, tMod.getVelocityModel(), excludeDepthTol);
+        List<Double> excludeDepths = findExcludeArgs.getExcludedDepths(tModRecDepth);
+        List<Double> actualExcludeDepths = findExcludeArgs.matchDepthToDiscon(excludeDepths, tMod.getVelocityModel(), findExcludeArgs.excludeDepthTol);
 
-        SeismicPhaseWalk walker = createWalker(tModRecDepth, recDepth, actualExcludeDepths);
+        SeismicPhaseWalk walker = new SeismicPhaseWalk(tModRecDepth,
+                null, null,
+                tMod.findBranch(recDepth));
+        if (findExcludeArgs.onlyPWave) {
+            walker.setAllowSWave(false);
+        } else if (findExcludeArgs.onlySWave) {
+            walker.setAllowPWave(false);
+        }
+        walker.excludeBoundaries(actualExcludeDepths);
+
         List<ProtoSeismicPhase> protoList = new ArrayList();
-        boolean allowConversions = ! (onlyPWave || onlySWave);
-        boolean allowPWave = ! onlySWave;
-        boolean allowSWave = ! onlyPWave;
+        boolean allowConversions = ! (findExcludeArgs.onlyPWave || findExcludeArgs.onlySWave);
+        boolean allowPWave = ! findExcludeArgs.onlySWave;
+        boolean allowSWave = ! findExcludeArgs.onlyPWave;
         if ( allowPWave ) {
             protoList.addAll(walker.createSourceSegments(tModRecDepth, true, recDepth));
         }
@@ -60,36 +69,65 @@ public class TauP_Walk extends TauP_Find {
         Scanner scanner = new Scanner(System.in);
         ProtoSeismicPhase prevProto = null;
         while (true) {
-            System.out.println();
+            writer.println();
             if (prevProto==null) {
-                System.out.println("Start...");
+                writer.println("Start...");
             } else {
                 ProtoSeismicPhase cons = walker.consolidateSegment(prevProto);
-                System.out.println("current: ");
-                System.out.println("   "+cons.getPuristName()+" "+cons.branchNumSeqStrWithSegBreaks()+" -> "+cons.getEndAction()+" at "+cons.endSegment().getEndDepth());
+                writer.println("current: ");
+                writer.println("   "+cons.getPuristName()+" "+cons.branchNumSeqStrWithSegBreaks()+" -> "+cons.getEndAction()+" at "+cons.endSegment().getEndDepth());
             }
-            System.out.println("-------------------------------------");
+            writer.println("-------------------------------------");
+            List<List<String>> allLines = new ArrayList<>();
+            List<String> headerLine = new ArrayList<>();
+            headerLine.addAll(List.of("Index", "", "Type", "Action", "", "Depth", "Name", "Description", "Min p s/deg", "Max p"));
+            allLines.add(headerLine);
             for (int i = 0; i < protoList.size(); i++) {
-                ProtoSeismicPhase p = protoList.get(i);
-                String article = " at ";
+                ProtoSeismicPhase p = walker.consolidateSegment(protoList.get(i));
+                if ( ! p.isSuccessful()) {
+                    // failure is not an option
+                    continue;
+                }
+                List<String> line = new ArrayList<>();
+                allLines.add(line);
+                String article = "at";
                 if (p.endSegment().getEndAction()==PhaseInteraction.TURN) {
-                    article = " above ";
+                    article = "above";
                 }
                 String pOrS = p.endSegment().getIsPWave()?"P":"S";
-                System.out.println(i+" -> "+pOrS+" "+p.getEndAction()+" at "+p.endSegment().getEndDepth()
-                        +"   "+p.getPuristName()
-                        +" "+p.branchNumSeqStrWithSegBreaks()
-                        +"   rp: "+Outputs.formatRayParam(p.endSegment().getMinRayParamDeg())
-                        +" "+Outputs.formatRayParam(p.endSegment().getMaxRayParamDeg()));
+                line.add(""+i);
+                line.add(" -> ");
+                line.add(pOrS);
+                line.add(p.getEndAction().name());
+                line.add(article);
+                line.add(Outputs.formatDepth(p.endSegment().getEndDepth()));
+                line.add(p.getPuristName());
+                line.add(p.branchNumSeqStrWithSegBreaks());
+                line.add(Outputs.formatRayParam(p.endSegment().getMinRayParamDeg()));
+                line.add(Outputs.formatRayParam(p.endSegment().getMaxRayParamDeg()));
+            }
+            Outputs.alignColumns(allLines);
+
+            String hline = String.join(colDelim, allLines.get(0));
+            writer.println(hline);
+            StringBuilder dashes = new StringBuilder();
+            dashes.append("-".repeat(hline.length()));
+            writer.println(dashes);
+            for (List<String> line : allLines.subList(1, allLines.size())) {
+                writer.println(String.join(colDelim, line));
             }
             String nextCmd = scanner.next();
-            System.out.println(nextCmd);
             if (nextCmd.startsWith("q")) {
                 break;
+            } else if (nextCmd.startsWith("?")) {
+                printHelp(writer);
+                continue;
             } else if (nextCmd.equals("b")) {
-                prevProto = new ProtoSeismicPhase(prevProto.getSegmentList().subList(0, prevProto.getSegmentList().size()-1),
-                        recDepth );
-                protoList = walker.nextLegs(tModRecDepth, prevProto, true);
+                if (prevProto != null) {
+                    prevProto = new ProtoSeismicPhase(prevProto.getSegmentList().subList(0, prevProto.getSegmentList().size() - 1),
+                            recDepth);
+                    protoList = walker.nextLegs(tModRecDepth, prevProto, true);
+                }
                 continue;
             }
             try {
@@ -98,12 +136,15 @@ public class TauP_Walk extends TauP_Find {
                 if (prevProto.isSuccessful() && (prevProto.getEndAction() != PhaseInteraction.END && prevProto.getEndAction() != PhaseInteraction.END_DOWN)) {
                     protoList = walker.nextLegs(tModRecDepth, prevProto, allowPWave, allowSWave);
                 } else {
-                    System.out.println(prevProto.getPuristName());
+                    // END
                     ProtoSeismicPhase cons = walker.consolidateSegment(prevProto);
-                    System.out.println(cons.getPuristName());
+                    writer.println();
+                    writer.println("Phase: "+cons.getPuristName());
 
                     for (SeismicPhaseSegment seg : cons.getSegmentList()) {
-                        System.out.println("    "+seg.describe()+"   rp: "+seg.getMinRayParamDeg()+" "+seg.getMaxRayParamDeg());
+                        writer.println("    "+seg.describe()
+                                +", rp: "+Outputs.formatRayParam(seg.getMinRayParamDeg())+" to "
+                                +Outputs.formatRayParam(seg.getMaxRayParamDeg()));
                     }
                     break;
                 }
@@ -112,5 +153,17 @@ public class TauP_Walk extends TauP_Find {
             }
         }
 
+        writer.close();
     }
+
+    public void printHelp(PrintWriter writer) {
+        writer.println("? to print help");
+        writer.println("b to back up one step");
+        writer.println("number to follow that path");
+        writer.println("q to quit");
+    }
+
+    @CommandLine.Mixin
+    FindExcludeArgs findExcludeArgs = new FindExcludeArgs();
+
 }

@@ -281,6 +281,9 @@ public class Outputs {
             int len = 0;
             for (List<String> lineItems : allLines) {
                 if (col < lineItems.size()) {
+                    if (lineItems.get(col)==null) {
+                        lineItems.set(col, "");
+                    }
                     len = Math.max(len, lineItems.get(col).length());
                 }
             }

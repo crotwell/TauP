@@ -1,6 +1,7 @@
 package edu.sc.seis.TauP.cmdline;
 
 import edu.sc.seis.TauP.*;
+import edu.sc.seis.TauP.cmdline.args.FindExcludeArgs;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -28,10 +29,12 @@ public class WalkPhaseNamesTest {
         int maxActions = 3;
         TauP_Find find = new TauP_Find();
         // only  moho, cmb, iocb
-        find.onlyNamedDiscon = true;
-        find.onlyPWave = true;
-        find.excludeDepthNames.addAll(List.of("1", "10" )); // moho 54, liquid silica 1540, cmb 1667 iocb 3389.5
-        SeismicPhaseWalk allwalker = find.createWalker(tMod, receiverDepth, find.getExcludedDepths(tMod));
+        FindExcludeArgs excludeArgs = new FindExcludeArgs();
+        excludeArgs.onlyNamedDiscon = true;
+        excludeArgs.onlyPWave = true;
+        excludeArgs.setExcludeDepthNames(List.of("1", "10" )); // moho 54, liquid silica 1540, cmb 1667 iocb 3389.5
+        find.findExcludeArgs = excludeArgs;
+        SeismicPhaseWalk allwalker = find.createWalker(tMod, receiverDepth, excludeArgs.getExcludedDepths(tMod));
         List<ProtoSeismicPhase> allwalk = allwalker.findEndingPaths(maxActions);
         for (ProtoSeismicPhase p : allwalk) {
             SeismicPhase protoSP = p.asSeismicPhase();
@@ -53,9 +56,12 @@ public class WalkPhaseNamesTest {
         TauModel tMod = TauModelLoader.load("iasp91").depthCorrect(sourceDepth);
         int maxActions = 3;
         TauP_Find find = new TauP_Find();
-        find.onlyPWave = true;
-        find.excludeDepthNames.addAll(List.of("20", "210", "660", "moho"));
-        SeismicPhaseWalk allwalker = find.createWalker(tMod, receiverDepth, find.getExcludedDepths(tMod));
+
+        FindExcludeArgs excludeArgs = new FindExcludeArgs();
+        excludeArgs.onlyPWave = true;
+        excludeArgs.setExcludeDepthNames(List.of("20", "210", "660", "moho"));
+        find.findExcludeArgs = excludeArgs;
+        SeismicPhaseWalk allwalker = find.createWalker(tMod, receiverDepth, excludeArgs.getExcludedDepths(tMod));
         List<ProtoSeismicPhase> allwalk = allwalker.findEndingPaths(maxActions);
 
         for (int i = 0; i < allwalk.size(); i++) {

@@ -17,11 +17,11 @@ public class TauP_FindTest {
         int maxActions = 1;
         TauP_Find find = new TauP_Find();
         // only  moho, cmb, iocb
-        find.onlyNamedDiscon = true;
-        find.onlyPWave = true;
-        find.excludeDepthNames.addAll(List.of("20", "210", "410", "660", "2889", "5153.9")); // moho 35, iocb 5153.9
+        find.findExcludeArgs.onlyNamedDiscon = true;
+        find.findExcludeArgs.onlyPWave = true;
+        find.findExcludeArgs.setExcludeDepthNames(List.of("20", "210", "410", "660", "2889", "5153.9")); // moho 35, iocb 5153.9
         double receiverDepth = 0;
-        SeismicPhaseWalk allwalker = find.createWalker(tMod, receiverDepth, find.getExcludedDepths(tMod));
+        SeismicPhaseWalk allwalker = find.createWalker(tMod, receiverDepth, find.findExcludeArgs.getExcludedDepths(tMod));
         List<ProtoSeismicPhase> allwalk = allwalker.findEndingPaths(maxActions);
 
         for (int i = 0; i < allwalk.size()-1; i++) {
@@ -76,10 +76,10 @@ public class TauP_FindTest {
         int maxActions = 1;
         TauP_Find find = new TauP_Find();
         // only  moho, cmb, iocb
-        find.onlyNamedDiscon = true;
-        find.excludeDepthNames.addAll(List.of("20", "210", "410", "660")); // moho 35, iocb 5153.9
+        find.findExcludeArgs.onlyNamedDiscon = true;
+        find.findExcludeArgs.setExcludeDepthNames(List.of("20", "210", "410", "660")); // moho 35, iocb 5153.9
         double receiverDepth = 0;
-        SeismicPhaseWalk allwalker = find.createWalker(tMod, receiverDepth, find.getExcludedDepths(tMod));
+        SeismicPhaseWalk allwalker = find.createWalker(tMod, receiverDepth, find.findExcludeArgs.getExcludedDepths(tMod));
         assertTrue(allwalker.isAllowPWave());
         assertTrue(allwalker.isAllowSWave());
         assertTrue(allwalker.isAllowConversions());

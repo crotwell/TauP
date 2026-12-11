@@ -29,7 +29,7 @@ import java.util.Properties;
 				TauP_DistAz.class,
 				TauP_VelocityDison.class,
 				TauP_Find.class,
-				//TauP_Walk.class,
+				TauP_Walk.class,
 				TauP_Path.class,
 				TauP_PhaseDescribe.class,
 				TauP_Pierce.class,
@@ -119,9 +119,9 @@ public class ToolRun {
 			case WAVEFRONT:
 			case REFLTRANSPLOT:
 			case SPIKES:
+			case WALK:
 			case VERSION:
 				return true;
-			case WALK:
 			default:
 				return false;
 		}

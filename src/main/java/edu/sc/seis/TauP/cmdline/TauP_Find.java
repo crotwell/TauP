@@ -52,14 +52,14 @@ public class TauP_Find extends TauP_AbstractPhaseTool {
         SeismicPhaseWalk walker = new SeismicPhaseWalk(tMod,
                 minRP, maxRP,
                 tMod.findBranch(receiverDepth));
-        if (onlyPWave) {
+        if (findExcludeArgs.onlyPWave) {
             walker.setAllowSWave(false);
-        } else if (onlySWave) {
+        } else if (findExcludeArgs.onlySWave) {
             walker.setAllowPWave(false);
         }
         walker.excludeBoundaries(excludeDepths);
-        if (isVerbose() && !getExcludedDepths(tMod).isEmpty()) {
-            System.out.println("Exclude: "+getExcludedDepths(tMod).size()+" depths:");
+        if (isVerbose() && !walker.getExcludeBranch().isEmpty()) {
+            System.out.println("Exclude: "+walker.getExcludeBranch().size()+" depths:");
             for (int i : walker.getExcludeBranch()) {
                 System.out.println(i+" "+ walker.gettMod().getTauBranch(i, true).getTopDepth()+" km");
             }
@@ -81,8 +81,8 @@ public class TauP_Find extends TauP_AbstractPhaseTool {
             TauModel tMod = modelArgs.depthCorrected(sourceDepth);
             for (Double recDepth : modelArgs.getReceiverDepths()) {
                 TauModel tModRecDepth = tMod.splitBranch(recDepth);
-                List<Double> excludeDepths = getExcludedDepths(tModRecDepth);
-                List<Double> actualExcludeDepths = matchDepthToDiscon(excludeDepths, tMod.getVelocityModel(), excludeDepthTol);
+                List<Double> excludeDepths = findExcludeArgs.getExcludedDepths(tModRecDepth);
+                List<Double> actualExcludeDepths = findExcludeArgs.matchDepthToDiscon(excludeDepths, tMod.getVelocityModel(), findExcludeArgs.excludeDepthTol);
 
                 SeismicPhaseWalk walker = createWalker(tModRecDepth, recDepth, actualExcludeDepths);
                 List<ProtoSeismicPhase> walk = walker.findEndingPaths(maxActions);
@@ -243,31 +243,6 @@ public class TauP_Find extends TauP_AbstractPhaseTool {
     }
 
 
-    public List<Double> matchDepthToDiscon(List<Double> excludeDepth, VelocityModel vMod, double tol) throws NoSuchLayerException {
-        List<Double> out = new ArrayList<>();
-        double[] disconDepths = vMod.getDisconDepths();
-        for (Double d : excludeDepth) {
-            double best = Double.MAX_VALUE;
-            for (double discon : disconDepths) {
-                if (Math.abs(d-discon) < Math.abs(d-best) && Math.abs(d-discon) < tol) {
-                    best = discon;
-                }
-            }
-            if (best != Double.MAX_VALUE) {
-                out.add(best);
-            } else {
-                String disconList = "";
-                for (double v : disconDepths) {
-                    disconList += " "+v;
-                }
-                throw new NoSuchLayerException((vMod.getRadiusOfEarth() -d),
-                        "Unable to find discontinuity within "+tol+" km of "+d+" in "+vMod.getModelName()+"\n"
-                +"Discons in model: "+disconList);
-            }
-        }
-        return out;
-    }
-
     public void printResultHtml(PrintWriter writer, List<ProtoSeismicPhase> walk) throws TauPException {
         List<String> head = new ArrayList<>();
         head.add("Phase");
@@ -351,7 +326,7 @@ public class TauP_Find extends TauP_AbstractPhaseTool {
             tMod = arrivals.get(0).getTauModel();
         }
         List<Float> excludeList = new ArrayList<>();
-        for (double d : getExcludedDepths(tMod)) {
+        for (double d : findExcludeArgs.getExcludedDepths(tMod)) {
             excludeList.add((float) d);
         }
         List<String> phases = new ArrayList<>();
@@ -372,7 +347,7 @@ public class TauP_Find extends TauP_AbstractPhaseTool {
             tMod = walk.get(0).gettMod();
         }
         List<Float> excludeList = new ArrayList<>();
-        for (double d : getExcludedDepths(tMod)) {
+        for (double d : findExcludeArgs.getExcludedDepths(tMod)) {
             excludeList.add((float) d);
         }
         List<PhaseName> inputPhases = new ArrayList<>();
@@ -404,15 +379,9 @@ public class TauP_Find extends TauP_AbstractPhaseTool {
 
     @Override
     public void validateArguments() throws TauPException {
-        if (onlyPWave && onlySWave) {
-            throw new CommandLine.ParameterException(spec.commandLine(),
-                    "Only one of --pwaveonly and --swaveonly may be used");
-        }
-        TauModel tMod = modelArgs.getTauModel();
-        List<Double> excludeDepths = getExcludedDepths(tMod);
-        // throws if cant find depth near discon
-        List<Double> actualExcludeDepths = matchDepthToDiscon(excludeDepths, tMod.getVelocityModel(), excludeDepthTol);
+        findExcludeArgs.validateArguments(spec, modelArgs.getTauModel());
 
+        TauModel tMod = modelArgs.getTauModel();
         if (rayParamRangeDeg != null &&  rayParamRangeKm != null) {
             throw new CommandLine.ParameterException(spec.commandLine(),
                     "Only one of --rayparamdeg and --rayparamkm may be used");
@@ -485,76 +454,6 @@ public class TauP_Find extends TauP_AbstractPhaseTool {
         return rpRange;
     }
 
-    public List<Double> getExcludedDepths(TauModel tMod) {
-        List<Double> exList = new ArrayList<>(getExcludeDepth(tMod.getVelocityModel()));
-        double[] branchDepths = tMod.getBranchDepths();
-        for (double branchDepth : branchDepths) {
-            if ((onlyNamedDiscon && branchDepth != 0
-                    && !tMod.isNoDisconDepth(branchDepth)
-                    &&  !tMod.getVelocityModel().isNamedDisconDepth(branchDepth))) {
-                exList.add(branchDepth);
-            }
-        }
-        return exList;
-    }
-
-    double excludeDepthTol = 10.0;
-
-    @CommandLine.Option(names = "--exclude",
-            arity = "1..",
-            paramLabel = "depth",
-            split = ",",
-            description = {
-                    "Exclude boundaries from phase conversion or reflection interactions",
-                    "May be depth (within tol) or named boundary like moho, cmb, iocb"
-            })
-    List<String> excludeDepthNames = new ArrayList<>();
-
-    List<Double> getExcludeDepth(VelocityModel vMod) {
-        List<Double> excludeDepth = new ArrayList<>();
-        for (String discon : excludeDepthNames) {
-            if(NamedVelocityDiscon.isMoho(discon)) {
-                excludeDepth.add(vMod.getMohoDepth());
-                continue;
-            } else if(NamedVelocityDiscon.isCmb(discon)) {
-                excludeDepth.add(vMod.getCmbDepth());
-                continue;
-            } else if(NamedVelocityDiscon.isIcocb(discon)) {
-                excludeDepth.add(vMod.getIocbDepth());
-                continue;
-            } else {
-                // others like ICE, SEABED, etc
-                boolean found = false;
-                for (NamedVelocityDiscon nd : vMod.namedDiscon) {
-                    if (discon.equals(nd.getName())) {
-                        excludeDepth.add(nd.getDepth());
-                        found = true;
-                        break;
-                    }
-                }
-                if (found) {
-                    continue;
-                }
-            }
-            try {
-                double d = Double.parseDouble(discon);
-                excludeDepth.add(d);
-            } catch (NumberFormatException e) {
-                throw new CommandLine.ParameterException(spec.commandLine(), "Unable to find discontinuity depth for "+discon);
-            }
-        }
-        return excludeDepth;
-    }
-
-    @CommandLine.Option(names = "--onlynameddiscon", description = "only interact with named discontinuities like moho, cmb, iocb")
-    boolean onlyNamedDiscon = false;
-
-    @CommandLine.Option(names = "--pwaveonly", description = "only P wave legs, no S")
-    boolean onlyPWave = false;
-
-    @CommandLine.Option(names = "--swaveonly", description = "only S wave legs, no P")
-    boolean onlySWave = false;
-
     @CommandLine.Option(names = "--time",
             arity = "1..2",
             paramLabel = "t",
@@ -610,6 +509,9 @@ public class TauP_Find extends TauP_AbstractPhaseTool {
     }
 
     DistanceArgs distanceArgs = new DistanceArgs(modelArgs);
+
+    @CommandLine.Mixin
+    FindExcludeArgs findExcludeArgs = new FindExcludeArgs();
 }
 
 
