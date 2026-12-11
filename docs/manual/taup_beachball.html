@@ -5,11 +5,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>TauP Beachball &#8212; TauP 3.2.2-SNAPSHOT_2026-11-30T165621 documentation</title>
+    <title>TauP Beachball &#8212; TauP 3.2.2-SNAPSHOT_2026-12-11T151405 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
     <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
     <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=f6a572b4" />
-    <script src="_static/documentation_options.js?v=71f2c7d9"></script>
+    <script src="_static/documentation_options.js?v=c281da55"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -37,7 +37,7 @@
 
 
 
-<p class="blurb">Flexible Seismic Travel-Time and Raypath Utilities. Version 3.2.2-SNAPSHOT_2026-11-30T165621</p>
+<p class="blurb">Flexible Seismic Travel-Time and Raypath Utilities. Version 3.2.2-SNAPSHOT_2026-12-11T151405</p>
 
 
 
@@ -149,7 +149,7 @@ a few arrivals.</p>
   <metadata>
     <taup>
       <command>taup beachball &#45;&#45;bbtype ampp &#45;&#45;phasecircles &#45;&#45;degree 210 &#45;&#45;az 222 &#45;&#45;evdepth 607 &#45;&#45;model prem &#45;&#45;phase PKP,PKIKP,SKS &#45;&#45;strikediprake 17 7 -62 &#45;&#45;svg -o stdout </command>
-      <version>3.2.2-SNAPSHOT_2026-09-16T133730</version>
+      <version>3.2.2-SNAPSHOT_2026-12-10T131024</version>
       <a href="https://github.com/crotwell/TauP">https://github.com/crotwell/TauP</a>
     </taup>
   </metadata>
@@ -253,7 +253,7 @@ text.title {
 circle.discontinuity {
     vector-effect: non-scaling-stroke;
     stroke: grey;
-    fill: transparent;
+    fill: none;
 }
 .xtick {
     text-anchor: middle;
@@ -267,7 +267,7 @@ circle.discontinuity {
 .legend line {
     text-anchor: end;
     dominant-baseline: middle;
-    fill: transparent;
+    fill: none;
 }
 .legend text {
     text-anchor: start;
@@ -277,29 +277,26 @@ circle.discontinuity {
 path.tick {
     vector-effect: non-scaling-stroke;
     stroke: black;
-    fill: transparent;
+    fill: none;
 }
 line.tick {
     vector-effect: non-scaling-stroke;
     stroke: black;
-    fill: transparent;
+    fill: none;
 }
 circle.tick {
     vector-effect: non-scaling-stroke;
     stroke: black;
-    fill: transparent;
+    fill: none;
 }
 .source {
     vector-effect: non-scaling-stroke;
-    fill: red;
 }
 .scatterer {
     vector-effect: non-scaling-stroke;
-    fill: grey;
 }
 .receiver {
     vector-effect: non-scaling-stroke;
-    fill: blue;
 }
 .xlabel {
     text-anchor: middle;
@@ -314,7 +311,7 @@ circle.tick {
 }
 polyline {
     vector-effect: non-scaling-stroke;
-    fill: transparent;
+    fill: none;
 }
 polyline.tick {
     stroke: black;
@@ -333,18 +330,6 @@ circle.discontinuity {
     stroke: grey;
     fill: none;
 }
-circle.discontinuity.surface {
-    fill: lightgoldenrodyellow;
-}
-circle.discontinuity.moho {
-    fill: blanchedalmond;
-}
-circle.discontinuity.cmb {
-    fill: lemonchiffon;
-}
-circle.discontinuity.iocb {
-    fill: burlywood;
-}
 
         g.autocolor > :nth-child(10n+1) {
             stroke: skyblue;
@@ -359,22 +344,22 @@ circle.discontinuity.iocb {
             stroke: firebrick;
         }
         g.autocolor > :nth-child(10n+5) {
-            stroke: darkcyan;
+            stroke: rebeccapurple;
         }
         g.autocolor > :nth-child(10n+6) {
-            stroke: chocolate;
+            stroke: darkcyan;
         }
         g.autocolor > :nth-child(10n+7) {
-            stroke: darkmagenta;
+            stroke: chocolate;
         }
         g.autocolor > :nth-child(10n+8) {
-            stroke: mediumvioletred;
+            stroke: lightslategray;
         }
         g.autocolor > :nth-child(10n+9) {
-            stroke: sienna;
+            stroke: mediumseagreen;
         }
         g.autocolor > :nth-child(10n+10) {
-            stroke: rebeccapurple;
+            stroke: saddlebrown;
         }
 
         .autocolor.phaselabel > :nth-child(10n+1) {
@@ -390,22 +375,22 @@ circle.discontinuity.iocb {
             fill: firebrick;
         }
         .autocolor.phaselabel > :nth-child(10n+5) {
-            fill: darkcyan;
+            fill: rebeccapurple;
         }
         .autocolor.phaselabel > :nth-child(10n+6) {
-            fill: chocolate;
+            fill: darkcyan;
         }
         .autocolor.phaselabel > :nth-child(10n+7) {
-            fill: darkmagenta;
+            fill: chocolate;
         }
         .autocolor.phaselabel > :nth-child(10n+8) {
-            fill: mediumvioletred;
+            fill: lightslategray;
         }
         .autocolor.phaselabel > :nth-child(10n+9) {
-            fill: sienna;
+            fill: mediumseagreen;
         }
         .autocolor.phaselabel > :nth-child(10n+10) {
-            fill: rebeccapurple;
+            fill: saddlebrown;
         }
 
         .autocolor.legend > :nth-child(10n+1) {
@@ -421,24 +406,27 @@ circle.discontinuity.iocb {
             fill: firebrick;
         }
         .autocolor.legend > :nth-child(10n+5) {
-            fill: darkcyan;
-        }
-        .autocolor.legend > :nth-child(10n+6) {
-            fill: chocolate;
-        }
-        .autocolor.legend > :nth-child(10n+7) {
-            fill: darkmagenta;
-        }
-        .autocolor.legend > :nth-child(10n+8) {
-            fill: mediumvioletred;
-        }
-        .autocolor.legend > :nth-child(10n+9) {
-            fill: sienna;
-        }
-        .autocolor.legend > :nth-child(10n+10) {
             fill: rebeccapurple;
         }
+        .autocolor.legend > :nth-child(10n+6) {
+            fill: darkcyan;
+        }
+        .autocolor.legend > :nth-child(10n+7) {
+            fill: chocolate;
+        }
+        .autocolor.legend > :nth-child(10n+8) {
+            fill: lightslategray;
+        }
+        .autocolor.legend > :nth-child(10n+9) {
+            fill: mediumseagreen;
+        }
+        .autocolor.legend > :nth-child(10n+10) {
+            fill: saddlebrown;
+        }
 
+.autocolor.legend text {
+  stroke: none;
+}
 
     ]]></style>
   <clipPath id="curve_clip">
@@ -130242,9 +130230,9 @@ the vector sum of Sv and Sh.</p>
                       [--verbose] [--attenuationfreq=&lt;attenuationFreq&gt;]
                       [--az=&lt;azimuth&gt;] [--az=&lt;azimuth&gt;] [--baz=&lt;backAzimuth&gt;]
                       [--baz=&lt;backAzimuth&gt;] [--color=&lt;coloring&gt;]
-                      [--equitorialradius=m] [--equitorialradius=m]
-                      [--gridstep=&lt;gridAngleStep&gt;] [--hemi=type]
-                      [--invflattening=f] [--invflattening=f]
+                      [--config=&lt;toolTomlFilename&gt;] [--equitorialradius=m]
+                      [--equitorialradius=m] [--gridstep=&lt;gridAngleStep&gt;]
+                      [--hemi=type] [--invflattening=f] [--invflattening=f]
                       [--legendloc=&lt;legendLocation&gt;] [--mapwidth=&lt;mapwidth&gt;]
                       [--mapwidthunit=&lt;mapWidthUnit&gt;] [--mw=&lt;mw&gt;]
                       [--numattenuationfreq=&lt;numFrequencies&gt;]
@@ -130286,6 +130274,8 @@ Options:
                                Sv, Sh
       --color=&lt;coloring&gt;     style of coloring for paths and wavefronts, one
                                of: auto, wavetype, phase, none
+      --config=&lt;toolTomlFilename&gt;
+                             load defaults from toml file
       --debug                enable debugging output
       --eid=evt[,evt...]     event id, like us7000pn9s, for lookup via USGS
                                fdsn event web service. Creates a distance if
@@ -130349,7 +130339,9 @@ Model Args
                                surface
 Phase Names
   -p, --ph, --phase=phase[,phase...]
-                             seismic phase names
+                             seismic phase names, default is p,s,P,S,pP,sS,Pn,
+                               Sn,PP,SS,PcP,ScS,Pdiff,Sdiff,PKP,SKS,PKiKP,SKiKS,
+                               PKIKP,SKIKS
       --phasefile=&lt;phaseFiles&gt;
                              read list of phase names from file
 Distance is given by:
