@@ -3,18 +3,23 @@ package edu.sc.seis.TauP.cmdline;
 import edu.sc.seis.TauP.Alert;
 import edu.sc.seis.TauP.TauModelNotFoundException;
 import edu.sc.seis.TauP.TauPConfig;
+import edu.sc.seis.TauP.TauPConfiguration;
 import edu.sc.seis.TauP.cmdline.args.VersionProvider;
+import io.github.wasabithumb.jtoml.value.table.TomlTable;
 import picocli.AutoComplete;
 import picocli.CommandLine;
 import org.apache.log4j.BasicConfigurator;
 
 import java.io.*;
+import java.util.List;
+import java.util.Properties;
 
 
 @CommandLine.Command(name = "taup",
 		description="The TauP Toolkit",
 		mixinStandardHelpOptions = true,
 		separator = " ",
+		defaultValueProvider = TauPConfiguration.class,
 		versionProvider= VersionProvider.class,
 		subcommands = {
 				TauP_Create.class,
@@ -220,7 +225,8 @@ public class ToolRun {
                 TauPConfig.DEBUG = true;
 			}
 		}
-		CommandLine commandLine = new CommandLine(new edu.sc.seis.TauP.cmdline.ToolRun());
+		ToolRun toolRun = new edu.sc.seis.TauP.cmdline.ToolRun();
+		CommandLine commandLine = new CommandLine(toolRun);
 		commandLine.setPosixClusteredShortOptionsAllowed(false);
 
 			commandLine.setParameterExceptionHandler(new CommandLine.IParameterExceptionHandler() {
@@ -279,6 +285,11 @@ public class ToolRun {
 			}
 		}
 		try {
+
+			FirstPass firstPass = new FirstPass();
+			CommandLine cmd = new CommandLine(firstPass);
+			cmd.parseArgs(args); // first pass sets values in static TauPConfiguration
+			// final pass, default config should be set up for run
 			int result = mainWithExitCode(args);
 			if (doSysExit) {
 				System.exit(result);
@@ -288,6 +299,46 @@ public class ToolRun {
 			e.printStackTrace();
 			System.exit(1001);
 		}
+	}
+
+
+	@CommandLine.Command(mixinStandardHelpOptions = true)
+	static class FirstPass {
+
+		public TauPConfiguration getTauPConfig() throws IOException {
+			if (toolProps == null) {
+				toolProps = TauPConfiguration.loadDefaults();
+			}
+			return toolProps;
+		}
+		TauPConfiguration toolProps;
+
+		@CommandLine.Option(names = "--prop", description = "load defaults from properties file")
+		public void setToolPropsFilename(String filename) throws IOException {
+			File f = new File(filename);
+			if (! f.exists()) {
+				throw new FileNotFoundException(filename); // ToDo better error msg
+			}
+			TomlTable configToml = getTauPConfig().getConfig();
+			Reader r = new BufferedReader(new FileReader(f));
+			Properties userProps = new Properties();
+			userProps.load(r);
+			TauPConfiguration.merge(userProps, configToml);
+		}
+
+		@CommandLine.Option(names = "--config", description = "load defaults from toml file")
+		public void setToolTomlFilename(String filename) throws IOException {
+			File f = new File(filename);
+			if (! f.exists()) {
+				throw new FileNotFoundException(filename); // ToDo better error msg
+			}
+			TomlTable configToml = getTauPConfig().getConfig();
+			TomlTable userToml = TauPConfiguration.loadCmdToml(f.toPath());
+			TauPConfiguration.merge(userToml, configToml);
+		}
+
+		@CommandLine.Unmatched
+		List<String> remainder;
 	}
 
 }

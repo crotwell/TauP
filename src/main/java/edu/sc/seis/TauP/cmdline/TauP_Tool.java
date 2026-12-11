@@ -134,7 +134,6 @@ public abstract class TauP_Tool implements Callable<Integer> {
         Properties userProps = new Properties();
         userProps.load(r);
         TauPConfiguration.merge(userProps, configToml);
-        toolProps = new TauPConfiguration(configToml);
     }
 
     @CommandLine.Option(names = "--config", description = "load defaults from toml file")
@@ -144,9 +143,8 @@ public abstract class TauP_Tool implements Callable<Integer> {
             throw new FileNotFoundException(filename); // ToDo better error msg
         }
         TomlTable configToml = toolProps.getConfig();
-        TomlTable userToml = TauPConfiguration.loadToml(f.toPath());
+        TomlTable userToml = TauPConfiguration.loadCmdToml(f.toPath());
         TauPConfiguration.merge(userToml, configToml);
-        toolProps = new TauPConfiguration(configToml);
     }
 
     public abstract void init() throws TauPException;

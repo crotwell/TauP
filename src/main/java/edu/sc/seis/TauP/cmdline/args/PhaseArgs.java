@@ -162,6 +162,7 @@ public class PhaseArgs {
         if (tool != null) {
             tool.clearPhaseNames();
         }
+        phaseNames.clear();
         for (String phArg : phaseNamesStr) {
             for (String ph : extractPhaseNames(phArg)) {
                 boolean found = false;

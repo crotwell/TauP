@@ -18,8 +18,7 @@ public class TableModelArgs {
 
             completionCandidates = StdModelGenerator.StdModelCandidates.class
     )
-    String modelName = toolProps.getProperty("taup.model.name",
-            "iasp91");
+    String modelName = toolProps.getProperty("taup.model.name","iasp91");
 
     public void setModelName(String modelName) {
         this.modelName = modelName;

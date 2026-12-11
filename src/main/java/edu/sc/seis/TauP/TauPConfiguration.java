@@ -28,10 +28,9 @@ public class TauPConfiguration implements CommandLine.IDefaultValueProvider {
      * TauPConfiguration.loadDefaults()
      */
     public TauPConfiguration() {
-        this(systemDefaults);
     }
     public TauPConfiguration(TomlTable config) {
-        this.config = config;
+        TauPConfiguration.merge(config, userDefaults);
     }
 
 
@@ -49,9 +48,9 @@ public class TauPConfiguration implements CommandLine.IDefaultValueProvider {
      * sh scripts, while still allowing individual users as well as non-UNIX
      * systems to customize the search path.
      */
-    public static TauPConfiguration loadDefaults() throws IOException {
+    public static TauPConfiguration loadDefaults() {
 
-        return new TauPConfiguration(loadToml());
+        return new TauPConfiguration(loadUserToml());
     }
 
     public static TomlTable loadDefaultToml() {
@@ -87,7 +86,7 @@ public class TauPConfiguration implements CommandLine.IDefaultValueProvider {
         return tomlConfig;
     }
 
-    public static TomlTable loadToml() throws IOException {
+    public static TomlTable loadUserToml() {
         TomlTable tomlConfig = loadDefaultToml();
 
         // append/overwrite with user's directory, .taup.toml or .taup
@@ -107,6 +106,11 @@ public class TauPConfiguration implements CommandLine.IDefaultValueProvider {
                 merge(applicationProps, tomlConfig);
             } catch (FileNotFoundException ee) {
                 // file doesn't exist, so go on
+            } catch (IOException ee) {
+                Alert.error("Unable to read configuration from "+userProps.getPath(), ee.getMessage());
+                if (TauPConfig.DEBUG) {
+                    ee.printStackTrace();
+                }
             }
         }
 
@@ -173,25 +177,23 @@ public class TauPConfiguration implements CommandLine.IDefaultValueProvider {
         }
     }
 
-    public static TomlTable loadToml(Path tomlfile) {
+    public static TomlTable loadCmdToml(Path tomlfile) {
         JToml toml = JToml.jToml();
         return toml.read(tomlfile);
     }
 
-    public TomlTable getConfig() {
-        return config;
+    public static TomlTable getConfig() {
+        return userDefaults;
     }
 
-    TomlTable config;
-
-    public boolean containsKey(String key) {
-        return config.contains(key);
+    public static boolean containsKey(String key) {
+        return getConfig().contains(key);
     }
 
-    public String getProperty(String key) {
+    public static String getProperty(String key) {
         TomlKey tkey = TomlKey.parse(key);
-        if (config.contains(tkey)) {
-            TomlValue tval = config.get(tkey);
+        if (getConfig().contains(tkey)) {
+            TomlValue tval = getConfig().get(tkey);
             if (tval.isPrimitive()) {
                 return tval.asPrimitive().asString();
             } else {
@@ -202,7 +204,7 @@ public class TauPConfiguration implements CommandLine.IDefaultValueProvider {
         }
     }
 
-    public String getProperty(String key, String defaultValue) {
+    public static String getProperty(String key, String defaultValue) {
         String val = getProperty(key);
         if (val == null) {
             val =  defaultValue;
@@ -210,9 +212,9 @@ public class TauPConfiguration implements CommandLine.IDefaultValueProvider {
         return val;
     }
 
-    public void setProperty(String key, String val) {
+    public static void setProperty(String key, String val) {
         TomlKey tkey = TomlKey.parse(key);
-        config.put(tkey, TomlPrimitive.of(val));
+        getConfig().put(tkey, TomlPrimitive.of(val));
     }
 
     public static void merge(TomlTable from, TomlTable to) {
@@ -237,10 +239,13 @@ public class TauPConfiguration implements CommandLine.IDefaultValueProvider {
                     sj.add(tval.asPrimitive().asString());
                 }
                 return sj.toString();
+            } else if ("--model".equals(option.longestName())) {
+                return systemDefaults.get(TomlKey.parse("taup.model.name")).asPrimitive().asString();
             }
         }
         return null;
     }
 
     public static TomlTable systemDefaults = loadDefaultToml();
+    public static TomlTable userDefaults = loadUserToml();
 }
