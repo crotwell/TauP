@@ -276,6 +276,10 @@ public class ToolRun {
 		return result;
 	}
 	public static void main(String... args) {
+
+		if (ToolRun.isKnownToolName(args[0])) {
+			TauPConfiguration.setTool(args[0]);
+		}
 		boolean doSysExit = true;
 		for (String arg : args) {
 			if (arg.equals("web")) {

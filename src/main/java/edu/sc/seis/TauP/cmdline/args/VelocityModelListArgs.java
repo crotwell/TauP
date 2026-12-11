@@ -14,7 +14,7 @@ import static edu.sc.seis.TauP.cmdline.args.TableModelArgs.DEFAULT_MODELNAME;
 public class VelocityModelListArgs {
 
 
-    @CommandLine.Option(names={"--mod", "--model", "--velmodel"},
+    @CommandLine.Option(names={"--mod", "--model"},
             description = "use velocity model \"modelname\" for calculations" +
                     ", format is guessed.",
             paramLabel="model",
@@ -100,6 +100,7 @@ public class VelocityModelListArgs {
             addIfNotAlready(vmodArg);
         }
         if (velocityModelArgsList.isEmpty()) {
+            // add default, iasp91
             String modelname = TauPConfiguration.getProperty("taup.model.name", DEFAULT_MODELNAME);
             VelocityModelArgs vmodArg = new VelocityModelArgs();
             vmodArg.setVelFileType(null);

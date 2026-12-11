@@ -190,26 +190,20 @@ public class PhaseArgs {
 
     public List<PhaseName> parsePhaseNameList() throws PhaseParseException {
         List<PhaseName> phases = new ArrayList<>();
-            if (isEmpty()) {
-                for (String pStr : extractPhaseNames(DEFAULT_PHASES)) {
-                    phases.add( PhaseName.parseName(pStr));
-                }
-            } else {
-                for (String pStr : phaseNames) {
-                    phases.add( PhaseName.parseName(pStr));
-                }
-                for (String filename : phaseFileList) {
-                    List<String> pList;
-                    try {
-                        pList = readPhaseFile(filename);
-                    } catch (IOException e) {
-                        throw new PhaseParseException("Unable to parse file: " + filename, e);
-                    }
-                    for (String pStr : pList) {
-                        phases.add( PhaseName.parseName(pStr));
-                    }
-                }
+        for (String pStr : phaseNames) {
+            phases.add( PhaseName.parseName(pStr));
+        }
+        for (String filename : phaseFileList) {
+            List<String> pList;
+            try {
+                pList = readPhaseFile(filename);
+            } catch (IOException e) {
+                throw new PhaseParseException("Unable to parse file: " + filename, e);
             }
+            for (String pStr : pList) {
+                phases.add( PhaseName.parseName(pStr));
+            }
+        }
         return phases;
     }
 

@@ -1,5 +1,6 @@
 package edu.sc.seis.TauP;
 
+import edu.sc.seis.TauP.cmdline.ToolRun;
 import io.github.wasabithumb.jtoml.JToml;
 import io.github.wasabithumb.jtoml.comment.Comment;
 import io.github.wasabithumb.jtoml.comment.Comments;
@@ -233,6 +234,10 @@ public class TauPConfiguration implements CommandLine.IDefaultValueProvider {
         if (argSpec.isOption()) {
             CommandLine.Model.OptionSpec option = (CommandLine.Model.OptionSpec) argSpec;
             if ("--phase".equals(option.longestName())) {
+                if (ToolRun.FIND.equals(tool)) {
+                    // find has no default phases
+                    return "";
+                }
                 TomlArray phaseList = systemDefaults.get(TomlKey.parse("taup.phase.list")).asArray();
                 StringJoiner sj = new StringJoiner(",", "", "");
                 for (TomlValue tval : phaseList) {
@@ -240,12 +245,24 @@ public class TauPConfiguration implements CommandLine.IDefaultValueProvider {
                 }
                 return sj.toString();
             } else if ("--model".equals(option.longestName())) {
+                if (ToolRun.DISCON.equals(tool) || ToolRun.VPLOT.equals(tool)) {
+                    // discon and velplot have no default model as may be --nd or --tvel
+                    // adding iasp91 handled by getter
+                    return "";
+                }
                 return systemDefaults.get(TomlKey.parse("taup.model.name")).asPrimitive().asString();
             }
         }
         return null;
     }
 
+    public static void setTool(String tauPTool) {
+        tool = tauPTool;
+    }
+
+    static String tool = null;
+
     public static TomlTable systemDefaults = loadDefaultToml();
     public static TomlTable userDefaults = loadUserToml();
+
 }
