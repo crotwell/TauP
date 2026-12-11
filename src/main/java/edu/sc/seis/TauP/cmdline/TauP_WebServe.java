@@ -496,7 +496,7 @@ public class TauP_WebServe extends TauP_Tool {
 
     public static List<String> disableOptions = List.of(
             "o", "output", "help", "version",
-            "debug", "verbose", "prop", "phasefile",
+            "debug", "verbose", "config", "prop", "phasefile",
             "nd", "tvel", "modmerge", "ndmerge", "tvelmerge",
             "staxml", "quakeml"
             // should allow remote access to sid and eid?

@@ -446,7 +446,7 @@ public class PythonBindings {
     }
 
     public static List<String> ignoreCommands = List.of("help", "web", "generate-completion",
-            "setsac", "setms3", "create", "spikes");
+            "setsac", "setms3", "create", "spikes", "walk");
 
 
     public static List<String> knownTools() {
