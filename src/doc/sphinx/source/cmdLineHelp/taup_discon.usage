@@ -1,4 +1,5 @@
-Usage: taup discon [--debug] [--help] [--slowness] [--verbose] [-o=<outFile>]
+Usage: taup discon [--debug] [--help] [--slowness] [--verbose]
+                   [--config=<toolTomlFilename>] [-o=<outFile>]
                    [--prop=<toolPropsFilename>] [--mod=model [--mod=model]... |
                    --nd=model [--nd=model]... | --tvel=model [--tvel=model]...]
                    [--html | --json | --text]
@@ -6,19 +7,22 @@ List velocity discontinuities for a model.
 
 Options:
 
-      --debug                enable debugging output
-      --help                 display this help message
-  -o, --output=<outFile>     output to file, default is stdout.
+      --config=<toolTomlFilename>
+                           load defaults from toml file
+      --debug              enable debugging output
+      --help               display this help message
+  -o, --output=<outFile>   output to file, default is stdout.
       --prop=<toolPropsFilename>
-                             load defaults from properties file
-      --slowness             output the slowness for each discontinuity also
-      --verbose              enable verbose output
+                           load defaults from properties file
+      --slowness           output the slowness for each discontinuity also
+      --verbose            enable verbose output
 Velocity Model
-      --mod, --model=model   use velocity model "modelname" for calculations,
-                               format is guessed.
-      --nd=model             "named discontinuities" velocity file
-      --tvel=model           ".tvel" velocity file, ala ttimes
+      --mod, --model, --velmodel=model
+                           use velocity model "modelname" for calculations,
+                             format is guessed.
+      --nd=model           "named discontinuities" velocity file
+      --tvel=model         ".tvel" velocity file, ala ttimes
 Output Type:
-      --html                 outputs as HTML
-      --json                 outputs as JSON
-      --text                 outputs as Text
+      --html               outputs as HTML
+      --json               outputs as JSON
+      --text               outputs as Text

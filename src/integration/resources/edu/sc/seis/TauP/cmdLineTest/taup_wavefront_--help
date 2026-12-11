@@ -1,20 +1,23 @@
 Usage: taup wavefront [--debug] [--help] [--legend] [--negdist]
                       [--onlynameddiscon] [--timefiles] [--verbose]
-                      [--color=<coloring>] [--legendloc=<legendLocation>]
-                      [--mapwidth=<mapwidth>] [--mapwidthunit=<mapWidthUnit>]
-                      [-o=<outFile>] [--prop=<toolPropsFilename>]
-                      [--timestep=<timeStep>] [--xaxis=type] [--yaxis=type]
-                      [--degminmax=min max]... [--depthminmax=min max]...
-                      [[--mod=<modelName>] [-h=depth[,depth...]]...
-                      [--stadepth=depth[,depth...]]... [--scat=depth deg]...]
-                      [[-p=phase[,phase...]]... [--phasefile=<phaseFiles>]...]
-                      [--gmt | --html | --json | --svg | --text]
+                      [--color=<coloring>] [--config=<toolTomlFilename>]
+                      [--legendloc=<legendLocation>] [--mapwidth=<mapwidth>]
+                      [--mapwidthunit=<mapWidthUnit>] [-o=<outFile>]
+                      [--prop=<toolPropsFilename>] [--timestep=<timeStep>]
+                      [--xaxis=type] [--yaxis=type] [--degminmax=min max]...
+                      [--depthminmax=min max]... [[--mod=<modelName>] [-h=depth
+                      [,depth...]]... [--stadepth=depth[,depth...]]...
+                      [--scat=depth deg]...] [[-p=phase[,phase...]]...
+                      [--phasefile=<phaseFiles>]...] [--gmt | --html | --json |
+                      --svg | --text]
 Plot wavefronts of seismic phases at steps in time.
 
 Options:
 
       --color=<coloring>    style of coloring for paths and wavefronts, one of:
                               auto, wavetype, phase, none
+      --config=<toolTomlFilename>
+                            load defaults from toml file
       --debug               enable debugging output
       --degminmax=min max   min and max distance in degrees for plotting
       --depthminmax=min max min and max depth, km,  for plotting
@@ -59,7 +62,9 @@ Model Args
                               surface
 Phase Names
   -p, --ph, --phase=phase[,phase...]
-                            seismic phase names
+                            seismic phase names, default is p,s,P,S,pP,sS,Pn,Sn,
+                              PcP,ScS,Pdiff,Sdiff,PKP,SKS,PKiKP,SKiKS,PKIKP,
+                              SKIKS
       --phasefile=<phaseFiles>
                             read list of phase names from file
 Output Type:

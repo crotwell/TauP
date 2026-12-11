@@ -1,7 +1,8 @@
 Usage: taup setms3 [--amp] [--debug] [--geodetic] [--help] [--verbose] [--taupeh
                    [=<ehKey>]] [--attenuationfreq=<attenuationFreq>]
                    [--az=<azimuth>] [--baz=<backAzimuth>]
-                   [--equitorialradius=m] [--invflattening=f] [--mw=<mw>]
+                   [--config=<toolTomlFilename>] [--equitorialradius=m]
+                   [--invflattening=f] [--mw=<mw>]
                    [--numattenuationfreq=<numFrequencies>] [--planet=<planet>]
                    [--prop=<toolPropsFilename>] [--qml=<quakemlFilename>]
                    [--qmltol=<quakeOTimeTol>] [--staxml=<stationxmlFilename>]
@@ -28,6 +29,8 @@ Options:
                              azimuth in degrees, source to receiver
       --baz, --backazimuth=<backAzimuth>
                              backazimuth in degrees, receiver to source
+      --config=<toolTomlFilename>
+                             load defaults from toml file
       --debug                enable debugging output
       --eid=evt[,evt...]     event id, like us7000pn9s, for lookup via USGS
                                fdsn event web service. Creates a distance if
@@ -106,6 +109,8 @@ Model Args
                                surface
 Phase Names
   -p, --ph, --phase=phase[,phase...]
-                             seismic phase names
+                             seismic phase names, default is p,s,P,S,pP,sS,Pn,
+                               Sn,PcP,ScS,Pdiff,Sdiff,PKP,SKS,PKiKP,SKiKS,PKIKP,
+                               SKIKS
       --phasefile=<phaseFiles>
                              read list of phase names from file

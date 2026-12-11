@@ -1,7 +1,7 @@
 Usage: taup spikes [--debug] [--geodetic] [--help] [--verbose]
                    [--attenuationfreq=<attenuationFreq>] [--az=<azimuth>]
-                   [--baz=<backAzimuth>] [--equitorialradius=m]
-                   [--invflattening=f] [--mw=<mw>]
+                   [--baz=<backAzimuth>] [--config=<toolTomlFilename>]
+                   [--equitorialradius=m] [--invflattening=f] [--mw=<mw>]
                    [--numattenuationfreq=<numFrequencies>] [-o=<outFile>]
                    [--otime=<origintime>] [--planet=<planet>]
                    [--prop=<toolPropsFilename>] [--pulsewidth=<pulseWidth>]
@@ -23,6 +23,8 @@ Options:
       --attenuationfreq=<attenuationFreq>
                              attenuation frequency for amplitude calculations,
                                default is 1.0
+      --config=<toolTomlFilename>
+                             load defaults from toml file
       --debug                enable debugging output
       --deg, --degree=d[,d...]
                              distance in degrees
@@ -84,7 +86,9 @@ Model Args
                                surface
 Phase Names
   -p, --ph, --phase=phase[,phase...]
-                             seismic phase names
+                             seismic phase names, default is p,s,P,S,pP,sS,Pn,
+                               Sn,PcP,ScS,Pdiff,Sdiff,PKP,SKS,PKiKP,SKiKS,PKIKP,
+                               SKIKS
       --phasefile=<phaseFiles>
                              read list of phase names from file
 Output Type

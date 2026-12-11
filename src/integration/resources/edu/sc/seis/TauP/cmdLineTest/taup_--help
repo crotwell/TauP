@@ -6,11 +6,13 @@ Commands:
   create               Create .taup file from a velocity model.
   curve                Plot travel time vs. distance and other curves for
                          seismic phases.
+  config               Show configuration values.
   beachball            Plot beachball for focal mechanism.
   distaz               Calc distance, az and baz for event lat,lon and station
                          lat,lon pairs.
   discon               List velocity discontinuities for a model.
   find                 Find seismic phases in an earth model.
+  walk                 Walk seismic phases in an earth model.
   path                 Plot ray paths, distance vs. depth, through the earth.
   phase                Describe a seismic phase in the current model.
   pierce               Calculate pierce points for phases at discontinuities in

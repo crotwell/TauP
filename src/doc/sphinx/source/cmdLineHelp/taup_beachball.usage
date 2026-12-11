@@ -3,9 +3,9 @@ Usage: taup beachball [--arrows] [--debug] [--ellipticity] [--geodetic]
                       [--verbose] [--attenuationfreq=<attenuationFreq>]
                       [--az=<azimuth>] [--az=<azimuth>] [--baz=<backAzimuth>]
                       [--baz=<backAzimuth>] [--color=<coloring>]
-                      [--equitorialradius=m] [--equitorialradius=m]
-                      [--gridstep=<gridAngleStep>] [--hemi=type]
-                      [--invflattening=f] [--invflattening=f]
+                      [--config=<toolTomlFilename>] [--equitorialradius=m]
+                      [--equitorialradius=m] [--gridstep=<gridAngleStep>]
+                      [--hemi=type] [--invflattening=f] [--invflattening=f]
                       [--legendloc=<legendLocation>] [--mapwidth=<mapwidth>]
                       [--mapwidthunit=<mapWidthUnit>] [--mw=<mw>]
                       [--numattenuationfreq=<numFrequencies>]
@@ -47,6 +47,8 @@ Options:
                                Sv, Sh
       --color=<coloring>     style of coloring for paths and wavefronts, one
                                of: auto, wavetype, phase, none
+      --config=<toolTomlFilename>
+                             load defaults from toml file
       --debug                enable debugging output
       --eid=evt[,evt...]     event id, like us7000pn9s, for lookup via USGS
                                fdsn event web service. Creates a distance if
@@ -110,7 +112,9 @@ Model Args
                                surface
 Phase Names
   -p, --ph, --phase=phase[,phase...]
-                             seismic phase names
+                             seismic phase names, default is p,s,P,S,pP,sS,Pn,
+                               Sn,PcP,ScS,Pdiff,Sdiff,PKP,SKS,PKiKP,SKiKS,PKIKP,
+                               SKIKS
       --phasefile=<phaseFiles>
                              read list of phase names from file
 Distance is given by:

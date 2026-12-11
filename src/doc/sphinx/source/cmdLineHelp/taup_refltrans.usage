@@ -1,6 +1,7 @@
 Usage: taup refltrans [--abs] [--angles] [--debug] [--down] [--energyflux]
                       [--fsrf] [--help] [--legend] [--phase] [--pwave]
                       [--shwave] [--swave] [--up] [--verbose] [--anglestep=deg]
+                      [--color=<coloring>] [--config=<toolTomlFilename>]
                       [--depth=<depth>] [--legendloc=<legendLocation>]
                       [--mapwidth=<mapwidth>] [--mapwidthunit=<mapWidthUnit>]
                       [-o=<outFile>] [--prop=<toolPropsFilename>]
@@ -16,6 +17,10 @@ Options:
       --abs                absolute value of amplitude factor
       --angles             all angle coefficients, like TpAngle
       --anglestep=deg      step in degrees when x is degrees
+      --color=<coloring>   style of coloring for paths and wavefronts, one of:
+                             auto, wavetype, phase, none
+      --config=<toolTomlFilename>
+                           load defaults from toml file
       --debug              enable debugging output
       --depth=<depth>      Depth in model to get boundary parameters, may be
                              number or name like moho.

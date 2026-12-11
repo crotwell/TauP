@@ -1,0 +1,115 @@
+
+# Configuration for the TauP toolkit
+[taup]
+# max diffraction distance for phases like Sdiff, does not included
+# the up and downgoing legs. In degrees.
+maxDiffraction = 60.0
+# max number of laps for kmps style surface wave phases. Value of 1
+# will give two arrivals, one the dist and the other at 360-dist
+# fractional values are allowed, so 0.5 would give only 0-180 degree arrivals
+maxKmpsLaps = 1.0
+# max refraction distance for phases like Pn, does not included
+# the up and downgoing legs. In degrees.
+maxRefraction = 20.0
+
+# color list for plotting
+[taup.color]
+crust = "lightgoldenrodyellow"
+innercore = "burlywood"
+mantle = "blanchedalmond"
+outercore = "lemonchiffon"
+receiver = "blue"
+scatterer = "grey"
+source = "red"
+hexlist = [
+"skyblue",
+# 87ceeb
+"olivedrab",
+# 6b8e23
+"goldenrod",
+# daa520
+"firebrick",
+# b22222
+"rebeccapurple",
+# 663399
+"darkcyan",
+# 008b8b
+"chocolate",
+# d2691e
+"lightslategray",
+# 778899
+"mediumseagreen",
+# 3cb371
+"saddlebrown"
+# 8b4513
+]
+list = [ "skyblue", "olivedrab", "goldenrod", "firebrick", "rebeccapurple", "darkcyan", "chocolate", "lightslategray", "mediumseagreen", "saddlebrown" ]
+
+[taup.create]
+allowInnerCoreS = true
+# max delta p in seconds per radian
+maxDeltaP = 11.0
+# max depth interval in kilometers
+maxDepthInterval = 115.0
+# max estimate of error due to linear interpolation, in seconds
+maxInterpError = 0.05
+# max range interval in degrees
+maxRangeInterval = 2.5
+# min delta p in seconds per radian
+minDeltaP = 0.1
+
+[taup.curve]
+# max jump in distance (deg) in curve without simple linear interpolation
+maxPathInc = 2.0
+
+[taup.model]
+# default model to use
+name = "iasp91"
+
+[taup.path]
+# max jump in distance (deg) in path without simple linear path interpolation
+maxPathInc = 1.0
+
+[taup.phase]
+# default phase list to use
+list = [ "p", "s", "P", "S", "pP", "sS", "Pn", "Sn", "PcP", "ScS", "Pdiff", "Sdiff", "PKP", "SKS", "PKiKP", "SKiKS", "PKIKP", "SKIKS" ]
+
+[taup.precision]
+# precision for depth output, default is 1 decimal digits
+# note that this is precision, not accuracy. Just because you get more
+# digits doesn't imply that they have any meaning
+depth = 1.0
+# precision for distance output, default is 2 decimal digits.
+# note that this is precision, not accuracy. Just because you get more
+# digits doesn't imply that they have any meaning
+distance = 2.0
+# precision for latitude and longitude output, default is 2 decimal digits.
+# note that this is precision, not accuracy. Just because you get more
+# digits doesn't imply that they have any meaning
+latlon = 2.0
+# precision for ray parameter, default is 3 decimal digits.
+# note that this is precision, not accuracy. Just because you get more
+# digits doesn't imply that they have any meaning
+rayparam = 3.0
+# precision for time, default is 2 decimal digits.
+# note that this is precision, not accuracy. Just because you get more
+# digits doesn't imply that they have any meaning
+time = 2.0
+
+[taup.source]
+# default source depth on startup, note that depth 0 is faster than
+# any other depths as no calculations need to be done
+depth = 0.0
+
+[taup.table.locsat]
+# the cutoff in degrees for P and Sdiff when using the -locsat
+# option to TauP_Table
+maxdiff = 105.0
+
+[taup.table.locsat.precision]
+# precison for depth for locsat output, defaults to 2 decimal digits.
+depth = 2.0
+# precison for distance for locsat output, defaults to 2 decimal digits.
+distance = 2.0
+# precison for time for locsat output, defaults to 4 decimal digits.
+time = 4.0

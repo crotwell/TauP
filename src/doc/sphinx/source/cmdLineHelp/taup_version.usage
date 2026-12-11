@@ -1,9 +1,12 @@
-Usage: taup version [--debug] [--help] [--verbose] [-o=<outFile>]
+Usage: taup version [--debug] [--help] [--verbose]
+                    [--config=<toolTomlFilename>] [-o=<outFile>]
                     [--prop=<toolPropsFilename>] [--html | --json | --text]
 Print the version.
 
 Options:
 
+      --config=<toolTomlFilename>
+                           load defaults from toml file
       --debug              enable debugging output
       --help               display this help message
   -o, --output=<outFile>   output to file, default is stdout.

@@ -1,10 +1,12 @@
-Usage: taup create [--debug] [--help] [--verbose] [--prop=<toolPropsFilename>]
-                   (--mod=<modelName> | --nd=<nDModelFilename> |
-                   --tvel=<tvelModelFilename>)
+Usage: taup create [--debug] [--help] [--verbose] [--config=<toolTomlFilename>]
+                   [--prop=<toolPropsFilename>] ([--mod=<modelName>] |
+                   --nd=<nDModelFilename> | --tvel=<tvelModelFilename>)
 Create .taup file from a velocity model.
 
 Options:
 
+      --config=<toolTomlFilename>
+                  load defaults from toml file
       --debug     enable debugging output
       --help      display this help message
       --prop=<toolPropsFilename>

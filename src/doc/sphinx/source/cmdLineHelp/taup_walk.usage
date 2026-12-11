@@ -1,0 +1,52 @@
+Usage: taup walk [--debug] [--help] [--onlynameddiscon] [--pwaveonly]
+                 [--swaveonly] [--verbose] [--config=<toolTomlFilename>]
+                 [-o=<outFile>] [--prop=<toolPropsFilename>] [--exclude=depth[,
+                 depth...]...]... [[--mod=<modelName>] [-h=depth[,depth...]]...
+                 [--stadepth=depth[,depth...]]... [--scat=depth deg]...]
+                 [[-p=phase[,phase...]]... [--phasefile=<phaseFiles>]...]
+                 [--html | --json | --text]
+Walk seismic phases in an earth model.
+
+Options:
+
+      --config=<toolTomlFilename>
+                           load defaults from toml file
+      --debug              enable debugging output
+      --exclude=depth[,depth...]...
+                           Exclude boundaries from phase conversion or
+                             reflection interactions
+                           May be depth (within tol) or named boundary like
+                             moho, cmb, iocb
+      --help               display this help message
+  -o, --output=<outFile>   output to file, default is stdout.
+      --onlynameddiscon    only interact with named discontinuities like moho,
+                             cmb, iocb
+      --prop=<toolPropsFilename>
+                           load defaults from properties file
+      --pwaveonly          only P wave legs, no S
+      --swaveonly          only S wave legs, no P
+      --verbose            enable verbose output
+Model Args
+  -h, --evdepth, --sourcedepth=depth[,depth...]
+                           source depth in km, default is 0.0
+      --mod, --model=<modelName>
+                           use velocity model "modelName" for calculations.
+                           Default is iasp91. Other builtin models include
+                             prem, ak135, ak135fcont, and ak135favg.
+      --scat, --scatter=depth deg
+                           scattering depth and distance in degrees, which may
+                             be negative. Only effects phases with 'o' or 'O'
+                             in the phase name.
+      --stadepth, --receiverdepth=depth[,depth...]
+                           the receiver depth in km for stations not at the
+                             surface
+Phase Names
+  -p, --ph, --phase=phase[,phase...]
+                           seismic phase names, default is p,s,P,S,pP,sS,Pn,Sn,
+                             PcP,ScS,Pdiff,Sdiff,PKP,SKS,PKiKP,SKiKS,PKIKP,SKIKS
+      --phasefile=<phaseFiles>
+                           read list of phase names from file
+Output Type:
+      --html               outputs as HTML
+      --json               outputs as JSON
+      --text               outputs as Text

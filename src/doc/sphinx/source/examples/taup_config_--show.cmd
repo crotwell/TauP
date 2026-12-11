@@ -1,0 +1,1 @@
+taup config --show

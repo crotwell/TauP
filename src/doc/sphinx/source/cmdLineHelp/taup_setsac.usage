@@ -1,8 +1,9 @@
 Usage: taup setsac [--debug] [--evdpkm] [--geodetic] [--help] [--verbose]
                    [--az=<azimuth>] [--baz=<backAzimuth>]
-                   [--equitorialradius=m] [--invflattening=f]
-                   [--planet=<planet>] [--prop=<toolPropsFilename>] [--evt=lat
-                   lon]... [--sta=lat lon]... [--geodist=<geoDistTypes>...]...
+                   [--config=<toolTomlFilename>] [--equitorialradius=m]
+                   [--invflattening=f] [--planet=<planet>]
+                   [--prop=<toolPropsFilename>] [--evt=lat lon]... [--sta=lat
+                   lon]... [--geodist=<geoDistTypes>...]...
                    [[--mod=<modelName>] [-h=depth[,depth...]]...
                    [--stadepth=depth[,depth...]]... [--scat=depth deg]...]
                    [[-p=phase[,phase...]]... [--phasefile=<phaseFiles>]...]
@@ -16,6 +17,8 @@ Options:
                              azimuth in degrees, source to receiver
       --baz, --backazimuth=<backAzimuth>
                              backazimuth in degrees, receiver to source
+      --config=<toolTomlFilename>
+                             load defaults from toml file
       --debug                enable debugging output
       --equitorialradius=m   Equitorial radius in meters for distance
                                calculations when geodetic or geocentric,
@@ -68,6 +71,8 @@ Model Args
                                surface
 Phase Names
   -p, --ph, --phase=phase[,phase...]
-                             seismic phase names
+                             seismic phase names, default is p,s,P,S,pP,sS,Pn,
+                               Sn,PcP,ScS,Pdiff,Sdiff,PKP,SKS,PKiKP,SKiKS,PKIKP,
+                               SKIKS
       --phasefile=<phaseFiles>
                              read list of phase names from file

@@ -2,9 +2,9 @@ Usage: taup pierce [--added] [--amp] [--debug] [--ellipticity] [--first]
                    [--geodetic] [--geodetic] [--help] [--rev] [--turn]
                    [--under] [--verbose] [--attenuationfreq=<attenuationFreq>]
                    [--az=<azimuth>] [--az=<azimuth>] [--baz=<backAzimuth>]
-                   [--baz=<backAzimuth>] [--equitorialradius=m]
-                   [--equitorialradius=m] [--invflattening=f]
-                   [--invflattening=f] [--mw=<mw>]
+                   [--baz=<backAzimuth>] [--config=<toolTomlFilename>]
+                   [--equitorialradius=m] [--equitorialradius=m]
+                   [--invflattening=f] [--invflattening=f] [--mw=<mw>]
                    [--numattenuationfreq=<numFrequencies>] [-o=<outFile>]
                    [--planet=<planet>] [--planet=<planet>]
                    [--prop=<toolPropsFilename>] [--qml=<quakemlFilename>]
@@ -40,6 +40,8 @@ Options:
       --attenuationfreq=<attenuationFreq>
                              attenuation frequency for amplitude calculations,
                                default is 1.0
+      --config=<toolTomlFilename>
+                             load defaults from toml file
       --debug                enable debugging output
       --eid=evt[,evt...]     event id, like us7000pn9s, for lookup via USGS
                                fdsn event web service. Creates a distance if
@@ -95,7 +97,9 @@ Model Args
                                surface
 Phase Names
   -p, --ph, --phase=phase[,phase...]
-                             seismic phase names
+                             seismic phase names, default is p,s,P,S,pP,sS,Pn,
+                               Sn,PcP,ScS,Pdiff,Sdiff,PKP,SKS,PKiKP,SKiKS,PKIKP,
+                               SKIKS
       --phasefile=<phaseFiles>
                              read list of phase names from file
 Distance is given by:

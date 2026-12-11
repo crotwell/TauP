@@ -1,6 +1,7 @@
 Usage: taup velmerge [--debug] [--help] [--json] [--smoothbot] [--smoothtop]
-                     [--verbose] [--elev=<elevationMeters>] [-o=<outFile>]
-                     [--prop=<toolPropsFilename>] (--mod=<modelName> |
+                     [--verbose] [--config=<toolTomlFilename>]
+                     [--elev=<elevationMeters>] [-o=<outFile>]
+                     [--prop=<toolPropsFilename>] ([--mod=<modelName>] |
                      --nd=<nDModelFilename> | --tvel=<tvelModelFilename>)
                      [--modmerge=<modelName> | --ndmerge=<nDModelFilename> |
                      --tvelmerge=<tvelModelFilename>]
@@ -8,6 +9,8 @@ Merge part of one model into another.
 
 Options:
 
+      --config=<toolTomlFilename>
+                           load defaults from toml file
       --debug              enable debugging output
       --elev=<elevationMeters>
                            modify topmost layers for an elevation (meters), may

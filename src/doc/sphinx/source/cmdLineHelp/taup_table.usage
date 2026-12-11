@@ -1,13 +1,16 @@
 Usage: taup table [--debug] [--derivative] [--help] [--verbose]
-                  [--geodist=<geoDistTypes>] [--header=<headerFile>]
-                  [-o=<outFile>] [--prop=<toolPropsFilename>] [--csv | --html |
-                  --json | --locsat | --text] [[--mod=<modelName>]
-                  [--stadepth=depth[,depth...]]... [--scat=depth deg]...]
-                  [[-p=phase[,phase...]]... [--phasefile=<phaseFiles>]...]
+                  [--config=<toolTomlFilename>] [--geodist=<geoDistTypes>]
+                  [--header=<headerFile>] [-o=<outFile>]
+                  [--prop=<toolPropsFilename>] [--csv | --html | --json |
+                  --locsat | --text] [[--mod=<modelName>] [--stadepth=depth[,
+                  depth...]]... [--scat=depth deg]...] [[-p=phase[,
+                  phase...]]... [--phasefile=<phaseFiles>]...]
 Create a table of travel times for a range of depths and distances.
 
 Options:
 
+      --config=<toolTomlFilename>
+                           load defaults from toml file
       --debug              enable debugging output
       --derivative         include derivative calculations
       --geodist=<geoDistTypes>
@@ -42,6 +45,7 @@ Model Args
                              surface
 Phase Names
   -p, --ph, --phase=phase[,phase...]
-                           seismic phase names
+                           seismic phase names, default is p,s,P,S,pP,sS,Pn,Sn,
+                             PcP,ScS,Pdiff,Sdiff,PKP,SKS,PKiKP,SKiKS,PKIKP,SKIKS
       --phasefile=<phaseFiles>
                            read list of phase names from file

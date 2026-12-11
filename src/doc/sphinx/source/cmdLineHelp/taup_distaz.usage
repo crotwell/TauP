@@ -1,15 +1,15 @@
 Usage: taup distaz [--debug] [--geodetic] [--help] [--verbose] [--az=<azimuth>]
-                   [--baz=<backAzimuth>] [--equitorialradius=m]
-                   [--invflattening=f] [-o=<outFile>] [--planet=<planet>]
-                   [--prop=<toolPropsFilename>] [--qml=<quakemlFilename>]
-                   [--staxml=<stationxmlFilename>] [--eid=evt[,evt...]]...
-                   [-h=depth[,depth...]]... [--sid=sta[,sta...]]...
-                   [--stadepth=depth[,depth...]]... [--evt=lat lon]...
-                   [--sta=lat lon]... [--geodist=<geoDistTypes>...]... [--html
-                   | --json | --text] [[--deg=d[,d...]]... [--km=km[,km...]]...
-                   [--degreerange=[step][min max][min max step]]...
+                   [--baz=<backAzimuth>] [--config=<toolTomlFilename>]
+                   [--equitorialradius=m] [--invflattening=f] [-o=<outFile>]
+                   [--planet=<planet>] [--prop=<toolPropsFilename>]
+                   [--qml=<quakemlFilename>] [--staxml=<stationxmlFilename>]
+                   [--eid=evt[,evt...]]... [-h=depth[,depth...]]... [--sid=sta[,
+                   sta...]]... [--stadepth=depth[,depth...]]... [--evt=lat
+                   lon]... [--sta=lat lon]... [--geodist=<geoDistTypes>...]...
+                   [--html | --json | --text] [[--deg=d[,d...]]... [--km=km[,
+                   km...]]... [--degreerange=[step][min max][min max step]]...
                    [--kilometerrange=[step][min max][min max step]]...]...
-                   [--mod=<modelName> | [--radius=<radiusOfEarth>]]
+                   [[--mod=<modelName>] | [--radius=<radiusOfEarth>]]
 Calc distance, az and baz for event lat,lon and station lat,lon pairs.
 
 Options:
@@ -18,6 +18,8 @@ Options:
                              azimuth in degrees, source to receiver
       --baz, --backazimuth=<backAzimuth>
                              backazimuth in degrees, receiver to source
+      --config=<toolTomlFilename>
+                             load defaults from toml file
       --debug                enable debugging output
       --eid=evt[,evt...]     event id, like us7000pn9s, for lookup via USGS
                                fdsn event web service. Creates a distance if
