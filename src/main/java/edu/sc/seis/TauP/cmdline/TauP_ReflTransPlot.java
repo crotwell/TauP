@@ -17,6 +17,7 @@ import static edu.sc.seis.TauP.cmdline.TauP_Tool.OPTIONS_HEADING;
 
 @CommandLine.Command(name = "refltrans",
         description = "Plot reflection and transmission coefficients for a discontinuity.",
+        defaultValueProvider = TauPConfiguration.class,
         optionListHeading = OPTIONS_HEADING,
         abbreviateSynopsis = ABREV_SYNOPSIS,
         usageHelpAutoWidth = true)
