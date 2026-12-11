@@ -214,52 +214,61 @@ public class ToolRun {
 		org.apache.log4j.Logger.getRootLogger().setLevel(org.apache.log4j.Level.WARN);
 	}
 
-	public static int mainWithExitCode(String[] args) {
+	public static CommandLine setupCommandForArgs(String[] args) {
+
+		if (args.length>0 && ToolRun.isKnownToolName(args[0])) {
+			TauPConfiguration.setTool(args[0]);
+		}
+
+		FirstPass firstPass = new FirstPass();
+		CommandLine firstPassCmd = new CommandLine(firstPass);
+		firstPassCmd.parseArgs(args); // first pass sets values in static TauPConfiguration
+
 		configLogging();
 		// precheck args for debug and verbose to aid in debugging picocli issues
 		for (String arg : args) {
-			if(dashEquals("verbose", arg)) {
+			if (dashEquals("verbose", arg)) {
 				TauPConfig.VERBOSE = true;
-			} else if(dashEquals("debug", arg)) {
+			} else if (dashEquals("debug", arg)) {
 				TauPConfig.VERBOSE = true;
-                TauPConfig.DEBUG = true;
+				TauPConfig.DEBUG = true;
 			}
 		}
 		ToolRun toolRun = new edu.sc.seis.TauP.cmdline.ToolRun();
 		CommandLine commandLine = new CommandLine(toolRun);
 		commandLine.setPosixClusteredShortOptionsAllowed(false);
 
-			commandLine.setParameterExceptionHandler(new CommandLine.IParameterExceptionHandler() {
+		commandLine.setParameterExceptionHandler(new CommandLine.IParameterExceptionHandler() {
 
-				@Override
-				public int handleParseException(CommandLine.ParameterException ex, String[] strings) {
-					CommandLine cmd = ex.getCommandLine();
-					PrintWriter writer = cmd.getErr();
-					if (TauPConfig.DEBUG) {
-						writer.println(commandLine.getColorScheme().stackTraceText(ex));
-					}
-					writer.println(commandLine.getColorScheme().errorText(ex.getMessage())); // bold red
-					CommandLine.UnmatchedArgumentException.printSuggestions(ex, writer);
-					writer.println("Use --help to see all command line options.");
-
-					return cmd.getExitCodeExceptionMapper() != null
-							? cmd.getExitCodeExceptionMapper().getExitCode(ex)
-							: cmd.getCommandSpec().exitCodeOnInvalidInput();
+			@Override
+			public int handleParseException(CommandLine.ParameterException ex, String[] strings) {
+				CommandLine cmd = ex.getCommandLine();
+				PrintWriter writer = cmd.getErr();
+				if (TauPConfig.DEBUG) {
+					writer.println(commandLine.getColorScheme().stackTraceText(ex));
 				}
-			});
+				writer.println(commandLine.getColorScheme().errorText(ex.getMessage())); // bold red
+				CommandLine.UnmatchedArgumentException.printSuggestions(ex, writer);
+				writer.println("Use --help to see all command line options.");
+
+				return cmd.getExitCodeExceptionMapper() != null
+						? cmd.getExitCodeExceptionMapper().getExitCode(ex)
+						: cmd.getCommandSpec().exitCodeOnInvalidInput();
+			}
+		});
 		CommandLine.IExecutionExceptionHandler errorHandler = new CommandLine.IExecutionExceptionHandler() {
 			public int handleExecutionException(Exception ex,
 												CommandLine commandLine,
 												CommandLine.ParseResult parseResult) {
 				if (ex instanceof TauModelNotFoundException) {
-					commandLine.getErr().println("\n"+ex.getMessage());
+					commandLine.getErr().println("\n" + ex.getMessage());
 				} else {
 					if (TauPConfig.DEBUG) {
 						ex.printStackTrace(); // no stack trace
 					}
-					commandLine.getErr().println(ex.getClass().getName()+" "+ex.getMessage()
-							+"\nUse --debug to get stack trace,"
-							+"\nOr --help to get usage."
+					commandLine.getErr().println(ex.getClass().getName() + " " + ex.getMessage()
+							+ "\nUse --debug to get stack trace,"
+							+ "\nOr --help to get usage."
 					);
 					//commandLine.usage(commandLine.getErr());
 				}
@@ -267,7 +276,11 @@ public class ToolRun {
 			}
 		};
 		commandLine.setExecutionExceptionHandler(errorHandler);
+		return commandLine;
+	}
 
+	public static int mainWithExitCode(String[] args) {
+		CommandLine commandLine = setupCommandForArgs(args);
 		int result = commandLine.execute(args);
 
 		if (result != 0) {
@@ -276,10 +289,6 @@ public class ToolRun {
 		return result;
 	}
 	public static void main(String... args) {
-
-		if (ToolRun.isKnownToolName(args[0])) {
-			TauPConfiguration.setTool(args[0]);
-		}
 		boolean doSysExit = true;
 		for (String arg : args) {
 			if (arg.equals("web")) {
@@ -290,10 +299,6 @@ public class ToolRun {
 		}
 		try {
 
-			FirstPass firstPass = new FirstPass();
-			CommandLine cmd = new CommandLine(firstPass);
-			cmd.parseArgs(args); // first pass sets values in static TauPConfiguration
-			// final pass, default config should be set up for run
 			int result = mainWithExitCode(args);
 			if (doSysExit) {
 				System.exit(result);

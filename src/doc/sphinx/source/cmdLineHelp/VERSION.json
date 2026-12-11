@@ -1,15 +1,15 @@
 {
-  "version": "3.2.2-SNAPSHOT_2026-12-11T131049",
+  "version": "3.2.2-SNAPSHOT_2026-12-11T145425",
   "name": "TauP",
   "group": "edu.sc.seis",
-  "date": "2026-12-11T18:10:49Z",
+  "date": "2026-12-11T19:54:25Z",
   "git": {
-    "revision": "2645",
-    "shortsha": "b3d3e847",
-    "sha": "b3d3e847b80862d8af8f3d75edf9990cf9813813",
-    "date": "2026-12-11T11:27:53-05:00",
+    "revision": "2650",
+    "shortsha": "611e80f7",
+    "sha": "611e80f78097fdc5eb053f742187dd080ae493c0",
+    "date": "2026-12-11T14:40:27-05:00",
     "lastTag": "v3.2.1",
     "lastTagDate": "2026-09-03T17:12:05-04:00",
-    "commitsSinceLastTag": 126
+    "commitsSinceLastTag": 131
   }
 }

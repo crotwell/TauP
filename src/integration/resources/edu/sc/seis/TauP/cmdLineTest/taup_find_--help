@@ -87,9 +87,7 @@ Model Args
                              surface
 Phase Names
   -p, --ph, --phase=phase[,phase...]
-                           seismic phase names, default is p,s,P,S,pP,sS,Pn,Sn,
-                             PP,SS,PcP,ScS,Pdiff,Sdiff,PKP,SKS,PKiKP,SKiKS,
-                             PKIKP,SKIKS
+                           seismic phase names, default is
       --phasefile=<phaseFiles>
                            read list of phase names from file
 Output Type:

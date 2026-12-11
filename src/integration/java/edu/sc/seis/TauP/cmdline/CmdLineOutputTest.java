@@ -8,7 +8,6 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.FieldSource;
-import org.junit.jupiter.params.provider.ValueSource;
 import picocli.CommandLine;
 
 import java.io.*;
@@ -737,7 +736,7 @@ public class CmdLineOutputTest {
             System.err.println(cmd);
 
             ToolRun toolRun = new ToolRun();
-            CommandLine cmdLine = new CommandLine(toolRun);
+            CommandLine cmdLine = toolRun.setupCommandForArgs(cmdArgs);
 
             cmdLine.setOut(writer);
 
@@ -800,11 +799,12 @@ public class CmdLineOutputTest {
 
     public void usageToDocSrc() throws IOException {
         helpOutputDir.mkdirs();
-        CommandLine commandLine = new CommandLine(new ToolRun());
-        for ( String toolname : commandLine.getSubcommands().keySet()) {
+        ToolRun toolRun = new ToolRun();
+        CommandLine cmdLine = toolRun.setupCommandForArgs(new String[0]);
+        for ( String toolname : cmdLine.getSubcommands().keySet()) {
             String filename = "taup_"+toolname+".usage";
             PrintStream fileOut = new PrintStream(new BufferedOutputStream(new FileOutputStream(new File(helpOutputDir, filename))));
-            commandLine.getSubcommands().get(toolname).usage(fileOut);
+            cmdLine.getSubcommands().get(toolname).usage(fileOut);
             fileOut.close();
         }
         // also write version as json

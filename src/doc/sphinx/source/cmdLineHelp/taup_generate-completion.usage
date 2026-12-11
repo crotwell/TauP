@@ -1,4 +1,4 @@
-Usage: taup generate-completion [-hV]
+Usage: taup generate-completion [-h] [-V]
 Generate bash/zsh completion script for taup.
 Run the following command to give `taup` TAB completion in the current shell:
 
