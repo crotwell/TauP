@@ -336,6 +336,9 @@ public class ToolRun {
 			TomlTable userToml = TauPConfiguration.loadCmdToml(f.toPath());
 			TauPConfiguration.merge(userToml, configToml);
 		}
+		
+		@CommandLine.Option(names = {"--help"}, usageHelp = true, description = "display this help message")
+		boolean usageHelpRequested;
 
 		@CommandLine.Unmatched
 		List<String> remainder;
