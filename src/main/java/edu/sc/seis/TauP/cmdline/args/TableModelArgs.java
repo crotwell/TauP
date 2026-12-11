@@ -10,6 +10,7 @@ import java.util.Properties;
 
 public class TableModelArgs {
 
+    public static String DEFAULT_MODELNAME = "iasp91";
 
     @CommandLine.Option(names={"--mod", "--model"},
             defaultValue = "iasp91",
@@ -18,7 +19,7 @@ public class TableModelArgs {
 
             completionCandidates = StdModelGenerator.StdModelCandidates.class
     )
-    String modelName = toolProps.getProperty("taup.model.name","iasp91");
+    String modelName = toolProps.getProperty("taup.model.name", DEFAULT_MODELNAME);
 
     public void setModelName(String modelName) {
         this.modelName = modelName;
