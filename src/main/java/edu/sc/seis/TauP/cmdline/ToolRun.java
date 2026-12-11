@@ -160,7 +160,7 @@ public class ToolRun {
 		if (toolToRun.contentEquals(CREATE)) {
 			tool = new TauP_Create();
 		} else if (toolToRun.contentEquals(CONFIG)) {
-			tool = new TauP_Curve();
+			tool = new TauP_Config();
 		} else if (toolToRun.contentEquals(CURVE)) {
 			tool = new TauP_Curve();
 		} else if (toolToRun.contentEquals(BEACHBALL)) {
