@@ -48,8 +48,10 @@ public class TauP_PhaseDescribe extends TauP_AbstractPhaseTool {
     @Override
     public void start() throws IOException, TauPException {
         PrintWriter writer = outputTypeArgs.createWriter(spec.commandLine().getOut());
-        if (!getSeismicPhases().isEmpty()) {
-            printResult(writer);
+
+        List<SeismicPhase> phaseList = getSeismicPhases();
+        if (!phaseList.isEmpty()) {
+            printResult(writer, phaseList);
         } else {
             writer.println("No phases to describe.");
         }
@@ -61,14 +63,14 @@ public class TauP_PhaseDescribe extends TauP_AbstractPhaseTool {
 
     }
 
-    public void printResult(PrintWriter writer) throws TauPException {
+    public void printResult(PrintWriter writer, List<SeismicPhase> seismicPhases) throws TauPException {
         if (getOutputFormat().equals(OutputTypes.TEXT)) {
-            printResultText(writer);
+            printResultText(writer, seismicPhases);
         } else if (getOutputFormat().equals(OutputTypes.HTML)) {
-            printResultHtml(writer);
+            printResultHtml(writer, seismicPhases);
         } else if (getOutputFormat().equals(OutputTypes.JSON)) {
             List<PhaseDescription> phaseDesc = new ArrayList<>();
-            for (SeismicPhase sp : getSeismicPhases()) {
+            for (SeismicPhase sp : seismicPhases) {
                 phaseDesc.add(new PhaseDescription(sp));
             }
             PhaseDescribeResult result = new PhaseDescribeResult(modelArgs.getModelName(),
@@ -83,9 +85,8 @@ public class TauP_PhaseDescribe extends TauP_AbstractPhaseTool {
         writer.flush();
     }
 
-    public void printResultText(PrintWriter writer) throws TauPException {
-        List<SeismicPhase> phaseList = getSeismicPhases();
-        for (SeismicPhase phase: phaseList) {
+    public void printResultText(PrintWriter writer, List<SeismicPhase> seismicPhases) throws TauPException {
+        for (SeismicPhase phase: seismicPhases) {
             writer.println(phase.describe());
             if (dump) {
                 double[] dist = phase.getDist();
@@ -103,7 +104,7 @@ public class TauP_PhaseDescribe extends TauP_AbstractPhaseTool {
     }
 
 
-    public void printResultHtml(PrintWriter writer) throws TauPException {
+    public void printResultHtml(PrintWriter writer, List<SeismicPhase> seismicPhases) throws TauPException {
         String svgCSS = "svg {\n"
                 +"  width: 200px;\n"
                 +"  float: left;\n"
@@ -125,8 +126,7 @@ public class TauP_PhaseDescribe extends TauP_AbstractPhaseTool {
         pathTool.coloring.setColoring(ColorType.wavetype);
         pathTool.spec = this.spec;
 
-        List<SeismicPhase> phaseList = getSeismicPhases();
-        for (SeismicPhase phase: phaseList) {
+        for (SeismicPhase phase: seismicPhases) {
             writer.println("<details open=\"true\">");
             writer.println("  <summary>"+phase.getName()+"</summary>");
             writer.println("<div>");
