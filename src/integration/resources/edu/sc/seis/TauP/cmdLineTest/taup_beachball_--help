@@ -113,8 +113,8 @@ Model Args
 Phase Names
   -p, --ph, --phase=phase[,phase...]
                              seismic phase names, default is p,s,P,S,pP,sS,Pn,
-                               Sn,PcP,ScS,Pdiff,Sdiff,PKP,SKS,PKiKP,SKiKS,PKIKP,
-                               SKIKS
+                               Sn,PP,SS,PcP,ScS,Pdiff,Sdiff,PKP,SKS,PKiKP,SKiKS,
+                               PKIKP,SKIKS
       --phasefile=<phaseFiles>
                              read list of phase names from file
 Distance is given by:

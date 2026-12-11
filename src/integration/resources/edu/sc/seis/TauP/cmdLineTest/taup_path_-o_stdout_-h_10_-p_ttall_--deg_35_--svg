@@ -4,7 +4,7 @@
   <metadata>
     <taup>
       <command>taup path -o stdout -h 10 -p ttall &#45;&#45;deg 35 &#45;&#45;svg </command>
-      <version>3.2.2-SNAPSHOT_2026-12-07T144221</version>
+      <version>3.2.2-SNAPSHOT_2026-12-10T131024</version>
       <a href="https://github.com/crotwell/TauP">https://github.com/crotwell/TauP</a>
     </taup>
   </metadata>
@@ -26,6 +26,30 @@
         g.arrival text {
             font-size: 319px;
         }
+circle.discontinuity.surface {
+    fill: lightgoldenrodyellow;
+}
+circle.discontinuity.moho {
+    fill: blanchedalmond;
+}
+circle.discontinuity.cmb {
+    fill: lemonchiffon;
+}
+circle.discontinuity.iocb {
+    fill: burlywood;
+}
+.source {
+    vector-effect: non-scaling-stroke;
+    fill: red;
+}
+.scatterer {
+    vector-effect: non-scaling-stroke;
+    fill: grey;
+}
+.receiver {
+    vector-effect: non-scaling-stroke;
+    fill: blue;
+}
 
         .phase_p {
           stroke: skyblue;
@@ -120,141 +144,141 @@
           stroke: transparent;
         }
         .phase_PKP {
-          stroke: darkcyan;
+          stroke: rebeccapurple;
         }
         circle.phase_PKP {
-          fill: darkcyan;
-          stroke: darkcyan;
+          fill: rebeccapurple;
+          stroke: rebeccapurple;
         }
         .phase_PKP.label {
-          stroke: darkcyan;
-          fill: darkcyan;
+          stroke: rebeccapurple;
+          fill: rebeccapurple;
         }
         .legend .phase_PKP line {
-          stroke: darkcyan;
+          stroke: rebeccapurple;
         }
         .legend .phase_PKP text {
-          fill: darkcyan;
+          fill: rebeccapurple;
           stroke: transparent;
         }
         .label text.phase_PKP{
           font: bold ;
-          fill: darkcyan;
+          fill: rebeccapurple;
           stroke: transparent;
         }
         .phase_PKiKP {
-          stroke: chocolate;
+          stroke: darkcyan;
         }
         circle.phase_PKiKP {
-          fill: chocolate;
-          stroke: chocolate;
+          fill: darkcyan;
+          stroke: darkcyan;
         }
         .phase_PKiKP.label {
-          stroke: chocolate;
-          fill: chocolate;
+          stroke: darkcyan;
+          fill: darkcyan;
         }
         .legend .phase_PKiKP line {
-          stroke: chocolate;
+          stroke: darkcyan;
         }
         .legend .phase_PKiKP text {
-          fill: chocolate;
+          fill: darkcyan;
           stroke: transparent;
         }
         .label text.phase_PKiKP{
           font: bold ;
-          fill: chocolate;
+          fill: darkcyan;
           stroke: transparent;
         }
         .phase_PKIKP {
-          stroke: darkmagenta;
+          stroke: chocolate;
         }
         circle.phase_PKIKP {
-          fill: darkmagenta;
-          stroke: darkmagenta;
+          fill: chocolate;
+          stroke: chocolate;
         }
         .phase_PKIKP.label {
-          stroke: darkmagenta;
-          fill: darkmagenta;
+          stroke: chocolate;
+          fill: chocolate;
         }
         .legend .phase_PKIKP line {
-          stroke: darkmagenta;
+          stroke: chocolate;
         }
         .legend .phase_PKIKP text {
-          fill: darkmagenta;
+          fill: chocolate;
           stroke: transparent;
         }
         .label text.phase_PKIKP{
           font: bold ;
-          fill: darkmagenta;
+          fill: chocolate;
           stroke: transparent;
         }
         .phase_s {
-          stroke: mediumvioletred;
+          stroke: lightslategray;
         }
         circle.phase_s {
-          fill: mediumvioletred;
-          stroke: mediumvioletred;
+          fill: lightslategray;
+          stroke: lightslategray;
         }
         .phase_s.label {
-          stroke: mediumvioletred;
-          fill: mediumvioletred;
+          stroke: lightslategray;
+          fill: lightslategray;
         }
         .legend .phase_s line {
-          stroke: mediumvioletred;
+          stroke: lightslategray;
         }
         .legend .phase_s text {
-          fill: mediumvioletred;
+          fill: lightslategray;
           stroke: transparent;
         }
         .label text.phase_s{
           font: bold ;
-          fill: mediumvioletred;
+          fill: lightslategray;
           stroke: transparent;
         }
         .phase_S {
-          stroke: sienna;
+          stroke: mediumseagreen;
         }
         circle.phase_S {
-          fill: sienna;
-          stroke: sienna;
+          fill: mediumseagreen;
+          stroke: mediumseagreen;
         }
         .phase_S.label {
-          stroke: sienna;
-          fill: sienna;
+          stroke: mediumseagreen;
+          fill: mediumseagreen;
         }
         .legend .phase_S line {
-          stroke: sienna;
+          stroke: mediumseagreen;
         }
         .legend .phase_S text {
-          fill: sienna;
+          fill: mediumseagreen;
           stroke: transparent;
         }
         .label text.phase_S{
           font: bold ;
-          fill: sienna;
+          fill: mediumseagreen;
           stroke: transparent;
         }
         .phase_Sn {
-          stroke: rebeccapurple;
+          stroke: saddlebrown;
         }
         circle.phase_Sn {
-          fill: rebeccapurple;
-          stroke: rebeccapurple;
+          fill: saddlebrown;
+          stroke: saddlebrown;
         }
         .phase_Sn.label {
-          stroke: rebeccapurple;
-          fill: rebeccapurple;
+          stroke: saddlebrown;
+          fill: saddlebrown;
         }
         .legend .phase_Sn line {
-          stroke: rebeccapurple;
+          stroke: saddlebrown;
         }
         .legend .phase_Sn text {
-          fill: rebeccapurple;
+          fill: saddlebrown;
           stroke: transparent;
         }
         .label text.phase_Sn{
           font: bold ;
-          fill: rebeccapurple;
+          fill: saddlebrown;
           stroke: transparent;
         }
         .phase_Sdiff {
@@ -350,141 +374,141 @@
           stroke: transparent;
         }
         .phase_pP {
-          stroke: darkcyan;
+          stroke: rebeccapurple;
         }
         circle.phase_pP {
-          fill: darkcyan;
-          stroke: darkcyan;
+          fill: rebeccapurple;
+          stroke: rebeccapurple;
         }
         .phase_pP.label {
-          stroke: darkcyan;
-          fill: darkcyan;
+          stroke: rebeccapurple;
+          fill: rebeccapurple;
         }
         .legend .phase_pP line {
-          stroke: darkcyan;
+          stroke: rebeccapurple;
         }
         .legend .phase_pP text {
-          fill: darkcyan;
+          fill: rebeccapurple;
           stroke: transparent;
         }
         .label text.phase_pP{
           font: bold ;
-          fill: darkcyan;
+          fill: rebeccapurple;
           stroke: transparent;
         }
         .phase_pPdiff {
-          stroke: chocolate;
+          stroke: darkcyan;
         }
         circle.phase_pPdiff {
-          fill: chocolate;
-          stroke: chocolate;
+          fill: darkcyan;
+          stroke: darkcyan;
         }
         .phase_pPdiff.label {
-          stroke: chocolate;
-          fill: chocolate;
+          stroke: darkcyan;
+          fill: darkcyan;
         }
         .legend .phase_pPdiff line {
-          stroke: chocolate;
+          stroke: darkcyan;
         }
         .legend .phase_pPdiff text {
-          fill: chocolate;
+          fill: darkcyan;
           stroke: transparent;
         }
         .label text.phase_pPdiff{
           font: bold ;
-          fill: chocolate;
+          fill: darkcyan;
           stroke: transparent;
         }
         .phase_pPKP {
-          stroke: darkmagenta;
+          stroke: chocolate;
         }
         circle.phase_pPKP {
-          fill: darkmagenta;
-          stroke: darkmagenta;
+          fill: chocolate;
+          stroke: chocolate;
         }
         .phase_pPKP.label {
-          stroke: darkmagenta;
-          fill: darkmagenta;
+          stroke: chocolate;
+          fill: chocolate;
         }
         .legend .phase_pPKP line {
-          stroke: darkmagenta;
+          stroke: chocolate;
         }
         .legend .phase_pPKP text {
-          fill: darkmagenta;
+          fill: chocolate;
           stroke: transparent;
         }
         .label text.phase_pPKP{
           font: bold ;
-          fill: darkmagenta;
+          fill: chocolate;
           stroke: transparent;
         }
         .phase_pPKIKP {
-          stroke: mediumvioletred;
+          stroke: lightslategray;
         }
         circle.phase_pPKIKP {
-          fill: mediumvioletred;
-          stroke: mediumvioletred;
+          fill: lightslategray;
+          stroke: lightslategray;
         }
         .phase_pPKIKP.label {
-          stroke: mediumvioletred;
-          fill: mediumvioletred;
+          stroke: lightslategray;
+          fill: lightslategray;
         }
         .legend .phase_pPKIKP line {
-          stroke: mediumvioletred;
+          stroke: lightslategray;
         }
         .legend .phase_pPKIKP text {
-          fill: mediumvioletred;
+          fill: lightslategray;
           stroke: transparent;
         }
         .label text.phase_pPKIKP{
           font: bold ;
-          fill: mediumvioletred;
+          fill: lightslategray;
           stroke: transparent;
         }
         .phase_pPKiKP {
-          stroke: sienna;
+          stroke: mediumseagreen;
         }
         circle.phase_pPKiKP {
-          fill: sienna;
-          stroke: sienna;
+          fill: mediumseagreen;
+          stroke: mediumseagreen;
         }
         .phase_pPKiKP.label {
-          stroke: sienna;
-          fill: sienna;
+          stroke: mediumseagreen;
+          fill: mediumseagreen;
         }
         .legend .phase_pPKiKP line {
-          stroke: sienna;
+          stroke: mediumseagreen;
         }
         .legend .phase_pPKiKP text {
-          fill: sienna;
+          fill: mediumseagreen;
           stroke: transparent;
         }
         .label text.phase_pPKiKP{
           font: bold ;
-          fill: sienna;
+          fill: mediumseagreen;
           stroke: transparent;
         }
         .phase_sP {
-          stroke: rebeccapurple;
+          stroke: saddlebrown;
         }
         circle.phase_sP {
-          fill: rebeccapurple;
-          stroke: rebeccapurple;
+          fill: saddlebrown;
+          stroke: saddlebrown;
         }
         .phase_sP.label {
-          stroke: rebeccapurple;
-          fill: rebeccapurple;
+          stroke: saddlebrown;
+          fill: saddlebrown;
         }
         .legend .phase_sP line {
-          stroke: rebeccapurple;
+          stroke: saddlebrown;
         }
         .legend .phase_sP text {
-          fill: rebeccapurple;
+          fill: saddlebrown;
           stroke: transparent;
         }
         .label text.phase_sP{
           font: bold ;
-          fill: rebeccapurple;
+          fill: saddlebrown;
           stroke: transparent;
         }
         .phase_sPdiff {
@@ -580,141 +604,141 @@
           stroke: transparent;
         }
         .phase_sS {
-          stroke: darkcyan;
+          stroke: rebeccapurple;
         }
         circle.phase_sS {
-          fill: darkcyan;
-          stroke: darkcyan;
+          fill: rebeccapurple;
+          stroke: rebeccapurple;
         }
         .phase_sS.label {
-          stroke: darkcyan;
-          fill: darkcyan;
+          stroke: rebeccapurple;
+          fill: rebeccapurple;
         }
         .legend .phase_sS line {
-          stroke: darkcyan;
+          stroke: rebeccapurple;
         }
         .legend .phase_sS text {
-          fill: darkcyan;
+          fill: rebeccapurple;
           stroke: transparent;
         }
         .label text.phase_sS{
           font: bold ;
-          fill: darkcyan;
+          fill: rebeccapurple;
           stroke: transparent;
         }
         .phase_sSdiff {
-          stroke: chocolate;
+          stroke: darkcyan;
         }
         circle.phase_sSdiff {
-          fill: chocolate;
-          stroke: chocolate;
+          fill: darkcyan;
+          stroke: darkcyan;
         }
         .phase_sSdiff.label {
-          stroke: chocolate;
-          fill: chocolate;
+          stroke: darkcyan;
+          fill: darkcyan;
         }
         .legend .phase_sSdiff line {
-          stroke: chocolate;
+          stroke: darkcyan;
         }
         .legend .phase_sSdiff text {
-          fill: chocolate;
+          fill: darkcyan;
           stroke: transparent;
         }
         .label text.phase_sSdiff{
           font: bold ;
-          fill: chocolate;
+          fill: darkcyan;
           stroke: transparent;
         }
         .phase_sSKS {
-          stroke: darkmagenta;
+          stroke: chocolate;
         }
         circle.phase_sSKS {
-          fill: darkmagenta;
-          stroke: darkmagenta;
+          fill: chocolate;
+          stroke: chocolate;
         }
         .phase_sSKS.label {
-          stroke: darkmagenta;
-          fill: darkmagenta;
+          stroke: chocolate;
+          fill: chocolate;
         }
         .legend .phase_sSKS line {
-          stroke: darkmagenta;
+          stroke: chocolate;
         }
         .legend .phase_sSKS text {
-          fill: darkmagenta;
+          fill: chocolate;
           stroke: transparent;
         }
         .label text.phase_sSKS{
           font: bold ;
-          fill: darkmagenta;
+          fill: chocolate;
           stroke: transparent;
         }
         .phase_sSKIKS {
-          stroke: mediumvioletred;
+          stroke: lightslategray;
         }
         circle.phase_sSKIKS {
-          fill: mediumvioletred;
-          stroke: mediumvioletred;
+          fill: lightslategray;
+          stroke: lightslategray;
         }
         .phase_sSKIKS.label {
-          stroke: mediumvioletred;
-          fill: mediumvioletred;
+          stroke: lightslategray;
+          fill: lightslategray;
         }
         .legend .phase_sSKIKS line {
-          stroke: mediumvioletred;
+          stroke: lightslategray;
         }
         .legend .phase_sSKIKS text {
-          fill: mediumvioletred;
+          fill: lightslategray;
           stroke: transparent;
         }
         .label text.phase_sSKIKS{
           font: bold ;
-          fill: mediumvioletred;
+          fill: lightslategray;
           stroke: transparent;
         }
         .phase_ScS {
-          stroke: sienna;
+          stroke: mediumseagreen;
         }
         circle.phase_ScS {
-          fill: sienna;
-          stroke: sienna;
+          fill: mediumseagreen;
+          stroke: mediumseagreen;
         }
         .phase_ScS.label {
-          stroke: sienna;
-          fill: sienna;
+          stroke: mediumseagreen;
+          fill: mediumseagreen;
         }
         .legend .phase_ScS line {
-          stroke: sienna;
+          stroke: mediumseagreen;
         }
         .legend .phase_ScS text {
-          fill: sienna;
+          fill: mediumseagreen;
           stroke: transparent;
         }
         .label text.phase_ScS{
           font: bold ;
-          fill: sienna;
+          fill: mediumseagreen;
           stroke: transparent;
         }
         .phase_pS {
-          stroke: rebeccapurple;
+          stroke: saddlebrown;
         }
         circle.phase_pS {
-          fill: rebeccapurple;
-          stroke: rebeccapurple;
+          fill: saddlebrown;
+          stroke: saddlebrown;
         }
         .phase_pS.label {
-          stroke: rebeccapurple;
-          fill: rebeccapurple;
+          stroke: saddlebrown;
+          fill: saddlebrown;
         }
         .legend .phase_pS line {
-          stroke: rebeccapurple;
+          stroke: saddlebrown;
         }
         .legend .phase_pS text {
-          fill: rebeccapurple;
+          fill: saddlebrown;
           stroke: transparent;
         }
         .label text.phase_pS{
           font: bold ;
-          fill: rebeccapurple;
+          fill: saddlebrown;
           stroke: transparent;
         }
         .phase_pSdiff {
@@ -810,141 +834,141 @@
           stroke: transparent;
         }
         .phase_SKP {
-          stroke: darkcyan;
+          stroke: rebeccapurple;
         }
         circle.phase_SKP {
-          fill: darkcyan;
-          stroke: darkcyan;
+          fill: rebeccapurple;
+          stroke: rebeccapurple;
         }
         .phase_SKP.label {
-          stroke: darkcyan;
-          fill: darkcyan;
+          stroke: rebeccapurple;
+          fill: rebeccapurple;
         }
         .legend .phase_SKP line {
-          stroke: darkcyan;
+          stroke: rebeccapurple;
         }
         .legend .phase_SKP text {
-          fill: darkcyan;
+          fill: rebeccapurple;
           stroke: transparent;
         }
         .label text.phase_SKP{
           font: bold ;
-          fill: darkcyan;
+          fill: rebeccapurple;
           stroke: transparent;
         }
         .phase_SKIKP {
-          stroke: chocolate;
+          stroke: darkcyan;
         }
         circle.phase_SKIKP {
-          fill: chocolate;
-          stroke: chocolate;
+          fill: darkcyan;
+          stroke: darkcyan;
         }
         .phase_SKIKP.label {
-          stroke: chocolate;
-          fill: chocolate;
+          stroke: darkcyan;
+          fill: darkcyan;
         }
         .legend .phase_SKIKP line {
-          stroke: chocolate;
+          stroke: darkcyan;
         }
         .legend .phase_SKIKP text {
-          fill: chocolate;
+          fill: darkcyan;
           stroke: transparent;
         }
         .label text.phase_SKIKP{
           font: bold ;
-          fill: chocolate;
+          fill: darkcyan;
           stroke: transparent;
         }
         .phase_PKKP {
-          stroke: darkmagenta;
+          stroke: chocolate;
         }
         circle.phase_PKKP {
-          fill: darkmagenta;
-          stroke: darkmagenta;
+          fill: chocolate;
+          stroke: chocolate;
         }
         .phase_PKKP.label {
-          stroke: darkmagenta;
-          fill: darkmagenta;
+          stroke: chocolate;
+          fill: chocolate;
         }
         .legend .phase_PKKP line {
-          stroke: darkmagenta;
+          stroke: chocolate;
         }
         .legend .phase_PKKP text {
-          fill: darkmagenta;
+          fill: chocolate;
           stroke: transparent;
         }
         .label text.phase_PKKP{
           font: bold ;
-          fill: darkmagenta;
+          fill: chocolate;
           stroke: transparent;
         }
         .phase_PKIKKIKP {
-          stroke: mediumvioletred;
+          stroke: lightslategray;
         }
         circle.phase_PKIKKIKP {
-          fill: mediumvioletred;
-          stroke: mediumvioletred;
+          fill: lightslategray;
+          stroke: lightslategray;
         }
         .phase_PKIKKIKP.label {
-          stroke: mediumvioletred;
-          fill: mediumvioletred;
+          stroke: lightslategray;
+          fill: lightslategray;
         }
         .legend .phase_PKIKKIKP line {
-          stroke: mediumvioletred;
+          stroke: lightslategray;
         }
         .legend .phase_PKIKKIKP text {
-          fill: mediumvioletred;
+          fill: lightslategray;
           stroke: transparent;
         }
         .label text.phase_PKIKKIKP{
           font: bold ;
-          fill: mediumvioletred;
+          fill: lightslategray;
           stroke: transparent;
         }
         .phase_SKKP {
-          stroke: sienna;
+          stroke: mediumseagreen;
         }
         circle.phase_SKKP {
-          fill: sienna;
-          stroke: sienna;
+          fill: mediumseagreen;
+          stroke: mediumseagreen;
         }
         .phase_SKKP.label {
-          stroke: sienna;
-          fill: sienna;
+          stroke: mediumseagreen;
+          fill: mediumseagreen;
         }
         .legend .phase_SKKP line {
-          stroke: sienna;
+          stroke: mediumseagreen;
         }
         .legend .phase_SKKP text {
-          fill: sienna;
+          fill: mediumseagreen;
           stroke: transparent;
         }
         .label text.phase_SKKP{
           font: bold ;
-          fill: sienna;
+          fill: mediumseagreen;
           stroke: transparent;
         }
         .phase_SKIKKIKP {
-          stroke: rebeccapurple;
+          stroke: saddlebrown;
         }
         circle.phase_SKIKKIKP {
-          fill: rebeccapurple;
-          stroke: rebeccapurple;
+          fill: saddlebrown;
+          stroke: saddlebrown;
         }
         .phase_SKIKKIKP.label {
-          stroke: rebeccapurple;
-          fill: rebeccapurple;
+          stroke: saddlebrown;
+          fill: saddlebrown;
         }
         .legend .phase_SKIKKIKP line {
-          stroke: rebeccapurple;
+          stroke: saddlebrown;
         }
         .legend .phase_SKIKKIKP text {
-          fill: rebeccapurple;
+          fill: saddlebrown;
           stroke: transparent;
         }
         .label text.phase_SKIKKIKP{
           font: bold ;
-          fill: rebeccapurple;
+          fill: saddlebrown;
           stroke: transparent;
         }
         .phase_PP {
@@ -1040,141 +1064,141 @@
           stroke: transparent;
         }
         .phase_PcS {
-          stroke: darkcyan;
+          stroke: rebeccapurple;
         }
         circle.phase_PcS {
-          fill: darkcyan;
-          stroke: darkcyan;
+          fill: rebeccapurple;
+          stroke: rebeccapurple;
         }
         .phase_PcS.label {
-          stroke: darkcyan;
-          fill: darkcyan;
+          stroke: rebeccapurple;
+          fill: rebeccapurple;
         }
         .legend .phase_PcS line {
-          stroke: darkcyan;
+          stroke: rebeccapurple;
         }
         .legend .phase_PcS text {
-          fill: darkcyan;
+          fill: rebeccapurple;
           stroke: transparent;
         }
         .label text.phase_PcS{
           font: bold ;
-          fill: darkcyan;
+          fill: rebeccapurple;
           stroke: transparent;
         }
         .phase_PKS {
-          stroke: chocolate;
+          stroke: darkcyan;
         }
         circle.phase_PKS {
-          fill: chocolate;
-          stroke: chocolate;
+          fill: darkcyan;
+          stroke: darkcyan;
         }
         .phase_PKS.label {
-          stroke: chocolate;
-          fill: chocolate;
+          stroke: darkcyan;
+          fill: darkcyan;
         }
         .legend .phase_PKS line {
-          stroke: chocolate;
+          stroke: darkcyan;
         }
         .legend .phase_PKS text {
-          fill: chocolate;
+          fill: darkcyan;
           stroke: transparent;
         }
         .label text.phase_PKS{
           font: bold ;
-          fill: chocolate;
+          fill: darkcyan;
           stroke: transparent;
         }
         .phase_PKIKS {
-          stroke: darkmagenta;
+          stroke: chocolate;
         }
         circle.phase_PKIKS {
-          fill: darkmagenta;
-          stroke: darkmagenta;
+          fill: chocolate;
+          stroke: chocolate;
         }
         .phase_PKIKS.label {
-          stroke: darkmagenta;
-          fill: darkmagenta;
+          stroke: chocolate;
+          fill: chocolate;
         }
         .legend .phase_PKIKS line {
-          stroke: darkmagenta;
+          stroke: chocolate;
         }
         .legend .phase_PKIKS text {
-          fill: darkmagenta;
+          fill: chocolate;
           stroke: transparent;
         }
         .label text.phase_PKIKS{
           font: bold ;
-          fill: darkmagenta;
+          fill: chocolate;
           stroke: transparent;
         }
         .phase_PKKS {
-          stroke: mediumvioletred;
+          stroke: lightslategray;
         }
         circle.phase_PKKS {
-          fill: mediumvioletred;
-          stroke: mediumvioletred;
+          fill: lightslategray;
+          stroke: lightslategray;
         }
         .phase_PKKS.label {
-          stroke: mediumvioletred;
-          fill: mediumvioletred;
+          stroke: lightslategray;
+          fill: lightslategray;
         }
         .legend .phase_PKKS line {
-          stroke: mediumvioletred;
+          stroke: lightslategray;
         }
         .legend .phase_PKKS text {
-          fill: mediumvioletred;
+          fill: lightslategray;
           stroke: transparent;
         }
         .label text.phase_PKKS{
           font: bold ;
-          fill: mediumvioletred;
+          fill: lightslategray;
           stroke: transparent;
         }
         .phase_PKIKKIKS {
-          stroke: sienna;
+          stroke: mediumseagreen;
         }
         circle.phase_PKIKKIKS {
-          fill: sienna;
-          stroke: sienna;
+          fill: mediumseagreen;
+          stroke: mediumseagreen;
         }
         .phase_PKIKKIKS.label {
-          stroke: sienna;
-          fill: sienna;
+          stroke: mediumseagreen;
+          fill: mediumseagreen;
         }
         .legend .phase_PKIKKIKS line {
-          stroke: sienna;
+          stroke: mediumseagreen;
         }
         .legend .phase_PKIKKIKS text {
-          fill: sienna;
+          fill: mediumseagreen;
           stroke: transparent;
         }
         .label text.phase_PKIKKIKS{
           font: bold ;
-          fill: sienna;
+          fill: mediumseagreen;
           stroke: transparent;
         }
         .phase_SKKS {
-          stroke: rebeccapurple;
+          stroke: saddlebrown;
         }
         circle.phase_SKKS {
-          fill: rebeccapurple;
-          stroke: rebeccapurple;
+          fill: saddlebrown;
+          stroke: saddlebrown;
         }
         .phase_SKKS.label {
-          stroke: rebeccapurple;
-          fill: rebeccapurple;
+          stroke: saddlebrown;
+          fill: saddlebrown;
         }
         .legend .phase_SKKS line {
-          stroke: rebeccapurple;
+          stroke: saddlebrown;
         }
         .legend .phase_SKKS text {
-          fill: rebeccapurple;
+          fill: saddlebrown;
           stroke: transparent;
         }
         .label text.phase_SKKS{
           font: bold ;
-          fill: rebeccapurple;
+          fill: saddlebrown;
           stroke: transparent;
         }
         .phase_SKIKKIKS {
@@ -1270,49 +1294,49 @@
           stroke: transparent;
         }
         .phase_SP {
-          stroke: darkcyan;
+          stroke: rebeccapurple;
         }
         circle.phase_SP {
-          fill: darkcyan;
-          stroke: darkcyan;
+          fill: rebeccapurple;
+          stroke: rebeccapurple;
         }
         .phase_SP.label {
-          stroke: darkcyan;
-          fill: darkcyan;
+          stroke: rebeccapurple;
+          fill: rebeccapurple;
         }
         .legend .phase_SP line {
-          stroke: darkcyan;
+          stroke: rebeccapurple;
         }
         .legend .phase_SP text {
-          fill: darkcyan;
+          fill: rebeccapurple;
           stroke: transparent;
         }
         .label text.phase_SP{
           font: bold ;
-          fill: darkcyan;
+          fill: rebeccapurple;
           stroke: transparent;
         }
         .phase_PS {
-          stroke: chocolate;
+          stroke: darkcyan;
         }
         circle.phase_PS {
-          fill: chocolate;
-          stroke: chocolate;
+          fill: darkcyan;
+          stroke: darkcyan;
         }
         .phase_PS.label {
-          stroke: chocolate;
-          fill: chocolate;
+          stroke: darkcyan;
+          fill: darkcyan;
         }
         .legend .phase_PS line {
-          stroke: chocolate;
+          stroke: darkcyan;
         }
         .legend .phase_PS text {
-          fill: chocolate;
+          fill: darkcyan;
           stroke: transparent;
         }
         .label text.phase_PS{
           font: bold ;
-          fill: chocolate;
+          fill: darkcyan;
           stroke: transparent;
         }
 
@@ -1362,15 +1386,12 @@ circle.tick {
 }
 .source {
     vector-effect: non-scaling-stroke;
-    fill: red;
 }
 .scatterer {
     vector-effect: non-scaling-stroke;
-    fill: grey;
 }
 .receiver {
     vector-effect: non-scaling-stroke;
-    fill: blue;
 }
 .xlabel {
     text-anchor: middle;
@@ -1404,18 +1425,6 @@ circle.discontinuity {
     stroke: grey;
     fill: none;
 }
-circle.discontinuity.surface {
-    fill: lightgoldenrodyellow;
-}
-circle.discontinuity.moho {
-    fill: blanchedalmond;
-}
-circle.discontinuity.cmb {
-    fill: lemonchiffon;
-}
-circle.discontinuity.iocb {
-    fill: burlywood;
-}
 
         g.autocolor > :nth-child(10n+1) {
             stroke: skyblue;
@@ -1430,22 +1439,22 @@ circle.discontinuity.iocb {
             stroke: firebrick;
         }
         g.autocolor > :nth-child(10n+5) {
-            stroke: darkcyan;
+            stroke: rebeccapurple;
         }
         g.autocolor > :nth-child(10n+6) {
-            stroke: chocolate;
+            stroke: darkcyan;
         }
         g.autocolor > :nth-child(10n+7) {
-            stroke: darkmagenta;
+            stroke: chocolate;
         }
         g.autocolor > :nth-child(10n+8) {
-            stroke: mediumvioletred;
+            stroke: lightslategray;
         }
         g.autocolor > :nth-child(10n+9) {
-            stroke: sienna;
+            stroke: mediumseagreen;
         }
         g.autocolor > :nth-child(10n+10) {
-            stroke: rebeccapurple;
+            stroke: saddlebrown;
         }
 
         .autocolor.phaselabel > :nth-child(10n+1) {
@@ -1461,22 +1470,22 @@ circle.discontinuity.iocb {
             fill: firebrick;
         }
         .autocolor.phaselabel > :nth-child(10n+5) {
-            fill: darkcyan;
+            fill: rebeccapurple;
         }
         .autocolor.phaselabel > :nth-child(10n+6) {
-            fill: chocolate;
+            fill: darkcyan;
         }
         .autocolor.phaselabel > :nth-child(10n+7) {
-            fill: darkmagenta;
+            fill: chocolate;
         }
         .autocolor.phaselabel > :nth-child(10n+8) {
-            fill: mediumvioletred;
+            fill: lightslategray;
         }
         .autocolor.phaselabel > :nth-child(10n+9) {
-            fill: sienna;
+            fill: mediumseagreen;
         }
         .autocolor.phaselabel > :nth-child(10n+10) {
-            fill: rebeccapurple;
+            fill: saddlebrown;
         }
 
         .autocolor.legend > :nth-child(10n+1) {
@@ -1492,24 +1501,27 @@ circle.discontinuity.iocb {
             fill: firebrick;
         }
         .autocolor.legend > :nth-child(10n+5) {
-            fill: darkcyan;
-        }
-        .autocolor.legend > :nth-child(10n+6) {
-            fill: chocolate;
-        }
-        .autocolor.legend > :nth-child(10n+7) {
-            fill: darkmagenta;
-        }
-        .autocolor.legend > :nth-child(10n+8) {
-            fill: mediumvioletred;
-        }
-        .autocolor.legend > :nth-child(10n+9) {
-            fill: sienna;
-        }
-        .autocolor.legend > :nth-child(10n+10) {
             fill: rebeccapurple;
         }
+        .autocolor.legend > :nth-child(10n+6) {
+            fill: darkcyan;
+        }
+        .autocolor.legend > :nth-child(10n+7) {
+            fill: chocolate;
+        }
+        .autocolor.legend > :nth-child(10n+8) {
+            fill: lightslategray;
+        }
+        .autocolor.legend > :nth-child(10n+9) {
+            fill: mediumseagreen;
+        }
+        .autocolor.legend > :nth-child(10n+10) {
+            fill: saddlebrown;
+        }
 
+.autocolor.legend text {
+  stroke: none;
+}
 
     ]]></style>
   <clipPath id="curve_clip">
