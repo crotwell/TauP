@@ -543,7 +543,10 @@ public class VelocityModel implements Cloneable, Serializable {
             throws VelocityModelException {
 
             List<VelocityLayer> outLayers = new ArrayList<>();
-            int topLayerNum = layerNumberBelow(newLayers[0].getTopDepth());
+            // Match the overlay to the base in its original depth coordinates.
+            double topDepth = newLayers[0].getTopDepth();
+            double elevation = Math.max(0, -topDepth);
+            int topLayerNum = layerNumberBelow(Math.max(0, topDepth));
             int numAdded = 0;
             for(int i = 0; i<topLayerNum; i++) {
                 numAdded++;
@@ -582,8 +585,8 @@ public class VelocityModel implements Cloneable, Serializable {
                         topLayer.getBotQp(),
                         topLayer.evaluateAt(newLayers[0].getTopDepth(), VelocityModelMaterial.Q_S),
                         topLayer.getBotQs()));
-            } else {
-                // already a discon at our new layer top depth
+            } else if (topLayerNum != botLayerNum) {
+                // If the overlay ends in this same layer, the bottom split below handles it.
                 outLayers.add(topLayer.cloneRenumber(numAdded++));
             }
             for(int i = topLayerNum+1; i < botLayerNum; i++) {
@@ -669,13 +672,21 @@ public class VelocityModel implements Cloneable, Serializable {
                     replaceoutLayers.add(vlay);
                 }
             }
+            // Use the elevated surface as depth zero, keeping geocentric radii
+            // unchanged below the overlay. Only shift the output copies.
+            if (elevation > 0) {
+                for (VelocityLayer layer : replaceoutLayers) {
+                    layer.setTopDepth(layer.getTopDepth() + elevation);
+                    layer.setBotDepth(layer.getBotDepth() + elevation);
+                }
+            }
             VelocityModel outVMod = new VelocityModel(name,
-                                                      getRadiusOfEarth(),
-                                                      getMohoDepth(),
-                                                      getCmbDepth(),
-                                                      getIocbDepth(),
+                                                      getRadiusOfEarth() + elevation,
+                                                      getMohoDepth() + elevation,
+                                                      getCmbDepth() + elevation,
+                                                      getIocbDepth() + elevation,
                                                       getMinRadius(),
-                                                      getMaxRadius(),
+                                                      getMaxRadius() + elevation,
                                                       getSpherical(),
                                                       replaceoutLayers);
             outVMod.fixDisconDepths();

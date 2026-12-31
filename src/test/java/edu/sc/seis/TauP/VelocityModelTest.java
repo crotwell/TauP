@@ -98,6 +98,38 @@ public class VelocityModelTest {
     }
 
     @Test
+    public void testMergeElevatedCrust() throws Exception {
+        VelocityModel base = TauModelLoader.loadVelocityModel("ak135", null);
+        VelocityLayer[] crust = loadTestVelMod("mycrust.nd").getLayers();
+        crust[0].setTopDepth(-0.3);
+        VelocityModel merged = base.replaceLayers(crust, "high", false, true);
+
+        assertTrue(merged.validate());
+        assertEquals(0, merged.depthAtTop(0));
+        assertEquals(15.3, merged.depthAtBottom(0), 1e-8);
+        assertEquals(39.3, merged.getMohoDepth(), 1e-8);
+        assertEquals(base.getRadiusOfEarth() + 0.3, merged.getRadiusOfEarth(), 1e-8);
+        assertEquals(base.getMaxRadius() + 0.3, merged.getMaxRadius(), 1e-8);
+        assertEquals(base.getCmbDepth() + 0.3, merged.getCmbDepth(), 1e-8);
+        assertEquals(base.getIocbDepth() + 0.3, merged.getIocbDepth(), 1e-8);
+        assertEquals(-0.3, crust[0].getTopDepth());
+        assertEquals(0, base.depthAtTop(0));
+    }
+
+    @Test
+    public void testElevatedOverlayEndsInFirstLayer() throws Exception {
+        VelocityModel base = TauModelLoader.loadVelocityModel("ak135", null);
+        VelocityLayer cap = base.getVelocityLayerClone(0);
+        cap.setTopDepth(-1);
+        cap.setBotDepth(3);
+        VelocityModel merged = base.replaceLayers(new VelocityLayer[]{cap}, "cap", false, false);
+        assertTrue(merged.validate());
+        assertEquals(4, merged.depthAtBottom(0));
+        assertEquals(4, merged.depthAtTop(1));
+        assertEquals(base.depthAtBottom(0) + 1, merged.depthAtBottom(1));
+    }
+
+    @Test
     public void testMergeMyCrust() throws IOException, VelocityModelException, TauModelException {
         boolean smoothTop = false;
         boolean smoothBot = true;
