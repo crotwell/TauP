@@ -55,6 +55,13 @@ depth in the merge to cover the named in both models. The merge
 model does not have to start at the surface, it can be just a
 range of depths.
 
+An overlay can start above the base surface, provided it extends down to
+or into the base model. For example, a first depth of -0.3 km places the
+new surface 300 m above the old one. The merged model starts at zero,
+and its radius and all depths measured from the old surface increase by
+0.3 km. A boundary at 39 km is therefore at 39.3 km in the output.
+Do not also apply the same elevation with :code:`--elev`.
+
 The usage is:
 
 .. literalinclude:: cmdLineHelp/taup_velmerge.usage
