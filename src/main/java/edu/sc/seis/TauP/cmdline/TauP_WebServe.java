@@ -490,7 +490,7 @@ public class TauP_WebServe extends TauP_Tool {
             "o", "output", "help", "version",
             "debug", "verbose", "prop", "phasefile",
             "nd", "tvel", "modmerge", "ndmerge", "tvelmerge",
-            "staxml", "quakeml"
+            "staxml", "quakeml", "stacsv", "evtcsv"
             // should allow remote access to sid and eid?
             //"sid", "eid"
     );
