@@ -606,8 +606,7 @@ public class DistanceArgs {
     }
 
     public void clear() {
-        geodeticArgs.stationLatLonList.clear();
-        geodeticArgs.eventLatLonList.clear();
+        geodeticArgs.clearLocations();
         distArgs.takeoffAngle.clear();
         distArgs.incidentAngle.clear();
         distArgs.degreesList.clear();

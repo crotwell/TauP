@@ -49,6 +49,25 @@ USGS event id, like :code:`--eid us7000pn9s`, and TauP will use the
 `USGS FDSN Event <https://earthquake.usgs.gov/fdsnws/event/1/>`_
 web services to get the station and event locations and depth.
 TauP will do the calculations for all event station pairs.
+
+For a list of locations from a spreadsheet, use :code:`--evtcsv` and
+:code:`--stacsv`. Each UTF-8 file contains two unquoted numeric columns
+in degrees, latitude first. Blank lines are ignored. The header
+:code:`lat,lon` or :code:`latitude,longitude` is optional. For example,
+save these two stations as :code:`stations.csv`::
+
+  lat,lon
+  34.5,-81.0
+  40.1,-75.3
+
+Then run::
+
+  taup time --evt 0 0 --stacsv stations.csv -h 25 -p P
+  taup distaz --evtcsv events.csv --stacsv stations.csv
+
+Rows work like repeated :code:`--evt` or :code:`--sta` arguments, so the
+same depth options apply to every row. Use QuakeML for individual event
+depths. These file options are only available locally.
 Note this should not be called repeatedly as it is slow and puts undo
 strain on these web services.
 
